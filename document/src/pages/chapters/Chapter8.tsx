@@ -152,8 +152,7 @@ f = \\frac{d}{dt}\\frac{\\partial \\mathcal{L}}{\\partial \\dot x} - \\frac{\\pa
                             연쇄 법칙 적용):</span>}
                     />
                     <div className="overflow-x-auto">
-                        <BlockMath math={`\\dot x_2 = -L_1\\dot\\theta_1\\sin\\theta_1 - L_2(\\dot\\theta_1{+}\\dot\\theta_2)\\sin(\\theta_1{+}\\theta_2), \\qquad
-\\dot y_2 = L_1\\dot\\theta_1\\cos\\theta_1 + L_2(\\dot\\theta_1{+}\\dot\\theta_2)\\cos(\\theta_1{+}\\theta_2)`}/>
+                        <BlockMath math={`\\begin{gathered} \\dot x_2 = -L_1\\dot\\theta_1\\sin\\theta_1 - L_2(\\dot\\theta_1{+}\\dot\\theta_2)\\sin(\\theta_1{+}\\theta_2), \\\\[6pt] \\dot y_2 = L_1\\dot\\theta_1\\cos\\theta_1 + L_2(\\dot\\theta_1{+}\\dot\\theta_2)\\cos(\\theta_1{+}\\theta_2) \\end{gathered}`}/>
                     </div>
                 </li>
                 <li>
@@ -165,9 +164,8 @@ f = \\frac{d}{dt}\\frac{\\partial \\mathcal{L}}{\\partial \\dot x} - \\frac{\\pa
                             구한다. 제곱해 더하면 교차항이 <InlineMath math='\cos\theta_2'/>로 모인다:</span>}
                     />
                     <div className="overflow-x-auto">
-                        <BlockMath math={`\\mathcal{K}_1 = \\tfrac12 m_1 L_1^2\\dot\\theta_1^2, \\qquad
-\\mathcal{K}_2 = \\tfrac12 m_2\\Big( (L_1^2 + 2L_1L_2\\cos\\theta_2 + L_2^2)\\dot\\theta_1^2
-+ 2(L_2^2 + L_1L_2\\cos\\theta_2)\\dot\\theta_1\\dot\\theta_2 + L_2^2\\dot\\theta_2^2 \\Big)`}/>
+                        <BlockMath math={`\\begin{gathered} \\mathcal{K}_1 = \\tfrac12 m_1 L_1^2\\dot\\theta_1^2, \\\\[6pt] \\mathcal{K}_2 = \\tfrac12 m_2\\Big( (L_1^2 + 2L_1L_2\\cos\\theta_2 + L_2^2)\\dot\\theta_1^2
++ 2(L_2^2 + L_1L_2\\cos\\theta_2)\\dot\\theta_1\\dot\\theta_2 + L_2^2\\dot\\theta_2^2 \\Big) \\end{gathered}`}/>
                     </div>
                 </li>
                 <li>
@@ -218,8 +216,7 @@ f = \\frac{d}{dt}\\frac{\\partial \\mathcal{L}}{\\partial \\dot x} - \\frac{\\pa
                 <BlockMath math={`M(\\theta) = \\begin{bmatrix} m_1 L_1^2 + m_2\\big(L_1^2 + 2 L_1 L_2 \\cos\\theta_2 + L_2^2\\big) & m_2\\big(L_1 L_2 \\cos\\theta_2 + L_2^2\\big) \\\\[4pt] m_2\\big(L_1 L_2 \\cos\\theta_2 + L_2^2\\big) & m_2 L_2^2 \\end{bmatrix}`}/>
             </div>
             <div className="overflow-x-auto">
-                <BlockMath math={`c(\\theta, \\dot\\theta) = \\begin{bmatrix} -m_2 L_1 L_2 \\sin\\theta_2\\,\\big(2\\dot\\theta_1\\dot\\theta_2 + \\dot\\theta_2^2\\big) \\\\[4pt] m_2 L_1 L_2\\,\\dot\\theta_1^2 \\sin\\theta_2 \\end{bmatrix}, \\qquad
-g(\\theta) = \\begin{bmatrix} (m_1 + m_2) L_1 g \\cos\\theta_1 + m_2 g L_2 \\cos(\\theta_1 + \\theta_2) \\\\[4pt] m_2 g L_2 \\cos(\\theta_1 + \\theta_2) \\end{bmatrix}`}/>
+                <BlockMath math={`\\begin{gathered} c(\\theta, \\dot\\theta) = \\begin{bmatrix} -m_2 L_1 L_2 \\sin\\theta_2\\,\\big(2\\dot\\theta_1\\dot\\theta_2 + \\dot\\theta_2^2\\big) \\\\[4pt] m_2 L_1 L_2\\,\\dot\\theta_1^2 \\sin\\theta_2 \\end{bmatrix}, \\\\[6pt] g(\\theta) = \\begin{bmatrix} (m_1 + m_2) L_1 g \\cos\\theta_1 + m_2 g L_2 \\cos(\\theta_1 + \\theta_2) \\\\[4pt] m_2 g L_2 \\cos(\\theta_1 + \\theta_2) \\end{bmatrix} \\end{gathered}`}/>
             </div>
             <T
                 en={<p>

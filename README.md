@@ -102,7 +102,7 @@ planar ones. Derivations are worked out step by step, and most figures have slid
 **Requirements**
 
 ```yaml
-node: ">= 18.20.4"
+node: ">= 20"
 yarn: ">= 1.22.21"
 ```
 

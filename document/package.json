@@ -28,24 +28,22 @@
     "react-dom": "^18.2.0",
     "react-katex": "^3.0.1",
     "react-konva": "^18.2.10",
-    "react-router-dom": "^6.30.6",
+    "react-router-dom": "^7.18.3",
     "typescript": "^5.7.2",
-    "katex": "^0.16.22"
+    "katex": "^0.19.0"
   },
   "devDependencies": {
     "@types/cannon": "^0.1.13",
     "@types/react-katex": "^3.0.4",
-    "@types/webpack-env": "^1.18.5",
     "autoprefixer": "^10.4.20",
     "clsx": "^2.1.1",
     "postcss": "^8.5.23",
     "tailwind-merge": "^2.5.5",
     "tailwindcss": "^3.4.16",
-    "ts-node": "^10.9.2",
-    "vite": "^6.4.3"
+    "vite": "^6.4.6"
   },
   "resolutions": {
-    "katex": "^0.16.22",
+    "katex": "^0.19.0",
     "postcss": "^8.5.23"
   }
 }
