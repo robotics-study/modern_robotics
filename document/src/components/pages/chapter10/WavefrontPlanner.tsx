@@ -153,9 +153,9 @@ const WavefrontScene = ({panel = 340}: SceneProps) => {
                         </span>
                         : <span className="font-semibold">
                             {t("preprocessing done: click any free cell to query instantly",
-                                "전처리 끝: 아무 자유 셀이나 클릭하면 즉시 질의된다")}
+                                "전처리 끝: 아무 자유 셀이나 클릭하면 바로 경로가 나온다")}
                         </span>)
-                    : t("breadth-first wave spreading from the goal...", "목표에서 breadth-first 파도가 번지는 중...")}
+                    : t("breadth-first wave spreading from the goal...", "목표에서 breadth-first로 퍼지는 중...")}
             </div>
         </div>
     );
@@ -165,8 +165,8 @@ const WavefrontPlanner = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "wavefront planner: one breadth-first pass labels every cell, then every query is just walking downhill",
-            "wavefront 플래너: breadth-first 한 번이 모든 셀에 거리를 새기면, 이후 모든 질의는 내리막 걷기다",
+            "wavefront planner: one breadth-first pass labels every cell, and each query then follows decreasing labels to the goal",
+            "wavefront planner: breadth-first 탐색 한 번으로 모든 셀에 목표까지의 거리를 적어 두면, 이후에는 값이 줄어드는 쪽으로 따라가기만 하면 된다",
         )}
         tight
         bodyClassName="w-fit"

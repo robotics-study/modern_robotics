@@ -155,7 +155,7 @@ const IkScene = ({width, height}: SceneProps) => {
                         {(sol.lefty.theta2 * 180 / Math.PI).toFixed(0)}°)
                     </span>
                 ) : (
-                    <span>{t("outside the workspace: no solution. Drag the target back into the annulus.", "작업 공간 밖: 해가 없다. 목표점을 환형 영역 안으로 다시 끌어 놓아라.")}</span>
+                    <span>{t("outside the workspace: no solution. Drag the target back into the annulus.", "작업 공간 밖: 해가 없다. 목표점을 환형 영역 안으로 다시 끌어 놓자.")}</span>
                 )}
             </div>
         </div>

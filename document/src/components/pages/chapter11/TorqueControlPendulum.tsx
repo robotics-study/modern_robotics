@@ -147,8 +147,8 @@ const PendulumScene = ({panel = 320}: SceneProps) => {
     const unstable = tab === "setpoint" && ki >= kiBound && ki > 0;
 
     const TRK_META = [
-        {color: "#e0a33d", name: t("① feedforward only", "① feedforward 만")},
-        {color: "#e0533d", name: t("② feedback only", "② feedback 만")},
+        {color: "#e0a33d", name: t("① feedforward only", "① feedforward만")},
+        {color: "#e0533d", name: t("② feedback only", "② feedback만")},
         {color: colors.accent, name: "③ computed torque"},
     ];
     const shownSim = tab === "setpoint" ? sims[0] : sims[sel];
@@ -236,7 +236,7 @@ const PendulumScene = ({panel = 320}: SceneProps) => {
                     </Stage>
                     <span className="text-xs text-muted">
                         {tab === "tracking"
-                            ? t("all three drawn; the selected one is bold", "세 곡선을 겹쳐 그리고, 고른 것만 진하게")
+                            ? t("all three drawn; the selected one is bold", "세 곡선을 겹쳐 그리고 선택한 것만 진하게 표시")
                             : t("same time axis as the animation", "애니메이션과 같은 시간축")}
                     </span>
                 </div>
@@ -253,7 +253,7 @@ const PendulumScene = ({panel = 320}: SceneProps) => {
                     <span>
                         {unstable
                             ? <span className="font-semibold" style={{color: "#e0533d"}}>
-                                {t("diverging: Ki is past the bound", "발산: Ki 가 안정 한계를 넘었다")}
+                                {t("diverging: Ki is past the bound", "발산: Ki가 안정 한계를 넘었다")}
                             </span>
                             : <span>
                                 {t("final error", "최종 오차")}{" "}
@@ -269,7 +269,7 @@ const PendulumScene = ({panel = 320}: SceneProps) => {
                     <span>
                         {t("the model believes r̃ = ", "모델은 무게중심을 r̃ = ")}
                         <span className="font-semibold">{(rModel * 100).toFixed(1)} cm</span>
-                        {t(" (true 10 cm) · max|θe| ", " 로 알고 있다 (실제 10 cm) · max|θe| ")}
+                        {t(" (true 10 cm) · max|θe| ", "로 알고 있다 (실제 10 cm) · max|θe| ")}
                         {sims.map((sm, i) => (
                             <span key={i}>
                                 <span className="font-semibold" style={{color: TRK_META[i].color}}>
@@ -289,8 +289,8 @@ const TorqueControlPendulum = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "a single link fighting gravity: PD stalls just short of the goal and PID finishes the lift (until Ki crosses its bound); with the same wrong model, computed torque tracks far better than feedforward or feedback alone",
-            "중력을 받는 단일 링크: PD 는 목표 직전에 멈추고 PID 가 마저 들어 올린다 (Ki 가 한계를 넘기 전까지). 같은 틀린 모델이라도 computed torque 가 feedforward 단독·feedback 단독보다 훨씬 잘 따라간다",
+            "a single link under gravity: PD stops just short of the goal, and PID removes the remaining error (as long as Ki stays below its bound); with the same wrong model, computed torque tracks far better than feedforward or feedback alone",
+            "중력을 받는 단일 링크: PD는 목표 직전에 멈추고 PID는 남은 오차까지 없앤다(Ki가 한계를 넘지 않을 때). 같은 틀린 모델이라도 computed torque가 feedforward나 feedback만 쓸 때보다 훨씬 잘 따라간다",
         )}
         tight
         bodyClassName="w-fit"

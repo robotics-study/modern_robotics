@@ -138,7 +138,7 @@ const InclineScene = ({panel = 340}: SceneProps) => {
                     <Circle x={coin[0]} y={coin[1]} radius={coinR} fill="#e0a33d"
                             stroke={colors.text} strokeWidth={1.5}/>
                     <Text x={6} y={6}
-                          text={t("the cone tilts with the plank", "cone 은 판과 함께 기울어진다")}
+                          text={t("the cone tilts with the plank", "cone은 판과 함께 기울어진다")}
                           fontSize={11} fill={colors.muted}/>
                 </Layer>
             </Stage>
@@ -151,10 +151,10 @@ const InclineScene = ({panel = 340}: SceneProps) => {
                 {" · "}
                 {slipping
                     ? <span className="font-semibold" style={{color: "#e0533d"}}>
-                        {t("α is past the cone: the coin slides", "α 가 cone 을 벗어났다. 동전이 미끄러진다")}
+                        {t("α is past the cone: the coin slides", "α가 cone을 벗어났다. 동전이 미끄러진다")}
                     </span>
                     : <span className="font-semibold" style={{color: "var(--accent)"}}>
-                        {t("gravity still fits inside the cone: the coin sticks", "중력이 아직 cone 안에 담긴다. 동전은 붙어 있다")}
+                        {t("gravity still fits inside the cone: the coin sticks", "중력이 아직 cone 안에 있다. 동전은 미끄러지지 않는다")}
                     </span>}
             </div>
         </div>
@@ -165,8 +165,8 @@ const FrictionConeIncline = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "Coulomb friction as a cone: tilt the plank and the coin slips at exactly α = tan⁻¹μ, the cone's half-angle",
-            "cone 으로 본 Coulomb 마찰: 판을 기울이면 정확히 cone 의 반각 α = tan⁻¹μ 에서 동전이 미끄러지기 시작한다",
+            "Coulomb friction as a cone: tilt the plank and the coin starts to slip at α = tan⁻¹μ, the cone's half-angle",
+            "cone으로 본 Coulomb 마찰: 판을 기울이면 cone의 반각 α = tan⁻¹μ에서 동전이 미끄러지기 시작한다",
         )}
         tight
         bodyClassName="w-fit"

@@ -200,15 +200,15 @@ const ViaScene = ({width, height}: SceneProps) => {
                 <span className="tabular-nums font-semibold" style={{minWidth: 190}}>
                     {passing
                         ? <span style={{color: ARROW_COLOR}}>
-                            {t(`passing P${passing + 1} exactly along its arrow`,
-                                `P${passing + 1} 를 지정한 화살표 방향 그대로 통과 중`)}
+                            {t(`passing P${passing + 1} along its arrow`,
+                                `P${passing + 1}를 화살표 방향으로 통과 중`)}
                         </span>
                         : <span>t = {tNow.toFixed(2)} s</span>}
                 </span>
             </div>
             <div className="w-full text-xs text-muted text-center">
                 <span style={{color: ARROW_COLOR}} className="font-semibold">
-                    → {t("drag: the velocity to stamp at each via", "드래그: 각 via 에서 찍을 통과 속도")}
+                    → {t("drag: the velocity at each via point", "드래그: 각 via point의 통과 속도")}
                 </span>
                 {" · "}
                 <span style={{color: DOT_COLOR}} className="font-semibold">
@@ -223,8 +223,8 @@ const ViaPointTrajectory = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "via-point trajectory · drag the orange arrows, press play, and watch the dot stamp through each via in exactly that direction",
-            "Via Point Trajectory · 주황 화살표를 끌어 놓고 재생하면, 점이 각 via 를 정확히 그 방향으로 찍고 지나간다"
+            "via-point trajectory · drag the orange arrows, then press play: the dot passes each via point in that direction",
+            "Via Point Trajectory · 주황 화살표를 끌어 놓고 재생하면, 점이 각 via point를 그 방향으로 지나간다"
         )}
         tight
         bodyClassName="w-fit"

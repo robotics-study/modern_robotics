@@ -177,7 +177,7 @@ const TwistScene = ({panel = 300}: SceneProps) => {
                             {blockedAmt > EPS && (
                                 <Text x={6} y={H - 20}
                                       text={t("red = the part of your pull the fingers block",
-                                          "빨강 = 손가락이 막아 버린 성분")}
+                                          "빨강 = 손가락이 막은 성분")}
                                       fontSize={11} fill="#e0533d"/>
                             )}
                         </Layer>
@@ -219,14 +219,14 @@ const TwistScene = ({panel = 300}: SceneProps) => {
                         </Layer>
                     </Stage>
                     <span className="text-xs text-muted">
-                        {t("each finger cuts this space in half", "손가락 하나가 이 공간을 반씩 자른다")}
+                        {t("each finger cuts this space in half", "손가락 하나가 이 공간을 반으로 나눈다")}
                     </span>
                 </div>
             </div>
             <div className="text-xs text-muted text-center tabular-nums">
                 {nFingers === 3 && !tried
                     ? t("with three fingers the shaded region is a single point: v = 0. try pulling",
-                        "손가락 셋이면 허용 영역이 점 하나, v = 0 이다. 끌어 보면 안다")
+                        "손가락 셋이면 허용 영역이 점 하나(v = 0)뿐이다. 끌어 보라")
                     : tried
                         ? <span>
                             {t("contact labels", "접촉 라벨")}{" "}
@@ -235,7 +235,7 @@ const TwistScene = ({panel = 300}: SceneProps) => {
                             </span>
                             {blockedAmt > EPS && (
                                 <span className="font-semibold" style={{color: "#e0533d"}}>
-                                    {" · "}{t("part of the pull is blocked", "끌던 힘의 일부가 막혔다")}
+                                    {" · "}{t("part of the pull is blocked", "끌려는 방향의 일부 성분이 막혔다")}
                                 </span>
                             )}
                         </span>
@@ -249,8 +249,8 @@ const TwistConeExplorer = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "pull the hexagon with your mouse: free directions follow your hand, blocked components are cut away (red). one finger = one half-plane of allowed velocities",
-            "육각형을 마우스로 끌어 보라. 빈 방향으로는 손을 따라오고, 손가락을 뚫는 성분은 잘려 나간다 (빨강). 손가락 하나 = 허용 속도의 반평면 하나",
+            "pull the hexagon with your mouse: it follows in free directions, and blocked components are shown in red. each finger limits the allowed velocities to a half-plane",
+            "육각형을 마우스로 끌어 보라. 막히지 않은 방향으로는 마우스를 따라오고, 손가락에 막힌 성분은 빨간색으로 표시된다. 손가락 하나가 허용 속도를 반평면으로 제한한다",
         )}
         tight
         bodyClassName="w-fit"

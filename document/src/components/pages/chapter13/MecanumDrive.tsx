@@ -219,8 +219,8 @@ const MecanumScene = ({panel = 340}: SceneProps) => {
             <div className="text-xs text-muted text-center tabular-nums">
                 u = ({u.map((v) => v.toFixed(1)).join(", ")}) rad/s
                 {" · "}
-                {t("sideways: front pair and rear pair fight each other's rollers",
-                    "옆걸음에서는 대각선 바퀴끼리 같은 편이 된다")}
+                {t("sideways: diagonal wheels turn the same way, and the two diagonals turn opposite ways",
+                    "옆걸음: 대각선 바퀴끼리 같은 방향으로, 두 대각선은 서로 반대로 돈다")}
             </div>
         </div>
     );
@@ -230,8 +230,8 @@ const MecanumDrive = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "four mecanum wheels: choose a chassis velocity (ω, vx, vy) and u = H(0)Vb assigns each wheel its driving speed. sideways and diagonal motion need no steering at all",
-            "mecanum 바퀴 네 개: 몸체 속도 (ω, vx, vy) 를 고르면 u = H(0)Vb 가 각 바퀴의 구동 속도를 정해 준다. 조향 없이 옆걸음과 대각선 주행이 된다",
+            "four mecanum wheels: choose a chassis velocity (ω, vx, vy) and u = H(0)Vb assigns each wheel its driving speed. sideways and diagonal motion need no steering",
+            "mecanum 바퀴 네 개: 차체 속도 (ω, vx, vy)를 고르면 u = H(0)Vb가 각 바퀴의 구동 속도를 정해 준다. 조향 없이 옆걸음과 대각선 주행이 된다",
         )}
         tight
         bodyClassName="w-fit"

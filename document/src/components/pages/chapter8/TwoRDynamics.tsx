@@ -276,8 +276,8 @@ const TwoRScene = ({width, height}: SceneProps) => {
                 </div>
                 {tau[0] !== 0 && tau[1] === 0 && Math.abs(aNow2) > 0.05 && (
                     <div className="text-center font-semibold" style={{color: "var(--accent)"}}>
-                        {t("coupling: τ₂ = 0, yet θ̈₂ ≠ 0 (off-diagonal M₁₂ at work)",
-                            "결합: τ₂ = 0 인데 θ̈₂ ≠ 0 (비대각 M₁₂ 가 하는 일)")}
+                        {t("coupling: τ₂ = 0, yet θ̈₂ ≠ 0 (because of the off-diagonal M₁₂)",
+                            "결합: τ₂ = 0인데 θ̈₂ ≠ 0 (비대각 항 M₁₂ 때문)")}
                     </div>
                 )}
             </div>
@@ -288,7 +288,7 @@ const TwoRScene = ({width, height}: SceneProps) => {
 const TwoRDynamics = () => {
     const t = useTr();
     return <CanvasFigure
-        label={t("forward dynamics · a 2R arm as a double pendulum", "Forward Dynamics · 이중 진자로서의 2R 팔")}
+        label={t("forward dynamics · a 2R arm as a double pendulum", "Forward Dynamics · 이중 진자처럼 움직이는 2R 팔")}
         tight
         bodyClassName="w-fit"
         className="w-full"

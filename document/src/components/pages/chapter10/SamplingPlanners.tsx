@@ -215,8 +215,8 @@ const SamplingScene = ({panel = 340}: SceneProps) => {
             : prm.phase === "edges"
                 ? t(`connecting k = ${prmK} neighbors: ${prm.edges.length} edges`, `k = ${prmK} 최근접 연결: 간선 ${prm.edges.length}개`)
                 : prm.path.length > 0
-                    ? t("roadmap built, A* query answered", "roadmap 완성, A* 질의 응답")
-                    : t("roadmap built, but start and goal are disconnected", "roadmap 완성, 그러나 시작-목표가 끊겨 있음");
+                    ? t("roadmap built, A* found a path", "roadmap 완성, A*로 경로를 찾았다")
+                    : t("roadmap built, but start and goal are disconnected", "roadmap 완성. 시작점과 목표가 연결되지 않았다");
 
     return (
         <div className="flex flex-col gap-2 items-center">
@@ -284,7 +284,7 @@ const SamplingScene = ({panel = 340}: SceneProps) => {
                         <input type="range" min={0.02} max={0.12} step={0.005} value={step}
                                onChange={(e) => setStep(parseFloat(e.target.value))}
                                className="w-full accent-[var(--accent)]"
-                               aria-label={t("RRT step size d", "RRT 걸음 크기 d")}/>
+                               aria-label={t("RRT step size d", "RRT step 크기 d")}/>
                         <span className="w-10 shrink-0 text-right tabular-nums">{step.toFixed(3)}</span>
                     </label>
                 </>
@@ -319,7 +319,7 @@ const SamplingPlanners = () => {
     return <CanvasFigure
         label={t(
             "sampling planners: an RRT grows toward the goal (single query), a PRM builds a reusable roadmap then queries it",
-            "sampling 플래너: RRT 는 목표를 향해 트리가 자라고 (single query), PRM 은 재사용할 roadmap 을 먼저 짓고 질의한다",
+            "sampling planner: RRT는 목표를 향해 트리를 키우고(single query), PRM은 재사용할 roadmap을 먼저 만든 뒤 query를 처리한다",
         )}
         tight
         bodyClassName="w-fit"

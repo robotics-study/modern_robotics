@@ -203,18 +203,18 @@ const CorScene = ({panel = 340}: SceneProps) => {
                         </>
                     )}
                     <Text x={6} y={6}
-                          text={t("click anywhere: put a hinge there and the body rotates about it",
-                              "아무 점이나 클릭해 보라. 그 자리에 경첩을 박고 몸을 돌려 본다")}
+                          text={t("click anywhere: the body rotates about that point",
+                              "아무 점이나 클릭해 보라. 그 점을 회전 중심으로 물체를 돌려 본다")}
                           fontSize={11} fill={colors.muted}/>
                 </Layer>
             </Stage>
             <div className="text-xs text-muted text-center tabular-nums">
-                {t("shaded = hinge positions that work for the chosen direction",
-                    "칠해진 곳 = 지금 고른 방향으로 돌려도 안 뚫리는 경첩 위치")}
+                {t("shaded = rotation centers that work for the chosen direction",
+                    "칠해진 곳 = 고른 방향으로 돌려도 접촉을 뚫지 않는 회전 중심")}
                 {analysis && sel && (
                     analysis.penetrating
                         ? <span className="font-semibold" style={{color: "#e0533d"}}>
-                            {" · "}{t("here it digs into a contact (✗)", "여기서는 접촉을 뚫는다 (✗)")}
+                            {" · "}{t("here it digs into a contact (✗)", "여기서는 접촉을 뚫고 들어간다 (✗)")}
                         </span>
                         : <span>
                             {" · "}{t("feasible, labels shown at each contact", "가능. 라벨은 각 접촉점 옆에 표시")}
@@ -229,8 +229,8 @@ const CorLabeler = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "every planar motion is a rotation about some hinge point (the CoR): click to place the hinge and see whether the body can swing, with labels B/Sl/Sr/R at each contact",
-            "평면 운동은 결국 어딘가에 경첩(CoR)을 박고 도는 회전이다. 경첩 자리를 클릭하면 몸이 돌 수 있는지, 각 접촉이 B/Sl/Sr/R 중 무엇이 되는지 바로 보인다",
+            "every planar motion is a rotation about some point (the CoR, at infinity for a translation): click to place it and see whether the body can rotate, with labels B/Sl/Sr/R at each contact",
+            "평면 운동은 모두 한 점(CoR)을 중심으로 한 회전이다(평행이동은 CoR이 무한대에 있는 경우). CoR 위치를 클릭하면 물체가 돌 수 있는지, 각 접촉이 B/Sl/Sr/R 중 무엇이 되는지 표시된다",
         )}
         tight
         bodyClassName="w-fit"

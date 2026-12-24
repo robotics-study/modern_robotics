@@ -119,18 +119,18 @@ const SpanScene = ({panel = 340}: SceneProps) => {
             <div className="text-xs text-muted text-center">
                 {mode === "span" && t(
                     "span: all linear combinations. two independent vectors already cover the plane",
-                    "span: 모든 선형 결합. 독립인 두 개만 있어도 이미 평면 전체다",
+                    "span: 모든 선형 결합. 독립인 벡터 두 개면 평면 전체를 만든다",
                 )}
                 {mode === "pos" && (posIsPlane
                     ? <span className="font-semibold" style={{color: "var(--accent)"}}>
                         {t("pos: the whole plane. three vectors surrounding the origin positively span R²",
-                            "pos: 평면 전체. 세 벡터가 원점을 둘러싸면 R² 를 positively span 한다")}
+                            "pos: 평면 전체. 세 벡터가 원점을 둘러싸면 R²를 positively span 한다")}
                     </span>
-                    : t("pos: a cone. pull the arrows into one half-plane and the span collapses to this wedge",
+                    : t("pos: a cone. with all arrows in one half-plane, the positive span is only this wedge",
                         "pos: 부채꼴. 화살표들이 한쪽 반평면에 모이면 이 부채꼴로 줄어든다"))}
                 {mode === "conv" && t(
                     "conv: coefficients are nonnegative and sum to 1, giving the polygon spanned by the tips",
-                    "conv: 계수가 0 이상이고 합이 1 이라, 끝점들이 만드는 다각형 안이 전부다",
+                    "conv: 계수가 0 이상이고 합이 1이므로, 끝점들이 만드는 다각형이 된다",
                 )}
             </div>
         </div>
@@ -141,8 +141,8 @@ const SpanExplorer = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "span, positive span, convex span of three draggable vectors. contacts can only push (coefficients ≥ 0), so it is pos, the wedge, that decides what a grasp can and cannot do",
-            "화살표 세 개로 보는 span · pos · conv. 접촉은 밀 수만 있어서 (계수 ≥ 0) grasp 가 할 수 있는 일을 결정하는 것은 부채꼴, 즉 pos 다",
+            "span, positive span, convex span of three draggable vectors. contacts can only push (coefficients ≥ 0), so pos (the wedge) determines what a grasp can do",
+            "화살표 세 개로 보는 span · pos · conv. 접촉은 밀 수만 있어서 (계수 ≥ 0) grasp가 할 수 있는 일은 pos(부채꼴)로 정해진다",
         )}
         tight
         bodyClassName="w-fit"

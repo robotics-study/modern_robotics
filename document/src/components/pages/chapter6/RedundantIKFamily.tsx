@@ -150,12 +150,12 @@ const RedundantScene = ({width, height}: SceneProps) => {
                         onClick={() => setPlaying((p) => !p)}
                         className="px-2.5 py-1 rounded border border-[var(--accent)] text-[var(--accent)] font-semibold"
                     >
-                        {playing ? "❚❚ Pause" : `▶ ${t("sweep the family", "해 가족 훑기")}`}
+                        {playing ? "❚❚ Pause" : `▶ ${t("sweep the family", "여러 해 훑기")}`}
                     </button>
                     <span className="tabular-nums">
                         {family.length === 0
                             ? t("goal unreachable: 0 solutions", "목표 도달 불가: 해 0개")
-                            : t("solutions: infinitely many (a 1-D family)", "해: 무한히 많음 (1차원 가족)")}
+                            : t("solutions: infinitely many (a 1-D family)", "해: 무한히 많음 (자유도 1)")}
                     </span>
                 </div>
             </div>
@@ -167,8 +167,8 @@ const RedundantIKFamily = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "a redundant 3R arm: the tip stays glued to the goal while the whole arm sweeps its family of IK solutions",
-            "redundant 3R 팔: tip 은 목표에 붙인 채, 팔 전체가 IK 해의 가족을 훑는다",
+            "a redundant 3R arm: the tip stays at the goal while the arm moves through its family of IK solutions",
+            "redundant 3R 팔: tip을 목표에 고정한 채 팔이 무한히 많은 IK 해를 따라 움직인다",
         )}
         tight
         bodyClassName="w-fit"

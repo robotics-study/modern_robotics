@@ -91,8 +91,8 @@ const WorkspaceComparison = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "different C-spaces, same workspace · both tips reach exactly the disk of radius 6",
-            "다른 C-space, 같은 작업 공간 · 두 팔의 tip 은 정확히 같은 반지름 6 원판에 닿는다",
+            "different C-spaces, same workspace · both tips reach the same disk of radius 6",
+            "다른 C-space, 같은 작업 공간 · 두 팔의 tip은 모두 반지름 6인 같은 원판에 닿는다",
         )}
         tight
         bodyClassName="w-fit"

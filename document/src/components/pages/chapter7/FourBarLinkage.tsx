@@ -172,7 +172,7 @@ const FourBarScene = ({width, height}: SceneProps) => {
                         assembly branch: {sign > 0 ? "▲" : "▼"}
                     </button>
                     <span>
-                        ψ = {sol.reachable ? `${Math.round((sol.psi * 180) / Math.PI)}°` : "—"}{" "}
+                        φ = {sol.reachable ? `${Math.round((sol.psi * 180) / Math.PI)}°` : "—"}{" "}
                         {singular
                             ? <span className="text-[var(--accent)] font-semibold">· bifurcation (branches meet)</span>
                             : <span>· regular</span>}
@@ -187,7 +187,7 @@ const FourBarScene = ({width, height}: SceneProps) => {
                           stroke={colors.border} strokeWidth={1}/>
                     <KText x={CS_PAD} y={CS_H - CS_PAD + 4} text="θ 0" fontSize={11} fill={colors.muted}/>
                     <KText x={CS_W - CS_PAD - 18} y={CS_H - CS_PAD + 4} text="2π" fontSize={11} fill={colors.muted}/>
-                    <KText x={2} y={CS_PAD - 6} text="ψ +π" fontSize={11} fill={colors.muted}/>
+                    <KText x={2} y={CS_PAD - 6} text="φ +π" fontSize={11} fill={colors.muted}/>
                     <KText x={4} y={CS_H - CS_PAD - 10} text="−π" fontSize={11} fill={colors.muted}/>
                     {otherSeg.map((seg, i) => (
                         <KLine key={`other-${i}`} points={seg} stroke={colors.muted} strokeWidth={1.5}
@@ -214,8 +214,8 @@ const FourBarLinkage = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "four-bar linkage · sweep θ; the C-space panel shows ψ(θ) and its bifurcations",
-            "Four-Bar Linkage · θ 를 훑는다; C-space 패널은 ψ(θ) 와 그 분기점을 보여준다"
+            "four-bar linkage · sweep θ; the C-space panel shows φ(θ) and its bifurcations",
+            "Four-Bar Linkage · θ를 바꾸면 C-space 패널에 φ(θ)와 분기점이 나타난다"
         )}
         tight
         bodyClassName="w-fit"

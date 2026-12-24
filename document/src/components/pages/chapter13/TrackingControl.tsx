@@ -6,8 +6,8 @@ import {useTr} from "../../../libs/i18n";
 
 // 직선 도로를 달리는 기준 자세(회색 유령)를 쫓아가는 diff-drive 의 추종 제어 비교.
 //  - 선형 P (책 13.29): 몸 앞의 점 P 만 기준점으로 끌어당긴다. 방향에 대한 항이 없어서,
-//    거꾸로 보고 시작하면 "점은 잘 쫓아가는데 몸은 뒤집힌 채" 영원히 후진으로 달린다
-//    (책 그림 13.19 의 cusp). 검은 화살표(몸이 보는 방향)와 주황 화살표(실제 진행 방향)가
+//    거꾸로 보고 시작하면 한동안 후진으로 끌려가며 자취에 cusp 를 남긴다
+//    (책 그림 13.19). 검은 화살표(몸이 보는 방향)와 주황 화살표(실제 진행 방향)가
 //    반대를 가리키는 것이 그 상태다.
 //  - 비선형 (책 13.31): 방향 오차 φe 가 법칙 안에 들어 있어 몸을 돌려 세운 뒤 전진으로
 //    수렴한다.
@@ -163,7 +163,7 @@ const TrackingScene = ({panel = 360}: SceneProps) => {
                     setStart("mild");
                     stateRef.current = startPose("mild");
                 })}
-                {btn(start === "reversed", t("start: facing backwards", "시작: 거꾸로 보고"), () => {
+                {btn(start === "reversed", t("start: facing backwards", "시작: 거꾸로 향함"), () => {
                     setStart("reversed");
                     stateRef.current = startPose("reversed");
                 })}
@@ -224,13 +224,13 @@ const TrackingScene = ({panel = 360}: SceneProps) => {
                 {s.backward
                     ? <span className="font-semibold" style={{color: "#e0533d"}}>
                         {t("being dragged backwards: the law tracks the point and ignores the heading",
-                            "뒤로 끌려가는 중: 이 법칙은 점만 쫓고 방향은 신경 쓰지 않는다")}
+                            "뒤로 끌려가는 중: 이 법칙은 점만 쫓고 방향은 고려하지 않는다")}
                     </span>
                     : posErr < 0.16 && phieAbs < 0.35
                         ? <span className="font-semibold" style={{color: "var(--accent)"}}>
                             {s.cusps.length > 0
                                 ? t("converged, but the ✕ cusps show where it was dragged backwards",
-                                    "수렴했지만, 자취의 ✕ 가 뒤로 끌려갔던 cusp 지점이다")
+                                    "수렴했다. 자취의 ✕는 뒤로 끌려갔던 cusp 지점이다")
                                 : t("tracking forward, heading aligned", "전진 추종, 방향까지 맞음")}
                         </span>
                         : t("converging...", "수렴하는 중...")}
@@ -244,7 +244,7 @@ const TrackingControl = () => {
     return <CanvasFigure
         label={t(
             "start the robot facing backwards: the linear point-tracking law drags it in reverse and leaves cusps (✕) in the trail, while the nonlinear law turns the body around first",
-            "거꾸로 보고 시작시켜 보라. 선형 점 추종 법칙은 로봇을 한동안 뒤로 끌고 다니며 자취에 cusp(✕)를 남기고, 비선형 법칙은 몸부터 돌려 세운다",
+            "로봇을 거꾸로 향한 채 출발시켜 보라. 선형 점 추종 법칙에서는 로봇이 한동안 후진하며 자취에 cusp(✕)를 남긴다. 비선형 법칙에서는 먼저 방향을 돌린다",
         )}
         tight
         bodyClassName="w-fit"

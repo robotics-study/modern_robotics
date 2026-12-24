@@ -156,8 +156,8 @@ const ManipulabilityEllipse = () => {
     const t = useTr()
     return <CanvasFigure
         label={t(
-            "manipulability ellipse · in which directions can the tip move fast? long axis = easy, short axis = hard",
-            "manipulability 타원 · 팁이 어느 방향으로 빨리 움직일 수 있나? 긴 축 = 쉽다, 짧은 축 = 어렵다",
+            "manipulability ellipse · in which directions can the tip move fast? long axis = fast, short axis = slow",
+            "manipulability 타원 · 팁이 어느 방향으로 빨리 움직일 수 있나? 긴 축 = 빠름, 짧은 축 = 느림",
         )}
         tight
         bodyClassName="w-fit"

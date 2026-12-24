@@ -177,7 +177,7 @@ const ForceScene = ({panel = 340}: SceneProps) => {
                     {/* 목표 */}
                     <Text x={12} y={10}
                           text={t(`goal: make the dial read ${fd.toFixed(0)} N`,
-                              `목표: 눈금이 ${fd.toFixed(0)} N 을 가리키게 누르기`)}
+                              `목표: 눈금이 ${fd.toFixed(0)} N을 가리키게 누르기`)}
                           fontSize={12} fill={colors.muted}/>
                 </Layer>
             </Stage>
@@ -191,7 +191,7 @@ const ForceScene = ({panel = 340}: SceneProps) => {
                           fontSize={10} fill={colors.muted}/>
                     <Line points={s.hist.flatMap((v, i) => [(i / (HIST_N - 1)) * W, fY(v)])}
                           stroke="#e0533d" strokeWidth={2.5} lineCap="round" lineJoin="round"/>
-                    <Text x={6} y={6} text={t("dial reading over time", "눈금이 시간에 따라 움직인 기록")}
+                    <Text x={6} y={6} text={t("dial reading over time", "시간에 따른 눈금 변화")}
                           fontSize={11} fill={colors.muted}/>
                 </Layer>
             </Stage>
@@ -207,19 +207,19 @@ const ForceScene = ({panel = 340}: SceneProps) => {
                 </span>
                 {" / "}{t("goal", "목표")} {fd.toFixed(0)} N
                 {mode === "ff" && s.time > 2 && Math.abs(err - W_TOOL) < 0.6 && (
-                    <span> · {t("off by exactly the tool's 2 N", "공구 무게 2 N 만큼 정확히 초과")}</span>
+                    <span> · {t("off by the tool's 2 N", "공구 무게 2 N만큼 초과")}</span>
                 )}
                 {unstable && (
                     <span className="font-semibold" style={{color: "#e0533d"}}>
-                        {" · "}{t("Kfi too high: the loop is ringing", "Kfi 가 너무 크다: 루프가 울리고 있다")}
+                        {" · "}{t("Kfi too high: the loop oscillates", "Kfi가 너무 크다: 루프가 진동한다")}
                     </span>
                 )}
                 <div>
                     {mode === "ff"
                         ? t("feedforward never looks at the dial, so it cannot notice the extra 2 N",
-                            "feedforward 는 눈금을 보지 않으므로, 더해진 2 N 을 알아챌 방법이 없다")
-                        : t("the integrator keeps trimming until the dial matches the goal exactly",
-                            "적분기가 눈금과 목표가 정확히 같아질 때까지 계속 다듬는다")}
+                            "feedforward는 눈금을 보지 않으므로, 더해진 2 N을 알아챌 방법이 없다")
+                        : t("the integrator keeps correcting until the dial matches the goal",
+                            "적분기가 눈금이 목표와 같아질 때까지 계속 보정한다")}
                 </div>
             </div>
         </div>
@@ -231,7 +231,7 @@ const ForceControlSim = () => {
     return <CanvasFigure
         label={t(
             "force control on a scale: pressing blind leaves the unmodeled 2 N on the dial, watching the dial with PI removes it",
-            "저울로 본 force 제어: 눈금을 안 보고 누르면 모델에 없던 2 N 이 눈금에 그대로 남고, 눈금을 보며 PI 로 조절하면 사라진다",
+            "저울로 본 force 제어: 눈금을 안 보고 누르면 모델에 없던 2 N이 눈금에 그대로 남고, 눈금을 보며 PI로 조절하면 사라진다",
         )}
         tight
         bodyClassName="w-fit"

@@ -61,7 +61,7 @@ const VelocityScene = ({panel = 300}: SceneProps) => {
     // PI 오차 동역학 θ̈e + Kp θ̇e + Ki θe = 0 의 감쇠비. 상태줄에서 근의 위치를 알려준다.
     const zeta = ki > 0 ? kp / (2 * Math.sqrt(ki)) : Infinity;
     const regime = mode === "P"
-        ? t("1st-order decay toward θe = c/Kp", "1차 감쇠, θe → c/Kp 로 수렴")
+        ? t("1st-order decay toward θe = c/Kp", "1차 감쇠, θe → c/Kp로 수렴")
         : zeta > 1.02 ? "overdamped" : zeta < 0.98 ? "underdamped" : "critically damped";
 
     const slider = (label: string, val: number, set: (v: number) => void,
@@ -101,7 +101,7 @@ const VelocityScene = ({panel = 300}: SceneProps) => {
                               stroke={colors.muted} strokeWidth={1.5} dash={[6, 5]}/>
                         <Line points={thetas.flatMap((v, i) => [pX(i), tY(v)])}
                               stroke={colors.accent} strokeWidth={2.5} lineCap="round" lineJoin="round"/>
-                        <Text x={6} y={6} text={t("θ(t) vs θd(t) (dashed ramp)", "θ(t) 와 θd(t) (점선 ramp)")}
+                        <Text x={6} y={6} text={t("θ(t) vs θd(t) (dashed ramp)", "θ(t)와 θd(t) (점선 ramp)")}
                               fontSize={11} fill={colors.muted}/>
                     </Layer>
                 </Stage>
@@ -146,8 +146,8 @@ const VelocityControlSim = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "P control chases the ramp with a constant lag c/Kp; adding I erases it; too much Ki brings overshoot",
-            "P 제어는 ramp 를 c/Kp 만큼 뒤처진 채 쫓아간다. I 를 더하면 그 오차가 사라지고, Ki 가 지나치면 overshoot 가 생긴다",
+            "P control follows the ramp with a constant lag c/Kp. Adding I removes the lag, and too much Ki causes overshoot",
+            "P 제어는 ramp를 c/Kp만큼 뒤처진 채 따라간다. I를 더하면 그 오차가 사라지고, Ki가 너무 크면 overshoot가 생긴다",
         )}
         tight
         bodyClassName="w-fit"

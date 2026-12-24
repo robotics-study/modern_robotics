@@ -116,7 +116,7 @@ const WrenchIntuitionScene = ({width, height}: SceneProps) => {
                 </div>
                 <div className="text-center">
                     {t("drag r along the dashed line (m stays put) or off it (m changes)",
-                        "r 를 점선(작용선)을 따라 끌면 m 은 그대로, 선을 벗어나면 m 이 변한다")}
+                        "r을 점선(작용선)을 따라 끌면 m은 그대로이고, 선을 벗어나면 m이 변한다")}
                 </div>
             </div>
         </div>
@@ -128,7 +128,7 @@ const WrenchIntuition = () => {
     return <CanvasFigure
         label={t(
             "a force off the origin twists as well as pushes · m = r × f, |m| = |f|·d",
-            "원점을 벗어난 힘은 밀기만 하지 않고 비튼다 · m = r × f, |m| = |f|·d",
+            "원점을 벗어난 힘은 물체를 밀면서 비튼다 · m = r × f, |m| = |f|·d",
         )}
         tight
         bodyClassName="w-fit"

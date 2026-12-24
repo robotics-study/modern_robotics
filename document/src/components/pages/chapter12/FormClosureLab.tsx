@@ -161,15 +161,15 @@ const FormClosureScene = ({panel = 340}: SceneProps) => {
             <div className="text-xs text-muted text-center">
                 {closed
                     ? <span className="font-semibold" style={{color: "var(--accent)"}}>
-                        {t("form closure: the four normals positively span the wrench space, no twist survives",
-                            "form closure: 네 normal 이 wrench 공간을 positively span 해서 살아남는 twist 가 없다")}
+                        {t("form closure: the four normals positively span the wrench space, no twist is allowed",
+                            "form closure: 네 normal이 wrench 공간을 positively span하므로 허용되는 twist가 없다")}
                     </span>
                     : <span className="font-semibold" style={{color: "#e0533d"}}>
                         {count === 3
                             ? t("3 fingers can never form-close a planar body: it always escapes (min. 4 needed)",
-                                "손가락 3개로는 어떤 배치도 실패한다. 항상 빠져나간다 (평면은 최소 4개)")
+                                "손가락 3개로는 어떻게 놓아도 form closure가 안 된다 (평면은 최소 4개)")
                             : t("not form closure: the body escapes along the ghost motion",
-                                "form closure 실패: 몸체가 유령이 보여 주는 twist 로 빠져나간다")}
+                                "form closure 실패: 물체가 흐리게 표시된 방향으로 빠져나간다")}
                     </span>}
             </div>
         </div>
@@ -180,8 +180,8 @@ const FormClosureLab = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "form closure lab: drag four frictionless fingers around a square until no escaping twist remains; with three fingers the body always leaks out",
-            "form closure 실험실: 마찰 없는 손가락 넷을 끌어 사각형을 가둬 보라. 셋으로는 어떻게 놓아도 몸체가 새어 나간다",
+            "form closure lab: drag four frictionless fingers around a square until no escaping twist remains; with three fingers the body can always escape",
+            "form closure 실험실: 마찰 없는 손가락 네 개를 끌어 사각형을 고정해 보라. 세 개로는 어떻게 놓아도 물체가 빠져나간다",
         )}
         tight
         bodyClassName="w-fit"

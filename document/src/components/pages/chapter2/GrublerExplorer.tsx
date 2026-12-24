@@ -62,15 +62,15 @@ const MECHS: Mech[] = [
         key: "parallelogram",
         name: {en: "parallelogram", ko: "평행사변형 링크"},
         counts: {
-            en: "m = 3, N = 5, J = 6 revolute joints. Yet watch it move with 1 DOF!",
-            ko: "m = 3, N = 5, J = 6 revolute 관절. 그런데 보라, 자유도 1 로 움직인다!",
+            en: "m = 3, N = 5, J = 6 revolute joints. It still moves with 1 DOF.",
+            ko: "m = 3, N = 5, J = 6 revolute 관절. 그런데도 자유도 1로 움직인다.",
         },
         formula: String.raw`\mathrm{dof} = 3(5-1-6) + 6 = 0 \;\;(\text{actual: } 1)`,
         note: {
             en: "The middle link duplicates a constraint, so the joint constraints are not independent and " +
                 "Grübler gives only a lower bound. Remove any one parallel link (N = 4, J = 4) → 1 DOF.",
-            ko: "가운데 링크는 이미 있는 제약을 복제할 뿐이라 관절 제약들이 독립이 아니고, Grübler 는 하한만 " +
-                "준다. 평행 링크 하나를 지우고 (N = 4, J = 4) 다시 세면 자유도 1 이 나온다.",
+            ko: "가운데 링크는 이미 있는 제약을 반복한다. 그래서 관절 제약들이 독립이 아니고, Grübler 공식은 하한만 " +
+            "준다. 평행 링크 하나를 지우고(N = 4, J = 4) 다시 세면 자유도 1이 나온다.",
         },
     },
     {
@@ -298,8 +298,8 @@ const GrublerExplorer = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "Grübler's formula, worked out · each mechanism moves with exactly its DOF's worth of inputs",
-            "Grübler 공식 대입 연습 · 각 메커니즘은 정확히 자기 자유도만큼의 입력으로 움직인다",
+            "Grübler's formula, worked out · each mechanism needs as many inputs as it has DOF",
+            "Grübler 공식 대입 연습 · 각 메커니즘을 움직이는 데 필요한 입력 수는 자유도와 같다",
         )}
         tight
         bodyClassName="w-fit"

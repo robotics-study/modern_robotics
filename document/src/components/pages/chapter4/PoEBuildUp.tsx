@@ -191,8 +191,8 @@ const PoEScene = ({width, height}: SceneProps) => {
                 </div>
                 <div className="text-center">
                     {mode === "space"
-                        ? t("order 3 → 2 → 1: the farthest joint first, then inward. Each factor screws everything outward of it",
-                            "순서 3 → 2 → 1: 가장 먼 관절부터 안쪽으로. 각 인자는 자기 바깥의 전부를 screw 운동시킨다")
+                        ? t("order 3 → 2 → 1: the farthest joint first, then inward. Each factor moves everything outward of it",
+                            "순서 3 → 2 → 1: 가장 먼 관절부터 안쪽으로. 각 인자는 그 관절 바깥쪽 전체를 screw 운동시킨다")
                         : t("order 1 → 2 → 3: the nearest joint first, then outward. The final pose is the same",
                             "순서 1 → 2 → 3: 가장 가까운 관절부터 바깥으로. 최종 자세는 같다")}
                 </div>
@@ -206,7 +206,7 @@ const PoEBuildUp = () => {
     return <CanvasFigure
         label={t(
             "the PoE product applied one joint at a time · space form goes 3→2→1, body form 1→2→3, same final pose",
-            "PoE 곱을 관절 하나씩 적용하기 · space form 은 3→2→1, body form 은 1→2→3, 최종 자세는 동일",
+            "PoE 곱을 관절 하나씩 적용하기 · space form은 3→2→1, body form은 1→2→3, 최종 자세는 같다",
         )}
         tight
         bodyClassName="w-fit"

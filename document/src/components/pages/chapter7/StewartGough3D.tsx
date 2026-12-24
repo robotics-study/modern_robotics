@@ -147,7 +147,7 @@ const SGScene = ({canvasClassName}: SceneProps) => {
                     onClick={() => setPlaying((v) => !v)}
                     className="px-2.5 py-1 rounded border border-[var(--accent)] text-[var(--accent)] font-semibold"
                 >
-                    {playing ? "❚❚ Pause" : `▶ ${t("move the platform", "플랫폼 흔들기")}`}
+                    {playing ? "❚❚ Pause" : `▶ ${t("move the platform", "플랫폼 움직이기")}`}
                 </button>
                 <span className="tabular-nums">
                     s = [{lengths.map((l) => l.toFixed(2)).join(", ")}]
@@ -165,8 +165,8 @@ const StewartGough3D = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "Stewart–Gough platform (6×SPS) structural schematic: as the pose moves, the six leg lengths are read off instantly",
-            "Stewart–Gough 플랫폼 (6×SPS) 구조 모식도: 자세가 움직이는 동안 여섯 다리 길이가 즉시 읽힌다",
+            "Stewart–Gough platform (6×SPS) structural schematic: the six leg lengths follow directly from the pose",
+            "Stewart–Gough 플랫폼 (6×SPS) 구조 모식도: 자세를 정하면 여섯 다리 길이가 바로 계산된다",
         )}
         className="w-full sm:w-2/3 mx-auto"
         bodyClassName="w-[min(100%,104vh)]"

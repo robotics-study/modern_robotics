@@ -213,7 +213,7 @@ const PhasePlaneScene = ({width, height}: SceneProps) => {
                 </div>
                 <div className="text-center">
                     {t("gray: no torque can keep the arm on the path (above the velocity limit curve)",
-                        "회색: 어떤 토크로도 팔을 경로에 붙들 수 없는 상태 (velocity limit curve 위)")}
+                        "회색: 어떤 토크로도 팔이 경로를 유지할 수 없는 상태 (velocity limit curve 위)")}
                 </div>
             </div>
         </div>
@@ -225,7 +225,7 @@ const TimeOptimalPhasePlane = () => {
     return <CanvasFigure
         label={t(
             "time-optimal time scaling of the Ch.8 2R arm along a joint-space line: bang-bang in the (s, ṡ) phase plane",
-            "8장 2R 팔을 관절 공간 직선에 구속한 시간 최적 time scaling: (s, ṡ) phase plane 의 bang-bang",
+            "8장의 2R 팔이 관절 공간 직선을 따라갈 때의 시간 최적 time scaling: (s, ṡ) phase plane에서 본 bang-bang",
         )}
         tight
         bodyClassName="w-fit"

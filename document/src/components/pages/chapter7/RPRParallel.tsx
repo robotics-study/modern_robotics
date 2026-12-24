@@ -132,7 +132,7 @@ const RPRParallel = () => {
     return <CanvasFigure
         label={t(
             "3-RPR parallel mechanism · leg lengths follow directly from the platform pose",
-            "3-RPR Parallel Mechanism · 다리 길이는 플랫폼 자세에서 곧바로 나온다"
+            "3-RPR Parallel Mechanism · 플랫폼 자세를 정하면 다리 길이가 바로 계산된다"
         )}
         tight
         bodyClassName="w-fit"

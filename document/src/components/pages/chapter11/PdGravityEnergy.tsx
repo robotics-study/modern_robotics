@@ -154,9 +154,9 @@ const EnergyScene = ({panel = 300}: SceneProps) => {
                             <Line points={sim.v.slice(0, f + 1).flatMap((val, i) => [pX(i), vY(val)])}
                                   stroke={colors.accent} strokeWidth={2.8}
                                   lineCap="round" lineJoin="round"/>
-                            <Text x={6} y={6} text={t("V(t): never rises", "V(t): 절대 늘지 않는다")}
+                            <Text x={6} y={6} text={t("V(t): never rises", "V(t): 늘지 않는다")}
                                   fontSize={11} fill={colors.accent}/>
-                            <Text x={6} y={20} text={t("|θe|(t): may wiggle", "|θe|(t): 흔들려도 된다")}
+                            <Text x={6} y={20} text={t("|θe|(t): may wiggle", "|θe|(t): 출렁일 수 있다")}
                                   fontSize={11} fill="#e0a33d"/>
                         </Layer>
                     </Stage>
@@ -172,12 +172,12 @@ const EnergyScene = ({panel = 300}: SceneProps) => {
             <div className="text-xs text-muted text-center tabular-nums">
                 {kd === 0
                     ? <span className="font-semibold" style={{color: "#e0533d"}}>
-                        {t("Kd = 0: V stays flat, the arm swings forever. LaSalle needs damping.",
-                            "Kd = 0: V 가 수평선이 되고 팔은 영원히 흔들린다. LaSalle 논증에는 damping 이 필요하다.")}
+                        {t("Kd = 0: V stays flat, the arm swings forever. The convergence proof needs damping.",
+                            "Kd = 0: V가 수평선이 되고 팔은 계속 흔들린다. 수렴을 증명하려면 damping이 필요하다.")}
                     </span>
                     : <span>
-                        {t("V̇ = −θ̇ᵀKdθ̇ ≤ 0 : energy only drains, so the arm must end at θe = 0",
-                            "V̇ = −θ̇ᵀKdθ̇ ≤ 0 : 에너지가 새기만 하므로 팔은 θe = 0 에서 끝날 수밖에 없다")}
+                        {t("V̇ = −θ̇ᵀKdθ̇ ≤ 0 : energy only decreases, and the arm converges to θe = 0",
+                            "V̇ = −θ̇ᵀKdθ̇ ≤ 0 : 에너지가 줄기만 하고 팔은 θe = 0으로 수렴한다")}
                     </span>}
             </div>
         </div>
@@ -188,8 +188,8 @@ const PdGravityEnergy = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "the energy argument, live: joint errors oscillate, but the error energy V only ever goes down. Set Kd = 0 and convergence dies with the damping",
-            "에너지 논증 실황: 관절 오차는 출렁이지만 오차 에너지 V 는 내려가기만 한다. Kd = 0 으로 두면 damping 과 함께 수렴도 사라진다",
+            "PD + gravity compensation: joint errors oscillate, but the error energy V never increases. With Kd = 0 there is no damping and the arm does not converge",
+            "PD + 중력 보상: 관절 오차는 출렁이지만 오차 에너지 V는 늘지 않는다. Kd = 0으로 두면 damping이 없어 수렴하지 않는다",
         )}
         tight
         bodyClassName="w-fit"

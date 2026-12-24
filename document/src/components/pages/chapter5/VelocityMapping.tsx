@@ -193,8 +193,8 @@ const VelocityMappingScene = ({zoom = 1}: {zoom?: number}) => {
                         <Circle x={tipPx.x} y={tipPx.y} radius={5} fill={colors.accent}/>
                     </CoordinateSystem>
                     <span className="text-xs text-muted">
-                        {t("2. the tip gets velocity J θ̇. Press ▶ to see it really move",
-                            "2. 팁이 속도 J θ̇ 를 얻는다. ▶ 를 눌러 진짜로 움직여 보라")}
+                        {t("2. the tip gets velocity J θ̇. Press ▶ to move the arm",
+                            "2. 팁의 속도는 J θ̇이다. ▶를 누르면 팔이 움직인다")}
                     </span>
                 </div>
             </div>
@@ -222,7 +222,7 @@ const VelocityMappingScene = ({zoom = 1}: {zoom?: number}) => {
                         }}
                         className="px-2.5 py-1 rounded border border-[var(--accent)] text-[var(--accent)] font-semibold"
                     >
-                        {playing ? "❚❚ Pause" : `▶ ${t("move with θ̇", "θ̇ 로 움직이기")}`}
+                        {playing ? "❚❚ Pause" : `▶ ${t("move with θ̇", "θ̇로 움직이기")}`}
                     </button>
                     <span>θ̇ = ({qd.x.toFixed(2)}, {qd.y.toFixed(2)})</span>
                     <span>J θ̇ = ({v.x.toFixed(2)}, {v.y.toFixed(2)})</span>
@@ -239,8 +239,8 @@ const VelocityMapping = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "pick joint speeds on the left — the tip gets velocity J θ̇: the parallelogram is everything |θ̇ᵢ| ≤ 1 can do, the dashed ellipse the iso-effort circle's image",
-            "왼쪽에서 관절속도를 고르면 팁이 J θ̇ 의 속도를 얻는다: 평행사변형은 |θ̇ᵢ| ≤ 1 로 낼 수 있는 속도 전부, 점선 타원은 같은 노력(‖θ̇‖=1)으로 낼 수 있는 속도들",
+            "pick joint speeds on the left and the tip gets velocity J θ̇ · parallelogram: all tip velocities with |θ̇ᵢ| ≤ 1, dashed ellipse: tip velocities at equal effort (‖θ̇‖ = 1)",
+            "왼쪽에서 관절속도를 고르면 팁 속도는 J θ̇ · 평행사변형: |θ̇ᵢ| ≤ 1로 낼 수 있는 속도 전체, 점선 타원: 같은 노력(‖θ̇‖ = 1)으로 낼 수 있는 속도",
         )}
         tight
         bodyClassName="w-fit"
