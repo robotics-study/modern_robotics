@@ -131,11 +131,9 @@ const Chapter6 = () => {
                 </p>}
             />
             <div className="overflow-x-auto">
-                <BlockMath math='\theta_1 = \operatorname{atan2}(p_y, p_x),
-\qquad
-\cos\theta_3 = \frac{p_x^2 + p_y^2 + p_z^2 - a_2^2 - a_3^2}{2a_2a_3} = D,
-\qquad
-\theta_3 = \operatorname{atan2}\big(\pm\sqrt{1 - D^2},\, D\big)'/>
+                <BlockMath math='\begin{gathered} \theta_1 = \operatorname{atan2}(p_y, p_x),
+\\[6pt] \cos\theta_3 = \frac{p_x^2 + p_y^2 + p_z^2 - a_2^2 - a_3^2}{2a_2a_3} = D,
+\\[6pt] \theta_3 = \operatorname{atan2}\big(\pm\sqrt{1 - D^2},\, D\big) \end{gathered}'/>
             </div>
             <div className="overflow-x-auto">
                 <BlockMath math='\theta_2 = \operatorname{atan2}\Big(p_z, \sqrt{p_x^2 + p_y^2}\Big)

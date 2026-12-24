@@ -119,9 +119,9 @@ const Chapter7 = () => {
                             <InlineMath math='\phi'/>가 없는 항으로 정리된다:</span>}
                     />
                     <div className="overflow-x-auto">
-                        <BlockMath math={`\\underbrace{(2L_3L_4 - 2L_1L_3\\cos\\theta)}_{\\alpha}\\cos\\phi
+                        <BlockMath math={`\\begin{gathered} \\underbrace{(2L_3L_4 - 2L_1L_3\\cos\\theta)}_{\\alpha}\\cos\\phi
 + \\underbrace{(-2L_1L_3\\sin\\theta)}_{\\beta}\\sin\\phi
-= \\underbrace{L_2^2 - L_4^2 - L_3^2 - L_1^2 + 2L_1L_4\\cos\\theta}_{\\gamma}`}/>
+\\\\[6pt] {}= \\underbrace{L_2^2 - L_4^2 - L_3^2 - L_1^2 + 2L_1L_4\\cos\\theta}_{\\gamma} \\end{gathered}`}/>
                     </div>
                     <T
                         en={<span>The coefficients <InlineMath math='\alpha, \beta, \gamma'/> depend only on{" "}

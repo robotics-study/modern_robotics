@@ -54,11 +54,9 @@ const Chapter12 = () => {
                 </p>}
             />
             <div className="overflow-x-auto">
-                <BlockMath math={`\\mathrm{span}(A) = \\Big\\{\\sum k_i a_i \\;\\Big|\\; k_i \\in \\mathbb{R}\\Big\\},
-                \\quad
-                \\mathrm{pos}(A) = \\Big\\{\\sum k_i a_i \\;\\Big|\\; k_i \\ge 0\\Big\\},
-                \\quad
-                \\mathrm{conv}(A) = \\Big\\{\\sum k_i a_i \\;\\Big|\\; k_i \\ge 0,\\; \\sum k_i = 1\\Big\\}`}/>
+                <BlockMath math={`\\begin{gathered} \\mathrm{span}(A) = \\Big\\{\\sum k_i a_i \\;\\Big|\\; k_i \\in \\mathbb{R}\\Big\\},
+                \\\\[6pt] \\mathrm{pos}(A) = \\Big\\{\\sum k_i a_i \\;\\Big|\\; k_i \\ge 0\\Big\\},
+                \\\\[6pt] \\mathrm{conv}(A) = \\Big\\{\\sum k_i a_i \\;\\Big|\\; k_i \\ge 0,\\; \\sum k_i = 1\\Big\\} \\end{gathered}`}/>
             </div>
             <T
                 en={<p>

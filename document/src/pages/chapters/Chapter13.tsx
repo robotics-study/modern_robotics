@@ -78,12 +78,12 @@ const Chapter13 = () => {
                 </p>}
             />
             <div className="overflow-x-auto">
-                <BlockMath math={`\\begin{bmatrix} v_x \\\\ v_y \\end{bmatrix}
+                <BlockMath math={`\\begin{gathered} \\begin{bmatrix} v_x \\\\ v_y \\end{bmatrix}
                 = v_{\\mathrm{drive}}\\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix}
                 + v_{\\mathrm{slide}}\\begin{bmatrix} -\\sin\\gamma \\\\ \\cos\\gamma \\end{bmatrix}
-                \\;\\Rightarrow\\;
+                \\\\[6pt] {}\\Rightarrow\\;
                 v_{\\mathrm{drive}} = v_x + v_y\\tan\\gamma, \\qquad
-                u = \\frac{v_{\\mathrm{drive}}}{r} = \\frac{1}{r}(v_x + v_y\\tan\\gamma)`}/>
+                u = \\frac{v_{\\mathrm{drive}}}{r} = \\frac{1}{r}(v_x + v_y\\tan\\gamma) \\end{gathered}`}/>
             </div>
             <T
                 en={<p>

@@ -359,7 +359,7 @@ s(t) = \\begin{cases} \\tfrac12 a t^2 \\\\[2pt] vt - \\tfrac{v^2}{2a} \\\\[2pt] 
                     계수는 다음과 같다.
                 </p>}
             />
-            <BlockMath math={`a_{j0} = \\beta_j, \\quad a_{j1} = \\dot\\beta_j, \\quad a_{j2} = \\frac{3\\beta_{j+1} - 3\\beta_j - 2\\dot\\beta_j\\Delta T_j - \\dot\\beta_{j+1}\\Delta T_j}{\\Delta T_j^{\\,2}}, \\quad a_{j3} = \\frac{2\\beta_j + (\\dot\\beta_j + \\dot\\beta_{j+1})\\Delta T_j - 2\\beta_{j+1}}{\\Delta T_j^{\\,3}}`}/>
+            <BlockMath math={`\\begin{gathered} a_{j0} = \\beta_j, \\quad a_{j1} = \\dot\\beta_j, \\\\[6pt] a_{j2} = \\frac{3\\beta_{j+1} - 3\\beta_j - 2\\dot\\beta_j\\Delta T_j - \\dot\\beta_{j+1}\\Delta T_j}{\\Delta T_j^{\\,2}}, \\\\[6pt] a_{j3} = \\frac{2\\beta_j + (\\dot\\beta_j + \\dot\\beta_{j+1})\\Delta T_j - 2\\beta_{j+1}}{\\Delta T_j^{\\,3}} \\end{gathered}`}/>
             <T
                 en={<p>
                     Matching each segment's endpoint position and velocity makes the assembled trajectory continuous in

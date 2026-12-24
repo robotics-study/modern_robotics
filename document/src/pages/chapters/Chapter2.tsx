@@ -203,7 +203,7 @@ const Chapter2 = () => {
             />
             <div className="overflow-x-auto">
                 <BlockMath
-                    math='\text{dof} \;=\; \underbrace{m(N-1)}_{\text{rigid-body freedoms}} \;-\; \underbrace{\textstyle\sum_{i=1}^{J} c_i}_{\text{joint constraints}} \;=\; m(N-1) - \sum_{i=1}^{J}(m - f_i) \;=\; m(N-1-J) + \sum_{i=1}^{J} f_i'/>
+                    math='\begin{gathered} \text{dof} \;=\; \underbrace{m(N-1)}_{\text{rigid-body freedoms}} \;-\; \underbrace{\textstyle\sum_{i=1}^{J} c_i}_{\text{joint constraints}} \\[6pt] {}= m(N-1) - \sum_{i=1}^{J}(m - f_i) \;=\; m(N-1-J) + \sum_{i=1}^{J} f_i \end{gathered}'/>
             </div>
             <T
                 en={<p>
