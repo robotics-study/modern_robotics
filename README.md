@@ -4,7 +4,7 @@
 
 Interactive study notes for **Kevin M. Lynch & Frank C. Park's**
 **_[Modern Robotics: Mechanics, Planning, and Control](https://hades.mech.northwestern.edu/index.php/Modern_Robotics)_**
-— all 13 chapters, bilingual (EN · 한국어), with an interactive simulation for every key concept.
+Covers all 13 chapters in English and Korean (한국어), with interactive figures.
 
 🔗 **[Open the live site →](https://robotics-study.github.io/modern_robotics/)**
 
@@ -53,8 +53,7 @@ This repo has two parts:
 
 Each chapter page combines prose (English and Korean) with KaTeX-rendered derivations and
 interactive figures: **Babylon.js** 3D scenes for spatial concepts and **Konva** 2D canvases for
-planar ones. Every derivation is worked step by step, and every major concept has a simulation
-you can drag, tune, or break.
+planar ones. Derivations are worked out step by step, and most figures have sliders or draggable parts.
 
 ## Chapters
 
@@ -69,7 +68,7 @@ you can drag, tune, or break.
 | 7  | Kinematics of Closed Chains    | Five-bar and Stewart–Gough; multiple FK branches; actuation singularities                      | —           |
 | 8  | Dynamics of Open Chains        | Lagrangian & Newton–Euler; mass matrix geometry; motors, gearing, friction                     | —           |
 | 9  | Trajectory Generation          | Time scalings, via points, time-optimal scaling along a path                                   | —           |
-| 10 | Motion Planning                | A*, grids, RRT/PRM, potential fields, smoothing — all as live planners                         | —           |
+| 10 | Motion Planning                | A*, grids, RRT/PRM, potential fields, smoothing; interactive planners                         | —           |
 | 11 | Robot Control                  | Error dynamics, PID bounds, computed torque, force/hybrid/impedance control sims               | —           |
 | 12 | Grasping and Manipulation      | Contact kinematics, form/force closure labs, friction cones, the meter-stick trick             | —           |
 | 13 | Wheeled Mobile Robots          | Mecanum kinematics, Lie-bracket parallel parking, Dubins paths, odometry drift, mobile manipulation | —      |
@@ -79,15 +78,15 @@ you can drag, tune, or break.
 
 ## Features
 
-- 🌏 **Bilingual** — every page in English and Korean (`?lang=ko`), with per-language metadata.
-- 🕹️ **A simulation per concept** — draggable, parameterized figures with live readouts; the
-  heavy 3D bundles load lazily per chapter.
-- 🧮 **Step-by-step math** — every formula is derived in numbered steps, typeset with KaTeX.
-- 🔍 **Search** — client-side index over all chapters and sections, in both languages.
-- 🌗 **Light / dark** — follows the system `prefers-color-scheme`.
-- 📈 **SEO-ready** — per-chapter prerendered HTML shells with baked titles, descriptions,
+- 🌏 **Bilingual**: every page in English and Korean (`?lang=ko`), with per-language metadata.
+- 🕹️ **Interactive figures**: draggable, parameterized figures with live readouts. The 3D bundles
+  load lazily per chapter.
+- 🧮 **Step-by-step math**: derivations typeset with KaTeX.
+- 🔍 **Search**: client-side index over all chapters and sections, in both languages.
+- 🌗 **Light / dark**: follows the system `prefers-color-scheme`.
+- 📈 **SEO**: per-chapter prerendered HTML shells with baked titles, descriptions,
   canonical/hreflang links and JSON-LD, plus a generated `sitemap.xml` and `robots.txt`.
-- 📱 **Responsive** — mobile layout with a collapsible sidebar and full-screen figure modals.
+- 📱 **Responsive**: mobile layout with a collapsible sidebar and full-screen figure modals.
 
 ## Tech stack
 
@@ -178,15 +177,14 @@ SPA fallback.
 
 ### Authoring chapters
 
-Every chapter should **teach visually, not just in prose** — each major concept gets an
-interactive or animated figure. When adding or expanding a chapter:
+Each major concept in a chapter should have an interactive or animated figure. When adding or expanding a chapter:
 
 - Add a visualization per key concept: a **Babylon.js** 3D scene (`components/3d/`) for
   spatial ideas, or a **Konva** 2D scene (`components/2d/`) for planar ones. Prefer
   interactivity (drag / sliders / live readouts) where the concept has parameters; make the
   object itself move rather than only shading abstract spaces.
 - Write both English and Korean prose (`<T en ko/>`), and register the chapter's section
-  titles in `pages/chapters/index.ts` — the Korean strings must match the rendered `<h2>`
+  titles in `pages/chapters/index.ts`. The strings must match the rendered `<h2>`
   text exactly, since the sidebar, TOC, and search anchors derive from them.
 - Wrap each figure in `CanvasFigure` (caption + full-screen modal) and reuse the shared
   building blocks (`Physics3DCanvas`, `AxisTriad`, `CobotParts`, `CoordinateCanvas`) rather
@@ -199,7 +197,7 @@ interactive or animated figure. When adding or expanding a chapter:
 ## License
 
 The original source code of this project (the web app and sample code) is released under the
-[MIT](https://opensource.org/licenses/MIT) license — see [`LICENSE`](./LICENSE).
+[MIT](https://opensource.org/licenses/MIT) license. See [`LICENSE`](./LICENSE).
 
 The MIT license covers only this project's own code. The underlying textbook, _Modern Robotics_
 by Lynch & Park (Cambridge University Press, 2017), remains the copyright of its authors and

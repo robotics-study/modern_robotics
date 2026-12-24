@@ -231,7 +231,7 @@ const ArmScene = ({canvasClassName, kind}: SceneProps) => {
                 {" · "}
                 <span className="font-semibold">
                     {t("striped ring: rotation, colored like the triad axis it turns about (double arrow = sliding)",
-                        "줄무늬 링: 회전 (색 = 도는 축, RGB 삼축과 같은 색 · 양방향 화살표 = 미끄럼)")}
+                        "줄무늬 링: 회전 (색은 회전축에 해당하는 RGB 축의 색 · 양방향 화살표는 직선 이동)")}
                 </span>
                 {" · "}
                 <span style={{color: "#d9453a"}} className="font-semibold">● wrist center</span>
@@ -245,7 +245,7 @@ export const Puma3D = () => {
     return <CanvasFigure
         label={t(
             "PUMA-type (6R) structural schematic: elbow is revolute; the three wrist axes pass through the red wrist center",
-            "PUMA 형 (6R) 구조 모식도: 팔꿈치가 revolute 이고, 손목 세 축이 빨간 wrist center 를 지난다",
+            "PUMA형 (6R) 구조 모식도: 팔꿈치가 revolute이고, 손목 세 축이 빨간 wrist center를 지난다",
         )}
         className="w-full sm:w-2/3 mx-auto"
         bodyClassName="w-[min(100%,104vh)]"
@@ -260,7 +260,7 @@ export const Stanford3D = () => {
     return <CanvasFigure
         label={t(
             "Stanford-type (RRPRRR) structural schematic: the elbow is replaced by a telescoping prismatic joint",
-            "Stanford 형 (RRPRRR) 구조 모식도: 팔꿈치가 망원경식 prismatic 관절로 바뀌었다",
+            "Stanford형 (RRPRRR) 구조 모식도: 팔꿈치 대신 길이가 늘어나는 prismatic 관절을 쓴다",
         )}
         className="w-full sm:w-2/3 mx-auto"
         bodyClassName="w-[min(100%,104vh)]"

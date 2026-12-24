@@ -8,9 +8,9 @@ project structure.
 Interactive study notes for Lynch & Park's *Modern Robotics*. Two parts:
 
 - `document/` — the deployed web app (React 18 + Vite 6 + TypeScript). All app work happens here.
-- `sample_code/` — standalone Python / C++ reference implementations, grouped by chapter.
+- `sample_code/` — standalone Python reference implementations, grouped by chapter.
 
-Chapters are pages addressed by query param: `…/?chapter=<N>`.
+Chapters are pages at `/chapter/<N>/` (the old `?chapter=<N>` form redirects there).
 
 ## Chapters must be visual
 
@@ -60,6 +60,6 @@ looping **animation** (e.g. the rotating frame, screw-motion helix).
 ## Verify
 
 The dev server runs from `document/` (`yarn dev`). After changing a figure, load the affected
-chapter (`?chapter=<N>`) and confirm it renders and animates/reacts with no console errors — a
+chapter (`/chapter/<N>/`) and confirm it renders and animates/reacts with no console errors — a
 passing `yarn build` / typecheck alone does not prove a canvas works. Run `yarn build` before
 opening a PR.

@@ -98,7 +98,7 @@ const CSpaceScene = ({width, height}: SceneProps) => {
                     <Text x={8} y={CS_H / 2 - 6} text="θ2" fontSize={11} fontStyle="bold" fill={colors.text}/>
                     <Circle x={csX(theta[0])} y={csY(theta[1])} radius={5.5} fill={colors.accent}/>
                     <Text x={CS_PAD} y={6} width={CS_W - 2 * CS_PAD} align="center"
-                          text="C-space · dashed edges wrap around (a torus)" fontSize={11} fill={colors.muted}/>
+                          text="C-space · dashed edges wrap around (torus)" fontSize={11} fill={colors.muted}/>
                 </Layer>
             </Stage>
         </div>
@@ -110,7 +110,7 @@ const CSpacePreview2R = () => {
     return <CanvasFigure
         label={t(
             "2R arm · two numbers (θ1, θ2) specify the whole configuration; the square of all (θ1, θ2) is the C-space",
-            "2R 팔 · 두 수 (θ1, θ2)가 configuration 전체를 지정한다; 모든 (θ1, θ2)의 정사각형이 곧 C-space다",
+            "2R 팔 · 두 수 (θ1, θ2)가 configuration 전체를 지정한다. 모든 (θ1, θ2)를 모은 정사각형이 C-space다",
         )}
         tight
         bodyClassName="w-fit"

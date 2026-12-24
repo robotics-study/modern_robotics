@@ -137,8 +137,8 @@ const ErrorDynamicsExplorer = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "slide ζ and ωn: roots further left settle faster, roots further off the real axis overshoot more",
-            "ζ 와 ωn 을 움직여 보라. 근이 왼쪽으로 갈수록 빨리 정착하고, 실축에서 멀어질수록 overshoot 가 커진다",
+            "slide ζ and ωn: roots further left settle faster, roots at a larger angle from the negative real axis overshoot more",
+            "ζ와 ωn을 움직여 보라. 근이 왼쪽으로 갈수록 빨리 정착하고, 음의 실축에서 벗어난 각도가 클수록 overshoot가 커진다",
         )}
         tight
         bodyClassName="w-fit"

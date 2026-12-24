@@ -101,7 +101,7 @@ const NewtonEulerScene = ({width, height}: SceneProps) => {
         ? t(`forward pass: link ${step + 1} acceleration`, `순방향 패스: 링크 ${step + 1} 가속도`)
         : step <= 5
             ? t(`backward pass: mass ${6 - step} force → joint torque`, `역방향 패스: 질량 ${6 - step} 힘 → 관절 토크`)
-            : t("done: all joint torques known", "완료: 모든 관절 토크 확보");
+            : t("done: all joint torques known", "완료: 모든 관절 토크를 구했다");
 
     // 지금 스텝에서 실제로 계산된 수치를 문장으로 말해 준다.
     const narration = (() => {
@@ -110,7 +110,7 @@ const NewtonEulerScene = ({width, height}: SceneProps) => {
             const a = sol.acc[i];
             return t(
                 `a${i + 1} = parent's motion + joint ${i + 1}'s θ̇, θ̈ contribution = (${a.x.toFixed(1)}, ${a.y.toFixed(1)}) m/s²`,
-                `a${i + 1} = 부모의 운동 + 관절 ${i + 1} 의 θ̇, θ̈ 기여 = (${a.x.toFixed(1)}, ${a.y.toFixed(1)}) m/s²`,
+                `a${i + 1} = 부모의 운동 + 관절 ${i + 1}의 θ̇, θ̈ 기여 = (${a.x.toFixed(1)}, ${a.y.toFixed(1)}) m/s²`,
             );
         }
         if (step <= 5) {
@@ -118,12 +118,12 @@ const NewtonEulerScene = ({width, height}: SceneProps) => {
             const f = sol.forces[i];
             return t(
                 `f${i + 1} = m${i + 1}(a${i + 1} − g) = (${f.x.toFixed(1)}, ${f.y.toFixed(1)}) N, its moment joins every joint inboard of it`,
-                `f${i + 1} = m${i + 1}(a${i + 1} − g) = (${f.x.toFixed(1)}, ${f.y.toFixed(1)}) N, 이 힘의 모멘트가 안쪽 모든 관절에 더해진다`,
+                `f${i + 1} = m${i + 1}(a${i + 1} − g) = (${f.x.toFixed(1)}, ${f.y.toFixed(1)}) N, 이 힘의 모멘트가 base 쪽의 모든 관절에 더해진다`,
             );
         }
         return t(
-            `τ = (${sol.tau.map((v) => v.toFixed(1)).join(", ")}) N·m: the inverse dynamics answer for this (θ, θ̇, θ̈)`,
-            `τ = (${sol.tau.map((v) => v.toFixed(1)).join(", ")}) N·m: 이 (θ, θ̇, θ̈) 에 대한 inverse dynamics 의 답`,
+            `τ = (${sol.tau.map((v) => v.toFixed(1)).join(", ")}) N·m: the inverse dynamics solution for this (θ, θ̇, θ̈)`,
+            `τ = (${sol.tau.map((v) => v.toFixed(1)).join(", ")}) N·m: 이 (θ, θ̇, θ̈)에 대한 inverse dynamics의 해`,
         );
     })();
 
@@ -209,7 +209,7 @@ const NewtonEulerScene = ({width, height}: SceneProps) => {
                     </span>
                     {" · "}
                     <span style={{color: FORCE_COLOR}} className="font-semibold">
-                        → {t("required force m(a − g) (backward)", "요구 힘 m(a − g) (역방향)")}
+                        → {t("required force m(a − g) (backward)", "필요한 힘 m(a − g) (역방향)")}
                     </span>
                     {" · "}
                     <span style={{color: TAU_COLOR}} className="font-semibold">
@@ -225,8 +225,8 @@ const NewtonEulerPasses = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "Newton–Euler in action: accelerations propagate out (purple), forces collect back in (red), torques appear at each joint",
-            "Newton–Euler 실행 장면: 가속도가 밖으로 전파되고 (보라), 힘이 안으로 모이며 (빨강), 관절마다 토크가 나온다",
+            "Newton–Euler: accelerations are computed from the base out (purple), forces from the tip back in (red), giving the torque at each joint",
+            "Newton–Euler: 가속도는 base에서 끝점 쪽으로(보라), 힘은 끝점에서 base 쪽으로(빨강) 계산해 각 관절의 토크를 구한다",
         )}
         tight
         bodyClassName="w-fit"

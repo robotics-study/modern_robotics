@@ -208,8 +208,8 @@ const ScrewVsDecoupled3D = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "two straight lines in SE(3): the same Xstart → Xend by a screw motion and by a decoupled motion",
-            "SE(3) 의 두 가지 직선: 같은 Xstart → Xend 를 screw 운동으로, 그리고 decoupled 운동으로",
+            "two straight-line paths in SE(3): the same Xstart → Xend by a screw motion and by a decoupled motion",
+            "SE(3)의 두 가지 직선 경로: 같은 Xstart → Xend를 screw 운동과 decoupled 운동으로 잇는다",
         )}
         className="w-full sm:w-2/3 mx-auto"
         bodyClassName="w-[min(100%,104vh)]"

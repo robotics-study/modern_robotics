@@ -189,7 +189,7 @@ const ImpedanceScene = ({panel = 340}: SceneProps) => {
                     <Line points={[0, hY(0), W, hY(0)]} stroke={colors.border} strokeWidth={1}/>
                     <Line points={s.hist.flatMap((v, i) => [(i / (HIST_N - 1)) * W, hY(v)])}
                           stroke={colors.accent} strokeWidth={2} lineCap="round" lineJoin="round"/>
-                    <Text x={6} y={6} text={t("x(t), rolling", "x(t), 흐르는 기록")} fontSize={11}
+                    <Text x={6} y={6} text={t("x(t), rolling", "x(t) 기록")} fontSize={11}
                           fill={colors.muted}/>
                 </Layer>
             </Stage>
@@ -202,7 +202,7 @@ const ImpedanceScene = ({panel = 340}: SceneProps) => {
                 {regime} · ζ = {zeta.toFixed(2)} · ωn = {Math.sqrt(k / m).toFixed(1)} rad/s
                 {" · "}
                 {zeta < 0.3
-                    ? t("feels bouncy: it rings after you let go", "통통 튀는 느낌: 놓으면 여운이 남는다")
+                    ? t("feels bouncy: it rings after you let go", "통통 튀는 느낌: 놓은 뒤에도 한동안 진동한다")
                     : zeta > 1
                         ? t("feels thick: it oozes back with no bounce", "끈적한 느낌: 튀지 않고 스르륵 돌아온다")
                         : t("light bounce, settles quickly", "살짝 튀고 금방 가라앉는다")}
@@ -216,7 +216,7 @@ const ImpedanceSandbox = () => {
     return <CanvasFigure
         label={t(
             "impedance control makes the robot feel like a virtual mass-spring-damper: depending on M, B, K the same cart becomes a bouncy spring, jelly, or a heavy door",
-            "impedance 제어의 목표는 로봇이 가상 질량-스프링-댐퍼처럼 느껴지게 만드는 것이다. 같은 카트가 M, B, K 에 따라 통통 스프링이 되기도, 젤리가 되기도, 무거운 문이 되기도 한다",
+            "impedance 제어는 로봇이 가상 질량-스프링-댐퍼처럼 느껴지게 한다. 같은 카트라도 M, B, K에 따라 스프링, 젤리, 무거운 문처럼 느껴진다",
         )}
         tight
         bodyClassName="w-fit"

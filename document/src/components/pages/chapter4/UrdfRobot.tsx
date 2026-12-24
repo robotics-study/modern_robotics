@@ -179,14 +179,14 @@ const NOTES: {tag: string; body: ReactNode}[] = [
         tag: "xacro:property",
         body: <T
             en={<>named constants for the chain's dimensions, referenced as <code>${"{l1}"}</code>.</>}
-            ko={<>체인 치수를 위한 이름 붙은 상수들로, <code>${"{l1}"}</code> 처럼 참조된다.</>}
+            ko={<>체인 치수에 이름을 붙인 상수다. <code>${"{l1}"}</code>처럼 참조한다.</>}
         />,
     },
     {
         tag: "xacro:macro",
         body: <T
-            en={<>a parameterized, reusable block: <code>bar_link</code> stamps out all three links from one definition instead of repeating them.</>}
-            ko={<>매개변수화된 재사용 블록. <code>bar_link</code> 가 반복 없이 하나의 정의로 세 링크를 모두 찍어낸다.</>}
+            en={<>a parameterized, reusable block: one <code>bar_link</code> definition generates all three links.</>}
+            ko={<>매개변수를 받는 재사용 블록. <code>bar_link</code> 정의 하나로 세 링크를 모두 만든다.</>}
         />,
     },
     {
@@ -200,19 +200,19 @@ const NOTES: {tag: string; body: ReactNode}[] = [
         tag: "joint type=\"revolute\"",
         body: <T
             en={<>a rotating joint. <code>parent</code>→<code>child</code> builds the tree, <code>axis</code> is
-                the rotation axis, <code>origin</code> is the fixed transform to the parent link (the{" "}
-                <InlineMath math='T_{i-1,i}'/> forward kinematics multiplies), and <code>limit</code> bounds its
+                the rotation axis, <code>origin</code> is the fixed transform from the parent link (
+                <InlineMath math='T_{i-1,i}'/> at zero joint angle), and <code>limit</code> bounds its
                 travel.</>}
-            ko={<>Revolute Joint. <code>parent</code>→<code>child</code> 가 트리를 세우고, <code>axis</code> 는
-                회전 축, <code>origin</code> 은 부모 링크로의 고정 변환(Forward Kinematics가 곱하는{" "}
-                <InlineMath math='T_{i-1,i}'/>), <code>limit</code> 은 그 가동 범위를 제한한다.</>}
+            ko={<>Revolute Joint. <code>parent</code>→<code>child</code>가 트리 구조를 만든다. <code>axis</code>는
+            회전 축, <code>origin</code>은 부모 링크를 기준으로 한 고정 변환(관절각이 0일 때의{" "}
+            <InlineMath math='T_{i-1,i}'/>), <code>limit</code>은 가동 범위다.</>}
         />,
     },
     {
         tag: "build",
         body: <T
             en={<>at build time xacro expands every property and macro into plain URDF.</>}
-            ko={<>빌드 시점에 xacro 가 모든 property 와 macro 를 순수 URDF 로 전개한다.</>}
+            ko={<>빌드할 때 xacro가 모든 property와 macro를 일반 URDF로 전개한다.</>}
         />,
     },
 ];

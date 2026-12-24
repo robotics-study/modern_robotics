@@ -9,8 +9,8 @@ import {useTr} from "../../../libs/i18n";
 
 // 작업 공간의 장애물이 C-space 에서 어떤 모양이 되는지 직접 본다. 왼쪽은 2R 팔과 장애물
 // A·B·C 가 있는 작업 공간, 오른쪽은 (θ1, θ2) C-space 지도이고, 지도의 색칠된 영역이 그
-// 색 장애물과의 충돌 configuration 전체다. 지도 위 점을 끌면 팔이 따라 움직여, "장애물이
-// Cfree 를 몇 개의 연결 성분으로 쪼갠다"를 손으로 확인할 수 있다.
+// 색 장애물과의 충돌 configuration 전체다. 지도 위 점을 끌면 팔이 따라 움직여, 각 영역이
+// 어느 장애물과의 충돌인지 확인할 수 있다.
 const L1 = 1.0, L2 = 0.8;
 const RESOLUTION = 0.012;
 const GRID = 96;
@@ -173,7 +173,7 @@ const CSpaceScene = ({panel = 260}: SceneProps) => {
                 θ = ({(th[0] * 180 / Math.PI).toFixed(0)}°, {(th[1] * 180 / Math.PI).toFixed(0)}°) ·{" "}
                 {hit >= 0
                     ? <span className="font-semibold" style={{color: OBSTACLES[hit].color}}>
-                        {t(`colliding with ${OBSTACLES[hit].label}`, `${OBSTACLES[hit].label} 와 충돌 중`)}
+                        {t(`colliding with ${OBSTACLES[hit].label}`, `${OBSTACLES[hit].label}와 충돌 중`)}
                     </span>
                     : <span className="font-semibold" style={{color: "var(--accent)"}}>
                         {t("collision-free", "충돌 없음")}
@@ -187,8 +187,8 @@ const CSpaceObstacle2R = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "workspace obstacles become C-space obstacles: drag the point and watch Cfree split into islands",
-            "작업 공간 장애물이 C-space 장애물이 된다: 점을 끌어 Cfree 가 섬으로 쪼개지는 것을 보라",
+            "workspace obstacles become C-space obstacles: drag the point to see which obstacle each colored region belongs to",
+            "작업 공간 장애물이 C-space 장애물이 된다: 점을 끌어 색칠된 영역이 각각 어느 장애물과의 충돌인지 확인해 보라",
         )}
         tight
         bodyClassName="w-fit"

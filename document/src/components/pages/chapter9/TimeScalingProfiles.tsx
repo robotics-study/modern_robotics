@@ -311,7 +311,7 @@ const TimeScalingProfiles = () => {
     return <CanvasFigure
         label={tr(
             "time scaling · s(t), ṡ(t), s̈(t) for cubic / quintic / trapezoidal",
-            "Time Scaling · cubic / quintic / trapezoidal 의 s(t), ṡ(t), s̈(t)"
+            "Time Scaling · cubic / quintic / trapezoidal의 s(t), ṡ(t), s̈(t)"
         )}
         tight
         bodyClassName="w-fit"

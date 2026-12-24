@@ -185,7 +185,7 @@ const ParkingScene = ({panel = 340}: SceneProps) => {
             <div className="text-xs text-muted text-center tabular-nums">
                 {s.lastNet
                     ? <span>
-                        {t("net motion per cycle (in body frame): sideways", "사이클당 순 이동 (몸좌표): 옆")}{" "}
+                        {t("net motion per cycle (in body frame): sideways", "사이클당 순 이동 (body frame): 옆")}{" "}
                         <span className="font-semibold" style={{color: "var(--accent)"}}>
                             {s.lastNet[2].toFixed(3)}
                         </span>
@@ -195,12 +195,12 @@ const ParkingScene = ({panel = 340}: SceneProps) => {
                             <span> · |{t("sideways", "옆")}| / ε² ≈{" "}
                                 <span className="font-semibold">{ratio.toFixed(2)}</span>{" "}
                                 {t("(approaches a constant as ε shrinks: the O(ε²) law)",
-                                    "(ε 을 줄일수록 일정한 값으로 다가간다: O(ε²) 법칙)")}
+                                    "(ε을 줄일수록 일정한 값으로 다가간다: O(ε²) 법칙)")}
                             </span>
                         )}
                     </span>
-                    : t("press ▶: forward, spin, back, spin. no sideways control exists, yet the car crabs sideways",
-                        "▶ 를 눌러 보라. 전진·회전·후진·회전뿐인데 차가 옆으로 기어간다")}
+                    : t("press ▶: forward, spin, back, spin. there is no sideways control, but the car still moves sideways",
+                        "▶ 를 눌러 보라. 전진·회전·후진·회전만으로 차가 옆으로 조금씩 움직인다")}
             </div>
         </div>
     );
@@ -211,7 +211,7 @@ const ParallelParking = () => {
     return <CanvasFigure
         label={t(
             "the Lie bracket as parallel parking: cycling g1, g2, −g1, −g2 produces a net sideways motion of size O(ε²), a direction no control field provides",
-            "평행주차로 본 Lie bracket: g1, g2, −g1, −g2 를 한 바퀴 돌면 어떤 control field 에도 없는 옆 방향으로 O(ε²) 만큼 순 이동이 생긴다",
+            "평행주차로 본 Lie bracket: g1, g2, −g1, −g2를 한 사이클 돌면 어떤 control field에도 없는 옆 방향으로 O(ε²) 만큼 순 이동이 생긴다",
         )}
         tight
         bodyClassName="w-fit"

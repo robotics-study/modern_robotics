@@ -165,16 +165,16 @@ const MassMatrixScene = ({width, height}: SceneProps) => {
                 ))}
                 <div className="text-center tabular-nums pt-1">
                     {t("push the handle around the tip: this direction feels like",
-                        "팁 주위 핸들을 돌려 보라: 이 방향으로 팔은")}{" "}
+                        "끝점 주위의 핸들을 돌려 보라. 이 방향에서 느껴지는 질량은")}{" "}
                     <span className="font-semibold" style={{color: FORCE_COLOR}}>
                         {feltMass === Infinity ? "∞" : feltMass.toFixed(2)} kg
                     </span>
-                    {t(", acceleration", " 처럼 무겁고, 가속도는")}{" "}
+                    {t(", acceleration", ", 가속도는")}{" "}
                     <span className="font-semibold">{accMag.toFixed(2)} m/s²</span>
                 </div>
                 <div className="text-center">
                     {t("ellipse: accelerations from a 1 N push in every direction. Fold/straighten the arm and it reshapes.",
-                        "타원: 모든 방향으로 1 N 씩 밀었을 때의 가속도 전부. 팔을 접거나 펴면 모양이 바뀐다.")}
+                        "타원: 각 방향으로 1 N씩 밀었을 때의 가속도. 팔을 접거나 펴면 모양이 바뀐다.")}
                 </div>
             </div>
         </div>
@@ -186,7 +186,7 @@ const MassMatrixEllipse = () => {
     return <CanvasFigure
         label={t(
             "grab the tip and push: the same 1 N feels heavy in one direction and light in another",
-            "끝점을 잡고 밀어 보라: 같은 1 N 인데 어떤 방향은 무겁고 어떤 방향은 가볍다",
+            "끝점을 잡고 밀어 보라: 같은 1 N이라도 방향에 따라 무겁거나 가볍게 느껴진다",
         )}
         tight
         bodyClassName="w-fit"

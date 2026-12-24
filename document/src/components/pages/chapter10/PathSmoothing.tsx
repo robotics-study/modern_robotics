@@ -193,8 +193,8 @@ const PathSmoothing = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "smoothing a planner's jerky path: random shortcuts monotonically shorten it, an elastic band relaxes it smooth",
-            "플래너의 삐걱대는 경로 다듬기: 무작위 shortcut 은 길이를 단조 감소시키고, elastic band 는 매끄럽게 풀어 준다",
+            "smoothing a planner's jerky path: random shortcuts shorten it step by step, and an elastic band smooths it",
+            "planner가 낸 꺾인 경로 다듬기: 무작위 shortcut은 경로를 점점 짧게 만들고, elastic band는 매끄럽게 만든다",
         )}
         tight
         bodyClassName="w-fit"

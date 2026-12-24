@@ -254,7 +254,7 @@ const BasinScene = ({panel = 250}: {panel?: number}) => {
                         </Layer>
                     </Stage>
                     <span className="text-xs text-muted">
-                        {t("drag ✛ to pick the initial guess", "✛ 를 끌어 초기 추정을 고른다")}
+                        {t("drag ✛ to pick the initial guess", "✛를 끌어 초기 추정을 고른다")}
                     </span>
                 </div>
             </div>
@@ -283,8 +283,8 @@ const BasinOfAttraction = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "pick a starting guess on the map: the dashed path shows the iteration walking to that basin's solution",
-            "지도에서 출발점을 고르면, 점선 경로가 그 basin 의 해까지 걸어가는 반복 과정을 보여준다",
+            "pick a starting guess on the map: the dashed path shows the iteration converging to that basin's solution",
+            "지도에서 출발점을 고르면 그 basin의 해로 수렴하는 반복 과정이 점선 경로로 나타난다",
         )}
         tight
         bodyClassName="w-fit"

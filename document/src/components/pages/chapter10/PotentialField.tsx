@@ -8,7 +8,7 @@ import {useTr} from "../../../libs/i18n";
 // gradient descent 로 내려간다. 파라미터 슬라이더가 핵심 체험이다:
 //  - d_range (영향 범위) 와 k_rep 을 키우면 문 주변 반발이 겹쳐 문이 "닫히고" 문 앞이
 //    local minimum 이 된다 (기본값에서는 통과).
-//  - k_att 를 키우면 문은 뚫지만, goal 옆 기둥의 반발 때문에 정확히 goal 에 못 닿고 그 앞에
+//  - k_att 를 키우면 문은 뚫지만, goal 뒤쪽 벽의 척력 때문에 goal 에 못 닿고 그 앞에
 //    멈추는 것도 볼 수 있다 (인력+반발의 합은 goal 에서 최소가 아닐 수 있다).
 const GOAL = {x: 0.5, y: 0.8};
 
@@ -235,13 +235,13 @@ const PotentialScene = ({panel = 340}: SceneProps) => {
                         </span>
                     )}
                     {verdict === "" && (running
-                        ? t("descending...", "gradient descent 중...")
+                        ? t("descending...", "gradient descent 진행 중...")
                         : t("drag the start point and release", "시작점을 끌어다 놓아 보라"))}
                 </span>
             </div>
             <div className="text-xs text-muted text-center">
-                {t("try k_rep = 0.010, d_range = 0.20: the doorway 'closes' and a local minimum appears in front of it. High k_att pushes through, but the pillar's repulsion then stops the robot short of the goal.",
-                    "k_rep = 0.010, d_range = 0.20 으로 올려 보라: 문이 '닫히고' 문 앞이 local minimum 이 된다. k_att 를 키우면 문은 뚫지만, 이번엔 기둥의 반발이 goal 직전에서 로봇을 세운다.")}
+                {t("try k_rep = 0.010, d_range = 0.20: the doorway is effectively blocked and a local minimum appears in front of it. A high k_att gets the robot through, but the repulsion from the wall behind the goal then stops it just short of the goal.",
+                    "k_rep = 0.010, d_range = 0.20으로 올려 보라: 문이 사실상 막히고 문 앞에 local minimum이 생긴다. k_att를 키우면 문은 통과하지만, 이번에는 목표 뒤쪽 벽의 척력 때문에 로봇이 목표 직전에서 멈춘다.")}
             </div>
         </div>
     );
@@ -251,8 +251,8 @@ const PotentialField = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "potential field as a costmap: tune k_att, k_rep, d_range and watch the landscape and its local minima move",
-            "costmap 으로 본 potential field: k_att, k_rep, d_range 를 조절하며 지형과 local minimum 이 움직이는 것을 보라",
+            "potential field as a costmap: tune k_att, k_rep, d_range and see how the landscape and its local minima change",
+            "costmap으로 본 potential field: k_att, k_rep, d_range를 조절하며 지형과 local minimum이 어떻게 바뀌는지 보라",
         )}
         tight
         bodyClassName="w-fit"

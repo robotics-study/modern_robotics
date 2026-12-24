@@ -9,7 +9,7 @@ import {useTr} from "../../../libs/i18n";
 //  - 위: 정면에서 본 보드. 지우개가 왕복하며 낙서를 지운다 → x 방향은 motion 제어.
 //  - 아래: 위에서 내려다본 단면. 지우개가 보드를 파고드는 깊이와 누르는 힘이 보인다
 //    → z 방향은 force 제어 (PI 로 Fd 유지).
-// 낙서는 "지나가는 순간의 힘 × 머문 시간"만큼 지워지므로, "보드가 덜컹" 버튼으로 힘을
+// 낙서는 "지나가는 순간의 힘 × 머문 시간"만큼 지워지므로, "보드 흔들기" 버튼으로 힘을
 // 잠깐 꺼뜨리면 그 동안 지나간 자리만 덜 지워진 줄무늬로 남는다. 같은 방향에 힘과 움직임을
 // 동시에 명령할 수는 없고, 방향을 나눠서 하나씩 맡기는 것이 hybrid 제어다.
 const DT = 0.002;
@@ -157,7 +157,7 @@ const EraserScene = ({panel = 340}: SceneProps) => {
                     }, 1200);
                 }}
                         className="px-2.5 py-1 rounded-md text-xs font-semibold border border-border text-muted hover:text-[var(--text)] transition-colors">
-                    {t("jolt the board", "보드가 덜컹")}
+                    {t("jolt the board", "보드 흔들기")}
                 </button>
                 <button onClick={() => {
                     stateRef.current.quality = new Array(N_BINS).fill(0);
@@ -238,7 +238,7 @@ const EraserScene = ({panel = 340}: SceneProps) => {
                               fontSize={10} fill={colors.text}/>
                         <Text x={W * 0.02} y={H2 - 18}
                               text={t("top-down view: force control presses with F = " + fNow.toFixed(1) + " N",
-                                  "내려다본 단면: force 제어가 F = " + fNow.toFixed(1) + " N 으로 누른다")}
+                                  "내려다본 단면: force 제어가 F = " + fNow.toFixed(1) + " N으로 누른다")}
                               fontSize={11}
                               fill={onTarget ? "#e0533d" : "#e0a33d"}/>
                     </Layer>
@@ -255,10 +255,10 @@ const EraserScene = ({panel = 340}: SceneProps) => {
                 </span>
                 {" · "}
                 {t("the two views share the x axis: one controller owns x, the other owns the pressing direction",
-                    "두 그림은 x 축을 공유한다. x 는 motion 제어가, 누르는 방향은 force 제어가 따로 맡는다")}
+                    "두 그림은 x 축을 공유한다. x는 motion 제어가, 누르는 방향은 force 제어가 따로 맡는다")}
                 <div>
-                    {t("try the jolt: the force dies for a moment, and the strip passed during the dip stays darker",
-                        "덜컹을 눌러 보라. 힘이 잠깐 꺼지고, 그 사이 지나간 자리만 낙서가 진하게 남는다")}
+                    {t("try the jolt: the force drops for a moment, and the strip passed during the drop stays darker",
+                        "보드 흔들기를 눌러 보라. 힘이 잠깐 줄고, 그 사이 지나간 자리에는 낙서가 진하게 남는다")}
                 </div>
             </div>
         </div>
@@ -269,8 +269,8 @@ const EraserHybrid = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "hybrid motion-force control as whiteboard erasing: motion along the board, force into the board, at the same instant in different directions",
-            "화이트보드 지우기로 본 hybrid motion-force 제어: 보드를 따라서는 motion, 보드 안쪽으로는 force 를 같은 순간, 서로 다른 방향에 건다",
+            "hybrid motion-force control as whiteboard erasing: motion is controlled along the board and force into the board, at the same time",
+            "화이트보드 지우기로 본 hybrid motion-force 제어: 보드 면을 따라서는 motion을, 보드 안쪽으로는 force를 동시에 제어한다",
         )}
         tight
         bodyClassName="w-fit"

@@ -100,7 +100,7 @@ const TorusCSpace3D = () => {
     return <CanvasFigure
         label={t(
             "the C-space of a 2R arm is a torus · θ1 runs around the big circle, θ2 around the tube",
-            "2R 팔의 C-space 는 torus · θ1 은 큰 원을, θ2 는 튜브 둘레를 돈다",
+            "2R 팔의 C-space는 torus · θ1은 큰 원을, θ2는 튜브 둘레를 돈다",
         )}
         className="w-full sm:w-2/3 mx-auto"
         bodyClassName="w-[min(100%,76vh)]"

@@ -205,11 +205,11 @@ const DubinsScene = ({panel = 360}: SceneProps) => {
                         {" · "}
                         {best.name.includes("S")
                             ? t("arc, straight, arc (CSC)", "원호, 직선, 원호 (CSC)")
-                            : t("three arcs (CCC): the goal is too close to reach with a straight segment",
-                                "원호 셋 (CCC): 목표가 너무 가까워 직선을 끼울 수 없는 경우다")}
+                            : t("three arcs (CCC): the goal is so close that three arcs are shorter than any path with a straight segment",
+                                "원호 셋 (CCC): 목표가 가까워서 직선을 넣은 경로보다 짧다")}
                     </span>
                     : t("no valid path found for this pose (numerical edge case): move a handle slightly",
-                        "이 자세에서는 수치적 경계 사례라 경로를 못 찾았다. 살짝만 움직여 보라")}
+                        "수치 오차 때문에 이 자세에서는 경로를 찾지 못했다. 핸들을 조금 움직여 보라")}
             </div>
         </div>
     );
@@ -220,7 +220,7 @@ const DubinsPlanner = () => {
     return <CanvasFigure
         label={t(
             "shortest paths for a forward-only (Dubins) car are always CSC or CCC, built from minimum-radius arcs and straight lines. drag the poses and watch the type switch",
-            "전진만 되는 차(Dubins car)의 최단 경로는 언제나 최소 반지름 원호와 직선으로 만든 CSC 또는 CCC 다. 자세를 끌면 유형이 바뀌는 순간이 보인다",
+            "전진만 되는 차(Dubins car)의 최단 경로는 언제나 최소 반지름 원호와 직선으로 만든 CSC 또는 CCC다. 자세를 끌면 유형이 바뀐다",
         )}
         tight
         bodyClassName="w-fit"

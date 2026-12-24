@@ -176,9 +176,9 @@ const ForceClosureScene = ({panel = 340}: SceneProps) => {
                             draggable onDragMove={dragEdge("R")}/>
                     <Text x={6} y={6}
                           text={closed
-                              ? t("held: the cones cover the upward direction", "잡혔다. cone 이 위쪽 방향을 덮는다")
+                              ? t("held: the cones cover the upward direction", "잡혔다. cone이 위쪽 방향을 덮는다")
                               : t("slipping out: no force inside the cones points up enough",
-                                  "빠져나간다. cone 안 어떤 힘도 충분히 위를 향하지 못한다")}
+                                  "빠져나간다. cone 안의 힘으로는 위쪽 방향을 만들 수 없다")}
                           fontSize={11} fill={closed ? "var(--accent)" : "#e0533d"}/>
                 </Layer>
             </Stage>
@@ -190,16 +190,16 @@ const ForceClosureScene = ({panel = 340}: SceneProps) => {
             <div className="text-xs text-muted text-center tabular-nums">
                 {closed
                     ? <span className="font-semibold" style={{color: "var(--accent)"}}>
-                        {t("force closure: any wrench can be resisted", "force closure: 어떤 wrench 든 막을 수 있다")}
+                        {t("force closure: any wrench can be resisted", "force closure: 어떤 wrench든 막을 수 있다")}
                     </span>
                     : <span className="font-semibold" style={{color: "#e0533d"}}>
-                        {t("try raising the squeeze: it never helps. only μ ≥ tan30° ≈ 0.58 saves this grasp",
-                            "쥐는 힘을 올려 봐도 소용없다. 이 grasp 를 살리는 것은 μ ≥ tan30° ≈ 0.58 뿐이다")}
+                        {t("squeezing harder does not help. this grasp needs μ ≥ tan30° ≈ 0.58",
+                            "쥐는 힘을 올려도 소용없다. 이 grasp에는 μ ≥ tan30° ≈ 0.58이 필요하다")}
                     </span>}
                 {" · "}
                 {sight
-                    ? t("the contacts see each other through both cones", "두 접촉이 cone 을 통해 서로 보인다")
-                    : t("line of sight outside a cone", "시선이 cone 을 벗어나 있다")}
+                    ? t("the contacts see each other through both cones", "두 접촉을 잇는 선이 양쪽 cone 안에 있다")
+                    : t("line of sight outside a cone", "두 접촉을 잇는 선이 cone을 벗어났다")}
             </div>
         </div>
     );
@@ -209,8 +209,8 @@ const ForceClosureTwoFinger = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "pick up a triangle with two fingers: below μ = tan 30° it slips out no matter how hard you squeeze, because force closure is about force directions, not magnitudes",
-            "두 손가락으로 삼각형 집어 들기: μ 가 tan30° 보다 작으면 아무리 세게 쥐어도 빠져나간다. force closure 는 힘의 크기가 아니라 방향의 문제이기 때문이다",
+            "pick up a triangle with two fingers: below μ = tan 30° it slips out no matter how hard you squeeze, because force closure depends on the directions of the available forces",
+            "두 손가락으로 삼각형 집어 들기: μ가 tan30°보다 작으면 아무리 세게 쥐어도 빠져나간다. force closure는 낼 수 있는 힘의 방향으로 정해지기 때문이다",
         )}
         tight
         bodyClassName="w-fit"

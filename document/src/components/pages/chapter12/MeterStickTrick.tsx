@@ -140,7 +140,7 @@ const StickScene = ({panel = 340}: SceneProps) => {
                     <Line points={fingerTri(s.xr)} closed fill={colors.text} opacity={0.8}/>
                     <Text x={6} y={6}
                           text={t("bars = normal forces. the lighter contact slips",
-                              "막대 그래프 = 수직력. 가벼운 쪽이 미끄러진다")}
+                              "막대 그래프 = 수직력. 무게가 덜 실린 쪽이 미끄러진다")}
                           fontSize={11} fill={colors.muted}/>
                 </Layer>
             </Stage>
@@ -160,8 +160,8 @@ const StickScene = ({panel = 340}: SceneProps) => {
             <div className="text-xs text-muted text-center tabular-nums">
                 {s.done
                     ? <span className="font-semibold" style={{color: "var(--accent)"}}>
-                        {t("the fingers met and the stick never fell. they meet right under the center of mass",
-                            "손가락이 만날 때까지 자는 떨어지지 않았다. 만난 곳이 바로 무게중심이다")}
+                        {t("the fingers met and the stick never fell. they meet under the center of mass",
+                            "손가락이 만날 때까지 자는 떨어지지 않았다. 만난 곳은 무게중심 바로 밑이다")}
                     </span>
                     : <span>
                         {t("contact mode", "접촉 모드")}{" "}
@@ -180,7 +180,7 @@ const MeterStickTrick = () => {
     return <CanvasFigure
         label={t(
             "the meter-stick trick: slide the right finger inward and the stick never falls, because the lightly loaded contact always slips first",
-            "자 마술: 오른손가락을 안쪽으로 밀어도 자는 절대 떨어지지 않는다. 무게가 덜 실린 접촉이 항상 먼저 미끄러지기 때문이다",
+            "자 마술: 오른손가락을 안쪽으로 밀어도 자는 떨어지지 않는다. 무게가 덜 실린 접촉이 항상 먼저 미끄러지기 때문이다",
         )}
         tight
         bodyClassName="w-fit"

@@ -7,10 +7,11 @@ import {circleCircleIntersect} from "../../../libs/planarArm";
 import {useCanvasColors} from "../../../libs/useTheme";
 import {useTr} from "../../../libs/i18n";
 
-// 5절 링크의 actuator singularity 를 손으로 만들어 보게 한다. 지면의 두 크랭크(θ₁, θ₄)만
+// 5절 링크의 actuator singularity 를 손으로 만들어 보게 한다. 지면의 두 크랭크만
 // 구동하고 가운데 관절 M 은 두 coupler 원의 교점으로 따라온다(수동). 두 크랭크를 당겨
 // 두 coupler 가 일직선이 되는 순간, 교점 두 개가 하나로 합쳐지고 M 이 위로 꺾일지 아래로
 // 꺾일지 결정할 수 없게 된다. 그 지점이 nondegenerate actuator singularity 다.
+// 오른쪽 크랭크 각은 지면에서 잰 값이라, 본문의 상대 관절각 θ₄·θ₅와 구별해 φ로 쓴다.
 const RESOLUTION = 0.05;
 const L1 = 1.6, L4 = 1.6;       // 구동 크랭크 (지면 관절)
 const L2 = 2.2, L3 = 2.2;       // 수동 coupler
@@ -103,14 +104,14 @@ const FiveBarScene = ({width, height}: SceneProps) => {
                 )}
                 <Text x={o1.x - 26} y={o1.y + 10} text={t("θ₁ (actuated)", "θ₁ (구동)")} fontSize={11}
                       fill={colors.accent}/>
-                <Text x={o2.x + 8} y={o2.y + 10} text={t("θ₄ (actuated)", "θ₄ (구동)")} fontSize={11}
+                <Text x={o2.x + 8} y={o2.y + 10} text={t("φ (actuated)", "φ (구동)")} fontSize={11}
                       fill={colors.accent}/>
                 {mPx && <Text x={mPx.x + 10} y={mPx.y - 16} text="M" fontSize={13} fontStyle="bold"
                               fill={singular ? SINGULAR_COLOR : PASSIVE_COLOR}/>}
             </CoordinateSystem>
 
             <div className="w-full flex flex-col gap-1 text-xs text-muted">
-                {([["θ₁", th1, setTh1], ["θ₄", th4, setTh4]] as const).map(([label, val, set]) => (
+                {([["θ₁", th1, setTh1], ["φ", th4, setTh4]] as const).map(([label, val, set]) => (
                     <label key={label} className="flex items-center gap-2">
                         <span className="w-8 shrink-0">{label}</span>
                         <input type="range" min={0.15} max={Math.PI - 0.15} step={0.01} value={val}
@@ -134,10 +135,10 @@ const FiveBarScene = ({width, height}: SceneProps) => {
                         <span className="font-semibold">{t("cannot assemble: the two coupler circles do not meet", "조립 불가: 두 coupler 원이 만나지 않는다")}</span>
                     ) : singular ? (
                         <span className="font-semibold" style={{color: SINGULAR_COLOR}}>
-                            {t("actuator singularity: couplers collinear, M can buckle either way", "actuator singularity: coupler 일직선, M 이 어느 쪽으로 꺾일지 결정 불가")}
+                            {t("actuator singularity: couplers collinear, M can buckle either way", "actuator singularity: coupler가 일직선이라 M이 어느 쪽으로 꺾일지 정해지지 않는다")}
                         </span>
                     ) : (
-                        <span>{t("regular: M follows uniquely (on this branch)", "정상: M 이 (이 가지에서) 유일하게 따라온다")}</span>
+                        <span>{t("regular: M is uniquely determined (on this branch)", "정상: (이 가지에서) M의 위치가 하나로 정해진다")}</span>
                     )}
                 </div>
             </div>
@@ -150,7 +151,7 @@ const FiveBarSingularity = () => {
     return <CanvasFigure
         label={t(
             "five-bar linkage · drive the two ground cranks apart until the couplers align: an actuator singularity",
-            "5절 링크 · 지면의 두 크랭크를 당겨 coupler 두 개가 일직선이 되게 해 보라: actuator singularity"
+            "5절 링크 · 지면의 두 크랭크를 벌려 coupler 두 개가 일직선이 되면 actuator singularity다"
         )}
         tight
         bodyClassName="w-fit"

@@ -120,7 +120,7 @@ const GearedMotorScene = ({width, height}: SceneProps) => {
                         <div className="h-full" style={{width: `${share * 100}%`, background: GEARED_COLOR}}/>
                     </div>
                     <span className="w-40 shrink-0 tabular-nums">
-                        {t("rotor share", "rotor 몫")} {(share * 100).toFixed(0)}%
+                        {t("rotor share", "rotor 비중")} {(share * 100).toFixed(0)}%
                     </span>
                 </div>
                 <div className="text-center tabular-nums">
@@ -170,8 +170,8 @@ const GearedMotor = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "gearing trades speed for torque, but the rotor inertia comes back multiplied by G²",
-            "기어는 속도를 내주고 토크를 얻지만, rotor 관성은 G² 배가 되어 돌아온다",
+            "gearing trades speed for torque, and the joint sees the rotor inertia multiplied by G²",
+            "기어를 쓰면 속도가 줄고 토크가 커진다. 관절에서 본 rotor 관성은 G²배가 된다",
         )}
         tight
         bodyClassName="w-fit"

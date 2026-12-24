@@ -7,7 +7,7 @@ import {useTr} from "../../../libs/i18n";
 // odometry 의 약점을 보여 주는 시뮬레이션. diff-drive 가 원을 돌고, odometry 는 엔코더로
 // 잰 바퀴 각도에서 자세를 적분한다. 문제는 모델이 완벽하지 않다는 것: 오른쪽 바퀴의 실제
 // 반지름이 모델보다 아주 조금만 달라도 (공기압, 마모) 추정이 매 바퀴 조금씩 어긋나고,
-// 오차는 시간이 갈수록 쌓이기만 한다. 그래서 odometry 는 짧은 구간에서는 훌륭하지만
+// odometry 만으로는 이 오차를 바로잡을 수 없다. 그래서 odometry 는 짧은 구간에서는 훌륭하지만
 // 주기적으로 다른 센서(GPS, 랜드마크)로 보정해 줘야 한다.
 const R_NOM = 0.04, D_HALF = 0.12;
 const V_CMD = 0.24, W_CMD = 0.45;
@@ -141,8 +141,8 @@ const OdometryScene = ({panel = 360}: SceneProps) => {
                            stroke={colors.text} fill={colors.text} strokeWidth={2}
                            pointerLength={6} pointerWidth={6}/>
                     <Text x={6} y={6}
-                          text={t("solid = actual robot, gray ghost = where odometry thinks it is",
-                              "진한 쪽 = 실제 로봇, 회색 유령 = odometry 가 생각하는 위치")}
+                          text={t("solid = actual robot, gray = the odometry estimate",
+                              "진한 쪽 = 실제 로봇, 회색 = odometry가 추정한 위치")}
                           fontSize={11} fill={colors.muted}/>
                 </Layer>
             </Stage>
@@ -166,8 +166,8 @@ const OdometryScene = ({panel = 360}: SceneProps) => {
                 </span>
                 {" · "}{t("distance driven", "주행 거리")} {s.dist.toFixed(1)}
                 {" · "}
-                {t("the error only ever grows. press the fix button and watch it start growing again",
-                    "오차는 쌓이기만 한다. 보정 버튼을 눌러도 곧 다시 자라기 시작한다")}
+                {t("odometry cannot correct itself. after you press the fix button, the error starts building up again",
+                    "odometry는 스스로 오차를 바로잡지 못한다. 보정 버튼을 눌러도 오차가 다시 쌓이기 시작한다")}
             </div>
         </div>
     );
@@ -177,8 +177,8 @@ const OdometryDrift = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "odometry drift: a 1% wheel radius mismatch bends the believed circle away from the real one, and the error accumulates until an external sensor resets it",
-            "odometry drift: 바퀴 반지름이 1% 만 달라도 odometry 가 믿는 원과 실제 원이 갈라지고, 오차는 외부 센서로 보정하기 전까지 쌓이기만 한다",
+            "odometry drift: a 1% error in one wheel's radius separates the estimated circle from the real one, and an external sensor is needed to remove the error",
+            "odometry drift: 한쪽 바퀴의 반지름이 1%만 달라도 추정한 원과 실제 원이 어긋난다. 이 오차를 없애려면 외부 센서로 보정해야 한다",
         )}
         tight
         bodyClassName="w-fit"

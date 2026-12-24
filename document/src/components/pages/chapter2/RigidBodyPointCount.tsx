@@ -124,7 +124,7 @@ const PointCountScene = ({width, height}: SceneProps) => {
                         value={phi}
                         onChange={(e) => setPhi(parseFloat(e.target.value))}
                         className="w-full accent-[var(--accent)]"
-                        aria-label={t("angle of B around A", "A 둘레 B 의 각도")}
+                        aria-label={t("angle of B around A", "A 둘레 B의 각도")}
                     />
                     <span className="w-12 shrink-0 text-right tabular-nums">
                         {Math.round(phi * 180 / Math.PI)}°
@@ -154,7 +154,7 @@ const RigidBodyPointCount = () => {
     return <CanvasFigure
         label={t(
             "counting the DOF of a planar rigid body · drag A (+2), turn φ_AB (+1); C is pinned by two circles (+0)",
-            "평면 강체의 자유도 셈 · A 드래그(+2), φ_AB 회전(+1); C 는 두 원이 고정(+0)",
+            "평면 강체의 자유도 세기 · A 드래그(+2), φ_AB 회전(+1), C는 두 원의 교점에 고정(+0)",
         )}
         tight
         bodyClassName="w-fit"

@@ -148,7 +148,7 @@ const MobileManipScene = ({panel = 360}: SceneProps) => {
                                 ? "border-[var(--accent)] text-[var(--accent)] bg-[var(--accent)]/10"
                                 : "border-border text-muted hover:text-[var(--text)]"
                         }`}>
-                    {t("base + arm together", "베이스 + 팔 협조")}
+                    {t("base + arm together", "베이스 + 팔 함께")}
                 </button>
                 <button onClick={() => setBaseLocked(true)}
                         className={`px-2.5 py-1 rounded-md text-xs font-semibold border transition-colors ${
@@ -207,9 +207,9 @@ const MobileManipScene = ({panel = 360}: SceneProps) => {
                 {" · "}
                 {baseLocked
                     ? <span className="font-semibold" style={{color: "#e0533d"}}>
-                        {t("the arm alone reaches only a tiny circle: it cannot follow", "팔만으로는 반지름 L1 안쪽이 전부다. 못 따라간다")}
+                        {t("the arm alone reaches only a tiny circle: it cannot follow", "팔만으로는 반지름 L1인 작은 원 위만 닿을 수 있어 목표를 따라가지 못한다")}
                     </span>
-                    : t("the base rolls to carry the arm, the arm does the fine work", "베이스가 팔을 실어 나르고, 팔이 마무리를 맡는다")}
+                    : t("the base carries the arm, and the arm makes up the rest", "베이스가 팔을 옮기고, 팔이 나머지를 맞춘다")}
             </div>
         </div>
     );
@@ -220,7 +220,7 @@ const MobileManipulation = () => {
     return <CanvasFigure
         label={t(
             "mobile manipulation: solving Je = [J_base J_arm] drives wheels and joint together so the end-effector tracks a circle far bigger than the arm's reach. lock the base and the task becomes impossible",
-            "mobile manipulation: Je = [J_base J_arm] 를 통째로 풀면 바퀴와 관절이 함께 움직여, 팔 길이보다 훨씬 큰 원을 end-effector 가 따라간다. 베이스를 고정하면 불가능해지는 것도 확인해 보라",
+            "mobile manipulation: Je = [J_base J_arm]를 한꺼번에 풀면 바퀴와 관절이 함께 움직여, 팔 길이보다 훨씬 큰 원을 end-effector가 따라간다. 베이스를 고정하면 따라갈 수 없다",
         )}
         tight
         bodyClassName="w-fit"

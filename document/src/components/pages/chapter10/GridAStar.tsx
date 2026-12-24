@@ -210,8 +210,8 @@ const GridAStar = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "A* on a grid: switch the heuristic and compare how many cells each search explores for the same shortest path",
-            "grid 위의 A*: heuristic 을 바꿔 가며, 같은 최단 경로를 찾는 데 몇 칸을 탐색하는지 비교해 보라",
+            "A* on a grid: switch the heuristic and compare the explored cells and the path length",
+            "grid 위의 A*: heuristic을 바꿔 가며 탐색한 칸 수와 경로 길이를 비교해 보라",
         )}
         tight
         bodyClassName="w-fit"

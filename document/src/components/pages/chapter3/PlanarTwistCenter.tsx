@@ -158,7 +158,7 @@ const PlanarTwistScene = ({width, height}: SceneProps) => {
                 </div>
                 <div className="text-center">
                     {t("drag q: vs is the velocity of the (imagined) body point now at the origin",
-                        "q 를 끌어 보라. vs 는 (상상으로 키운) 몸체에서 지금 원점에 있는 점의 속도다")}
+                        "q를 끌어 보자. vs는 물체를 원점까지 넓혔다고 상상했을 때, 지금 원점에 있는 물체 점의 속도다")}
                 </div>
             </div>
         </div>
@@ -170,7 +170,7 @@ const PlanarTwistCenter = () => {
     return <CanvasFigure
         label={t(
             "a planar twist is rotation about a point q · 𝒱s = (ω, vs) with vs = ω ẑ×(0−q)",
-            "평면 twist 는 점 q 둘레의 회전 · 𝒱s = (ω, vs), vs = ω ẑ×(0−q)",
+            "평면 twist는 점 q 둘레의 회전 · 𝒱s = (ω, vs), vs = ω ẑ×(0−q)",
         )}
         tight
         bodyClassName="w-fit"

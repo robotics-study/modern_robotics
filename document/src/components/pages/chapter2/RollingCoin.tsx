@@ -282,10 +282,10 @@ const RollingCoinScene = ({width, height}: SceneProps) => {
                 </div>
                 <div className="text-center pt-0.5">
                     {demoOn
-                        ? t("reverse arc → counter arc: the S-curve slides the car into the spot",
-                            "후진 아크 → 반대 아크: S-커브가 차를 옆 자리로 밀어 넣는다")
+                        ? t("reverse arc → counter arc: the S-curve moves the car into the spot",
+                            "후진 아크 → 반대 아크: S자를 그리며 옆 자리로 들어간다")
                         : t("the car can never slide sideways, yet every (x, y, φ, θ) is reachable",
-                            "차는 결코 옆으로 미끄러질 수 없지만, 모든 (x, y, φ, θ) 에 도달할 수 있다")}
+                            "차는 옆으로 미끄러질 수 없지만, 모든 (x, y, φ, θ)에 도달할 수 있다")}
                 </div>
             </div>
         </div>
@@ -297,7 +297,7 @@ const RollingCoin = () => {
     return <CanvasFigure
         label={t(
             "no sideways sliding · drive θ̇ and steer φ̇ are the only inputs, yet all of (x, y, φ, θ) is reachable",
-            "옆으로는 못 미끄러진다 · 입력은 구동 θ̇ 과 조향 φ̇ 뿐이지만 (x, y, φ, θ) 전부에 도달한다",
+            "옆으로는 미끄러지지 않는다 · 입력은 구동 θ̇과 조향 φ̇뿐이지만 모든 (x, y, φ, θ)에 도달한다",
         )}
         tight
         bodyClassName="w-fit"

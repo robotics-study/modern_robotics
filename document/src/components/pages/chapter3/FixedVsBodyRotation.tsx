@@ -66,7 +66,7 @@ const FixedVsBodyScene = ({canvasClassName}: SceneProps) => {
                     </transformNode>
                 </transformNode>
                 <Label3D text="R·Rsb" color="#e8ecf7" position={new Vector3(-OFFSET, 8.6, 0)} size={2}/>
-                <Label3D text={t("axis in {s}", "{s} 의 축")} color="#f2a63a"
+                <Label3D text={t("axis in {s}", "{s}의 축")} color="#f2a63a"
                          position={new Vector3(-OFFSET, 7.2, 0)} size={1.4}/>
 
                 {/* 물체 프레임 회전: Rsb·R — 회전축은 {b} 의 같은 수치 축 (Rsb 로 기울어져 있다) */}
@@ -84,7 +84,7 @@ const FixedVsBodyScene = ({canvasClassName}: SceneProps) => {
                     </transformNode>
                 </transformNode>
                 <Label3D text="Rsb·R" color="#e8ecf7" position={new Vector3(OFFSET, 8.6, 0)} size={2}/>
-                <Label3D text={t("axis in {b}", "{b} 의 축")} color="#f2a63a"
+                <Label3D text={t("axis in {b}", "{b}의 축")} color="#f2a63a"
                          position={new Vector3(OFFSET, 7.2, 0)} size={1.4}/>
             </Physics3DCanvas>
             <div className="px-2 pb-1">
@@ -112,7 +112,7 @@ const FixedVsBodyRotation = () => {
     return <CanvasFigure
         label={t(
             "pre-multiply R·Rsb rotates about the fixed-frame axis; post-multiply Rsb·R about the body-frame axis",
-            "앞곱 R·Rsb 는 고정 프레임 축, 뒤곱 Rsb·R 은 물체 프레임 축 둘레로 돈다",
+            "앞에 곱한 R·Rsb는 고정 프레임 축, 뒤에 곱한 Rsb·R은 물체 프레임 축 둘레로 돈다",
         )}
         className="w-full sm:w-4/5 mx-auto"
         bodyClassName="w-[min(100%,104vh)]"
