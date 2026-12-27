@@ -17,7 +17,7 @@ const AXIS_QUAT = Quaternion.RotationAxis(
     Math.acos(Vector3.Dot(Vector3.Up(), AXIS)),
 );
 
-// 회전축을 얇은 선 대신 굵은 막대 + 화살촉으로 그려 한눈에 보이게 한다.
+// 회전축을 얇은 선 대신 굵은 막대 + 화살촉으로 그려 잘 보이게 한다.
 const RotationAxisRod = () => (
     <>
         <cylinder name="omega-rod" height={17} diameter={0.16} tessellation={16} rotationQuaternion={AXIS_QUAT}>
