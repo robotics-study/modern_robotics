@@ -68,7 +68,7 @@ const Chapter9 = () => {
             <T
                 en={<p>
                     If the endpoints are poses <InlineMath math='X = (R, p) \in SE(3)'/>, a "straight line" has to be
-                    defined first. The naive blend <InlineMath math='X_{\mathrm{start}} + s(X_{\mathrm{end}} - X_{\mathrm{start}})'/>{" "}
+                    defined first. Linear interpolation <InlineMath math='X_{\mathrm{start}} + s(X_{\mathrm{end}} - X_{\mathrm{start}})'/>{" "}
                     leaves <InlineMath math='SE(3)'/>: an average of two rotation matrices is generally not a rotation
                     matrix. There are two standard alternatives, both built from Chapter 3's tools:
                 </p>}

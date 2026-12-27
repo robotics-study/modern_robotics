@@ -154,7 +154,7 @@ const CorScene = ({panel = 340}: SceneProps) => {
                        if (pos) setSel([invx(pos.x), invy(pos.y)]);
                    }}>
                 <Layer>
-                    {/* 지금 고른 회전 방향으로 돌아도 안 뚫리는 경첩 위치만 칠한다 */}
+                    {/* 지금 고른 회전 방향으로 돌아도 penetration 이 없는 CoR 위치만 칠한다 */}
                     {tiles.map((tl, i) => {
                         const ok = sigma === 1 ? tl.plus : tl.minus;
                         if (!ok) return null;
@@ -193,7 +193,7 @@ const CorScene = ({panel = 340}: SceneProps) => {
                               fontSize={14} fontStyle="bold"
                               fill={analysis.labels[i] === "!" ? "#e0533d" : "var(--accent)"}/>
                     ))}
-                    {/* 선택한 경첩 */}
+                    {/* 선택한 CoR */}
                     {sel && (
                         <>
                             <Circle x={sx(sel[0])} y={sy(sel[1])} radius={8}

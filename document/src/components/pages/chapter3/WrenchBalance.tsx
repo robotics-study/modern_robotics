@@ -5,7 +5,7 @@ import {useTr} from "../../../libs/i18n";
 import {useCanvasColors} from "../../../libs/useTheme";
 
 // 책 예제 3.28: 로봇 손이 사과를 든 채 힘–토크 센서가 읽는 wrench.
-// 두 중력 wrench 를 센서 프레임 {f} 로 옮겨 더한다: Ff = [Ad_Thf]ᵀFh + [Ad_Taf]ᵀFa.
+// 두 중력 wrench 를 센서 frame {f} 로 옮겨 더한다: Ff = [Ad_Thf]ᵀFh + [Ad_Taf]ᵀFa.
 // 평면에서 이는 모멘트 팔 × 힘의 합이 되어, 슬라이더로 L1·L2·질량을 바꾸면 즉시 검산된다.
 const G = 10;           // m/s², 책과 같은 근사값
 const M_HAND = 0.5;     // kg

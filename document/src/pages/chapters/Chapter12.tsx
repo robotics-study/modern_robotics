@@ -304,7 +304,7 @@ const Chapter12 = () => {
                     One caution applies to the whole chapter: first-order analysis ignores curvature.
                     Some motions it calls roll–slide are actually blocked (or freed) once second-order geometry is
                     considered; a body first-order analysis says can rotate may in fact be immobilized by curved
-                    contacts. Breaking and penetrating verdicts remain valid at any order. Only a roll–slide verdict can be
+                    contacts. A breaking or penetrating classification remains valid at any order. Only a roll–slide classification can be
                     changed by higher-order analysis. So if first-order analysis shows form closure, the body is in form
                     closure.
                 </p>}
@@ -670,7 +670,7 @@ const Chapter12 = () => {
                     programming.
                 </p>}
                 ko={<p>
-                    <strong>Assembly의 안정성.</strong> 돌 세 개로 된 arch가 서 있을 수 있는지 판정하는 문제다. 움직일 수 있는 물체가
+                    <strong>조립체의 안정성.</strong> 돌 세 개로 된 아치가 서 있을 수 있는지 판정하는 문제다. 움직일 수 있는 물체가
                     여러 개면 그림 방법을 쓰기 어렵다. 대신 모든 접촉을 R로 두고 대수적으로 확인한다. 돌마다 wrench
                     균형식 3개씩, 맞닿은 돌 사이의 상호작용 wrench는 크기가 같고 방향이 반대라는 조건 아래, 16개
                     friction cone 모서리의 계수 <InlineMath math='k_i \ge 0'/>가 존재하는지 본다. 이는 linear

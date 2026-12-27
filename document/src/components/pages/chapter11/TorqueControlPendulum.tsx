@@ -96,7 +96,7 @@ const PendulumScene = ({panel = 320}: SceneProps) => {
                 const d = trackRef(time);
                 return M_IN * d.ddth + gravModel * Math.cos(d.th) + B_FR * d.dth;
             }, (time) => trackRef(time).th),
-            // ② feedback 만: 모델 없이 오차만 보고 쫓아간다.
+            // ② feedback 만: 모델 없이 오차만 보고 tracking한다.
             integrate(T_TRK, (time, th, dth, integ) => {
                 const d = trackRef(time);
                 const e = d.th - th;

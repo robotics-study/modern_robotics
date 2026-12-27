@@ -8,10 +8,10 @@ import {useCanvasColors} from "../../../libs/useTheme";
 import {useTr} from "../../../libs/i18n";
 import {massMatrix2R, TWO_R} from "./twoRModel";
 
-// "끝점을 잡고 밀면 얼마나 무겁게 느껴지나"를 물리 공간에서 직접 체험하게 한다.
+// end-effector 의 방향별 effective mass 를 workspace 에서 보여 준다.
 // tip에 단위 힘 f (드래그)를 가하면 가속도는 ẍ = Λ⁻¹f = (J M⁻¹ Jᵀ) f. 모든 방향의 결과가
 // tip에 그린 가속도 타원이고, 방향별 effective mass = 1/(f̂ᵀ Λ⁻¹ f̂) 가 실시간으로 나온다.
-// J M⁻¹ Jᵀ 형태를 쓰므로 J 를 뒤집지 않아, 특이 자세에서는 타원이 선으로 접히는 것까지 보인다.
+// J M⁻¹ Jᵀ 형태를 쓰므로 J 를 뒤집지 않아, singularity에서는 타원이 선으로 접히는 것까지 보인다.
 const {l1: L1, l2: L2} = TWO_R;
 const RESOLUTION = 0.02;
 const FORCE_R = 0.65;       // tip 주위 단위 힘 원의 표시 반지름 (world 단위)

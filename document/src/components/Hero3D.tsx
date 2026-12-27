@@ -6,7 +6,7 @@ import {HOUSING_DARK, Housing, LINK_GRAY, Metal, RING_ORANGE, Tube} from "./3d/C
 
 // 랜딩 히어로: 모바일 매니퓰레이터. mecanum 스타일 베이스가 8자 경로를 crab 주행으로
 // 돌고 (몸의 방향과 진행 방향이 따로 논다), 그 위의 협동로봇 팔이 부드럽게 움직이며
-// end-effector 궤적을 발광 점으로 남긴다. 파츠는 4장의 CobotParts 를 재사용한다.
+// end-effector trajectory를 발광 점으로 남긴다. 파츠는 4장의 CobotParts 를 재사용한다.
 const ACCENT = new Color3(0.39, 0.4, 0.95);
 const CYAN = new Color3(0.13, 0.83, 0.93);
 const WHEEL_DARK = new Color3(0.16, 0.17, 0.2);
@@ -29,7 +29,7 @@ const MobileManipulator = () => {
     const head = useRef(0);
     const lastDrop = useRef(new Vector3(1e9, 1e9, 1e9));
     const lastPos = useRef(new Vector3(0, 0, 0));
-    // 베이스 바닥 궤적 (ring buffer).
+    // 베이스 바닥 trajectory (ring buffer).
     const baseTrail = useRef<Array<AbstractMesh | null>>(new Array(BASE_TRAIL_N).fill(null));
     const baseTrailAge = useRef<number[]>(new Array(BASE_TRAIL_N).fill(1e9));
     const baseHead = useRef(0);
@@ -55,7 +55,7 @@ const MobileManipulator = () => {
                 wheels.current.forEach((w, i) => {
                     if (w) w.rotation.y += (i % 2 === 0 ? 1 : 1.25) * spd * 2.2 * dt;
                 });
-                // 베이스 바닥 궤적: 일정 거리마다 바닥에 점을 내려놓는다.
+                // 베이스 바닥 trajectory: 일정 거리마다 바닥에 점을 내려놓는다.
                 const bp = new Vector3(bx, 0.03, bz);
                 if (Vector3.Distance(bp, lastBaseDrop.current) > 0.22) {
                     lastBaseDrop.current = bp.clone();
@@ -84,7 +84,7 @@ const MobileManipulator = () => {
             // 카메라 자동 회전 (드래그하면 6초 쉼).
             const cam = scene.getCameraByName("camera1") as {alpha?: number} | null;
             if (cam && cam.alpha !== undefined && t > pausedUntil) cam.alpha += 0.05 * dt;
-            // end-effector 발광 궤적.
+            // end-effector 발광 trajectory.
             if (marker.current) {
                 const p = marker.current.getAbsolutePosition();
                 if (Vector3.Distance(p, lastDrop.current) > 0.15) {
@@ -227,7 +227,7 @@ const MobileManipulator = () => {
                     </transformNode>
                 </transformNode>
             </transformNode>
-            {/* 베이스 바닥 궤적: 납작한 디스크들 */}
+            {/* 베이스 바닥 trajectory: 납작한 디스크들 */}
             {Array.from({length: BASE_TRAIL_N}, (_, i) => (
                 <cylinder key={`bt${i}`} name={`hero-basetrail-${i}`} diameter={0.26} height={0.02}
                           tessellation={14} position={new Vector3(0, -100, 0)}
@@ -239,7 +239,7 @@ const MobileManipulator = () => {
                                       emissiveColor={CYAN.scale(0.55)} alpha={0.5}/>
                 </cylinder>
             ))}
-            {/* 궤적 점들 (씬 루트 고정: 베이스가 움직여도 세계에 남는다) */}
+            {/* trajectory 점들 (씬 루트 고정: 베이스가 움직여도 세계에 남는다) */}
             {Array.from({length: TRAIL_N}, (_, i) => (
                 <sphere key={i} name={`hero-trail-${i}`} diameter={1} segments={10}
                         position={new Vector3(0, -100, 0)}

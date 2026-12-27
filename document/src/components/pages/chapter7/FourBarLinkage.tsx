@@ -8,11 +8,11 @@ import {useCanvasColors} from "../../../libs/useTheme";
 import {useTr} from "../../../libs/i18n";
 
 // four-bar linkage(four-bar): 가장 단순한 closed chain — 루프 하나, C-space 1-DoF.
-// ground P0—P3 를 기준으로 crank P0→A 를 슬라이더 θ 로 돌리면, coupler b 와 rocker c 가
+// 지면 P0—P3 를 기준으로 crank P0→A 를 슬라이더 θ 로 돌리면, coupler b 와 rocker c 가
 // 그리는 원 두 개의 교점으로 B 가 결정된다(loop closure). 교점이 둘 → 두 branch.
 // change-point(평행사변형) 링크 길이라 두 가지가 θ=0,π 에서 만나며 — 그 지점이
 // configuration-space singularity(bifurcation)다.
-const GROUND = 3;       // P0—P3 ground 길이
+const GROUND = 3;       // P0—P3 지면 길이
 const CRANK = 2;        // P0→A 입력 crank
 const COUPLER = 3;      // A→B coupler
 const ROCKER = 2;       // P3→B 출력 rocker
@@ -130,7 +130,7 @@ const FourBarScene = ({width, height}: SceneProps) => {
                 {/* crank P0—A (항상 유효) */}
                 <Line points={[p0.x, p0.y, aPx.x, aPx.y]} stroke={colors.accent} strokeWidth={4}
                       lineCap="round"/>
-                {/* ground 고정 관절 */}
+                {/* 지면 고정 관절 */}
                 <Circle x={p0.x} y={p0.y} radius={6} fill={colors.text}/>
                 <Circle x={p3.x} y={p3.y} radius={6} fill={colors.text}/>
                 {/* 가동 관절 A, B */}
@@ -157,7 +157,7 @@ const FourBarScene = ({width, height}: SceneProps) => {
                         value={theta}
                         onChange={(e) => setTheta(parseFloat(e.target.value))}
                         className="w-full accent-[var(--accent)]"
-                        aria-label={t("driving crank angle theta", "actuated crank 각도 theta")}
+                        aria-label={t("driving crank angle theta", "구동 crank 각도 theta")}
                     />
                     <span className="w-12 shrink-0 text-right tabular-nums">
                         {Math.round((theta * 180) / Math.PI)}°

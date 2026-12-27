@@ -17,7 +17,7 @@ const Chapter3 = () => {
                     Chapter 2 showed that a rigid body needs six numbers. This chapter builds the tools for
                     working with them. We attach a frame to the body and represent its configuration as a{" "}
                     <InlineMath math='4 \times 4'/> matrix. This <em>implicit</em> representation has more
-                    numbers than DOF but no singularities. The same matrices represent configurations, change
+                    numbers than DoF but no singularities. The same matrices represent configurations, change
                     reference frames, and displace bodies. The C-space is curved, but velocities are vectors in{" "}
                     <InlineMath math='\mathbb{R}^6'/>: angular and linear velocity form a <strong>twist</strong>, and
                     moment and force form a <strong>wrench</strong>. We will also see that every rigid-body motion
@@ -53,7 +53,7 @@ const Chapter3 = () => {
             </div>
             <T
                 en={<p>
-                    There are four numbers and three constraints (unit columns, orthogonality), so one DOF remains,
+                    There are four numbers and three constraints (unit columns, orthogonality), so one DoF remains,
                     parametrized by <InlineMath math='\theta'/>. This is our first <strong>rotation matrix</strong>. The pair{" "}
                     <InlineMath math='(P, p)'/> serves three purposes: it <em>represents</em>{" "}
                     <InlineMath math='\{b\}'/> in <InlineMath math='\{s\}'/>; it <em>changes reference
@@ -699,8 +699,8 @@ T_{sb}T\;(\text{body frame})'/>
             <T en={<h2>Wrenches</h2>} ko={<h2>Wrench</h2>}/>
             <T
                 en={<p>
-                    Push the handle of a wrench (spanner), and the bolt at the pivot feels both your push and a twist.
-                    The farther from the bolt you push with the same force, the stronger the twist. So a
+                    Push the handle of a wrench (spanner), and both a force and a moment act on the bolt at the pivot.
+                    The farther from the bolt you push with the same force, the larger the moment. So a
                     force <InlineMath math='f'/> alone does not describe its effect on a
                     rigid body; <em>where</em> it acts also matters. Instead of carrying the application
                     point around, we record its turning effect about the frame origin, the{" "}

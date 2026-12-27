@@ -133,7 +133,7 @@ const Chapter4 = () => {
                     Chapter 3. Now let joint 2 vary too. It moves links 2 and 3 as one rigid body, so{" "}
                     <InlineMath math='T_{04} = e^{[\mathcal{S}_2]\theta_2}e^{[\mathcal{S}_3]\theta_3}M'/>.
                     Finally joint 1 moves the whole arm. By induction, for any open
-                    chain of <InlineMath math='n'/> one-DOF joints,
+                    chain of <InlineMath math='n'/> one-DoF joints,
                 </p>}
                 ko={<p>
                     여기서 <InlineMath math='v_3 = -\omega_3 \times q_3'/>이고{" "}

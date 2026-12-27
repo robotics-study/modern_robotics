@@ -21,7 +21,7 @@ export const CHAPTER_BLURBS: ChapterBlurb[] = [
         n: 2,
         title: {en: "Configuration Space", ko: "Configuration Space"},
         blurb: {
-            en: "How many numbers describe a robot's pose? DOF of bodies and mechanisms, " +
+            en: "How many numbers describe a robot's pose? DoF of bodies and mechanisms, " +
                 "Grübler's formula, the shape (topology) of the C-space, task space and workspace.",
             ko: "로봇의 자세는 숫자 몇 개로 정해질까? 강체와 메커니즘의 DoF, Grübler's formula, " +
                 "C-space의 topology, task space와 workspace.",
@@ -61,7 +61,7 @@ export const CHAPTER_BLURBS: ChapterBlurb[] = [
         n: 6,
         title: {en: "Inverse Kinematics", ko: "Inverse Kinematics"},
         blurb: {
-            en: "Desired pose in, joint values out. Closed-form solutions for special 6-DOF " +
+            en: "Desired pose in, joint values out. Closed-form solutions for special 6-DoF " +
                 "arms and Jacobian-based numerical iteration for everything else.",
             ko: "원하는 자세에서 관절값을 구한다. 특수한 6-DoF 팔은 closed-form 해로, " +
             "그 밖의 팔은 Jacobian 기반 수치 반복으로 푼다.",

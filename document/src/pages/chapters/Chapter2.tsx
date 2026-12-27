@@ -35,7 +35,7 @@ const Chapter2 = () => {
                     <InlineMath math='\theta'/>), a point on a plane needs two <InlineMath math='(x, y)'/>, and a
                     coin lying on a table needs three <InlineMath math='(x, y, \theta)'/>. The minimum number{" "}
                     <InlineMath math='n'/> of real-valued coordinates needed is the number of{" "}
-                    <strong>degrees of freedom</strong> (DOF), and the <InlineMath math='n'/>-dimensional space of
+                    <strong>degrees of freedom</strong> (DoF), and the <InlineMath math='n'/>-dimensional space of
                     all configurations is the <strong>configuration space</strong> (C-space): the robot's
                     configuration is a single point in it.
                 </p>}
@@ -96,7 +96,7 @@ const Chapter2 = () => {
                 </p>}
             />
             <div className="overflow-x-auto">
-                <BlockMath math='\text{dof} = (\text{sum of freedoms of the points}) - (\text{number of independent constraints})'/>
+                <BlockMath math='\text{DoF} = (\text{sum of freedoms of the points}) - (\text{number of independent constraints})'/>
             </div>
             <T
                 en={<p>
@@ -163,7 +163,7 @@ const Chapter2 = () => {
                     <thead>
                     <tr className="border-b border-border text-muted">
                         <th className="px-4 py-1.5">{t("Joint", "관절")}</th>
-                        <th className="px-4 py-1.5"><InlineMath math='f'/> (dof)</th>
+                        <th className="px-4 py-1.5"><InlineMath math='f'/> (DoF)</th>
                         <th className="px-4 py-1.5">
                             <InlineMath math='c'/> {t("planar", "평면")} (<InlineMath math='3 - f'/>)
                         </th>
@@ -195,7 +195,7 @@ const Chapter2 = () => {
                     <InlineMath math='c_i = m - f_i'/> of them:
                 </p>}
                 ko={<p>
-                    이 규칙을 메커니즘에 적용하면 공식이 나온다. 링크 <InlineMath math='N'/> 개(ground도 링크로 센다)와 관절{" "}
+                    이 규칙을 메커니즘에 적용하면 공식이 나온다. 링크 <InlineMath math='N'/> 개(지면도 링크로 센다)와 관절{" "}
                     <InlineMath math='J'/>개로 이루어진 메커니즘을 생각한다. 관절 <InlineMath math='i'/>는 DoF{" "}
                     <InlineMath math='f_i'/>를 제공한다. 움직이는 링크들의 DoF는 모두 <InlineMath math='m(N-1)'/>이고,
                     각 관절이 그중 <InlineMath math='c_i = m - f_i'/>개를 없앤다:
@@ -203,7 +203,7 @@ const Chapter2 = () => {
             />
             <div className="overflow-x-auto">
                 <BlockMath
-                    math='\begin{gathered} \text{dof} \;=\; \underbrace{m(N-1)}_{\text{rigid-body freedoms}} \;-\; \underbrace{\textstyle\sum_{i=1}^{J} c_i}_{\text{joint constraints}} \\[6pt] {}= m(N-1) - \sum_{i=1}^{J}(m - f_i) \;=\; m(N-1-J) + \sum_{i=1}^{J} f_i \end{gathered}'/>
+                    math='\begin{gathered} \text{DoF} \;=\; \underbrace{m(N-1)}_{\text{rigid-body freedoms}} \;-\; \underbrace{\textstyle\sum_{i=1}^{J} c_i}_{\text{joint constraints}} \\[6pt] {}= m(N-1) - \sum_{i=1}^{J}(m - f_i) \;=\; m(N-1-J) + \sum_{i=1}^{J} f_i \end{gathered}'/>
             </div>
             <T
                 en={<p>
@@ -222,7 +222,7 @@ const Chapter2 = () => {
                 en={<p>
                     The same count applies to real machines. The <strong>Delta robot</strong>{" "}
                     (<InlineMath math='N = 17'/>, nine revolute and twelve spherical joints) gives{" "}
-                    <InlineMath math='\text{dof} = 6(17-1-21) + 9(1) + 12(3) = 15'/>, but only three of those
+                    <InlineMath math='\text{DoF} = 6(17-1-21) + 9(1) + 12(3) = 15'/>, but only three of those
                     freedoms move the end-effector platform, which stays parallel to the base. The other twelve
                     are rotations of the parallelogram-leg links about their own axes. Grübler's formula counts{" "}
                     <em>all</em> freedoms, visible at the end-effector or not.
@@ -230,7 +230,7 @@ const Chapter2 = () => {
                 ko={<p>
                     실제 기계에도 똑같이 적용할 수 있다. <strong>Delta 로봇</strong>{" "}
                     (<InlineMath math='N = 17'/>, revolute 9개와 spherical 12개)은{" "}
-                    <InlineMath math='\text{dof} = 6(17-1-21) + 9(1) + 12(3) = 15'/>이다. 그중 항상 base와
+                    <InlineMath math='\text{DoF} = 6(17-1-21) + 9(1) + 12(3) = 15'/>이다. 그중 항상 base와
                     평행한 end-effector 플랫폼을 움직이는 DoF는 셋뿐이다. 나머지 열둘은 평행사변형 다리의
                     링크들이 제 축을 중심으로 도는 내부 회전이다. Grübler's formula는 end-effector에 드러나지 않는 것까지{" "}
                     <em>모든</em> DoF를 센다.
@@ -333,7 +333,7 @@ const Chapter2 = () => {
             <T en={<h2>Configuration and Velocity Constraints</h2>} ko={<h2>Configuration Constraint와 Velocity Constraint</h2>}/>
             <T
                 en={<p>
-                    For the one-DOF four-bar linkage, view the loop as a serial 4R chain whose tip must return to
+                    For the one-DoF four-bar linkage, view the loop as a serial 4R chain whose tip must return to
                     the origin with horizontal orientation. This condition gives three equations in the four
                     joint angles, the <strong>loop-closure equations</strong>:
                 </p>}
@@ -422,7 +422,7 @@ L_1 \sin\theta_1 + L_2 \sin(\theta_1 + \theta_2) + \cdots + L_4 \sin(\theta_1 + 
                     <InlineMath math='g'/>는 존재하지 않고, 이 제약은 <strong>nonholonomic</strong>이다. 이 제약은 허용{" "}
                     <em>속도</em>의 차원을 4에서 2로 줄이지만, 동전은 여전히 4차원 C-space의 <em>모든</em> 점에
                     도달할 수 있다. 자동차 바퀴도 같은 제약을 따른다. 아래 그림에서는 차를 직접 조종하거나
-                    parallel parking 시연을 재생할 수 있다:
+                    평행 주차 시연을 재생할 수 있다:
                 </p>}
             />
             <RollingCoin/>
@@ -448,7 +448,7 @@ L_1 \sin\theta_1 + L_2 \sin(\theta_1 + \theta_2) + \cdots + L_4 \sin(\theta_1 + 
             <T
                 en={<p>
                     Neither is the same as the C-space. A single end-effector configuration may be reachable in many robot
-                    configurations (a 7-joint arm at a 6-DOF pose), robots with <em>different</em> C-spaces can
+                    configurations (a 7-joint arm at a 6-DoF pose), robots with <em>different</em> C-spaces can
                     share the <em>same</em> workspace, and vice versa. Below, a 2R arm with links{" "}
                     <InlineMath math='(3, 3)'/> and a 3R arm with links <InlineMath math='(2, 2, 2)'/> sweep
                     the same disk:

@@ -264,7 +264,7 @@ const RollingCoinScene = ({width, height}: SceneProps) => {
                         onClick={startDemo}
                         className="px-2.5 py-1 rounded border border-border font-semibold hover:bg-surface"
                     >
-                        ⇥ {t("parallel parking", "parallel parking 시연")}
+                        ⇥ {t("parallel parking", "평행 주차 시연")}
                     </button>
                     <button
                         type="button"

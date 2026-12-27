@@ -47,7 +47,7 @@ const compute = (th: number[], dth: number[], ddth: number[]) => {
         acc.push({x: ax, y: ay});
         joints.push({x: px, y: py});
     }
-    // 역방향: fᵢ = mᵢ(aᵢ + g ŷ 보상) = mᵢaᵢ − mᵢg(0,−1). 관절 j 의 토크 = Σ_{i≥j} (pᵢ−jointⱼ)×fᵢ (z성분)
+    // backward: fᵢ = mᵢ(aᵢ + g ŷ 보상) = mᵢaᵢ − mᵢg(0,−1). 관절 j 의 토크 = Σ_{i≥j} (pᵢ−jointⱼ)×fᵢ (z성분)
     const forces: Vec[] = masses.map((_, i) => ({
         x: M[i] * acc[i].x,
         y: M[i] * (acc[i].y + G_ACC),
@@ -67,7 +67,7 @@ interface SceneProps {
     height: number;
 }
 
-// 스텝 0~2: 순방향 (링크 1→3 가속도), 3~5: 역방향 (질량 3→1 힘+토크), 6: 결과 τ 전체
+// 스텝 0~2: forward (링크 1→3 가속도), 3~5: backward (질량 3→1 힘+토크), 6: 결과 τ 전체
 const NewtonEulerScene = ({width, height}: SceneProps) => {
     // 큰 모달 캔버스에서는 world 스케일(resolution)도 함께 키운다 (460px 기준 유지).
     const res = RESOLUTION * Math.min(1, 460 / width);
@@ -156,7 +156,7 @@ const NewtonEulerScene = ({width, height}: SceneProps) => {
                     <Circle key={`m${i}`} x={p.x} y={p.y} radius={7} fill={colors.text}
                             opacity={step >= i ? 1 : 0.3}/>
                 ))}
-                {/* 순방향: 가속도 화살표 */}
+                {/* forward: 가속도 화살표 */}
                 {mPx.map((p, i) => fwdActive(i) && (
                     <Arrow key={`a${i}`}
                            points={[p.x, p.y,
@@ -165,7 +165,7 @@ const NewtonEulerScene = ({width, height}: SceneProps) => {
                            stroke={ACC_COLOR} fill={ACC_COLOR} strokeWidth={2.5}
                            pointerLength={7} pointerWidth={7}/>
                 ))}
-                {/* 역방향: 질량이 요구하는 힘 화살표 */}
+                {/* backward: 질량이 요구하는 힘 화살표 */}
                 {mPx.map((p, i) => bwdActive(i) && step >= 3 && (
                     <Arrow key={`f${i}`}
                            points={[p.x, p.y,

@@ -7,13 +7,13 @@ import {useCanvasColors} from "../../../libs/useTheme";
 
 // open chain vs closed chain 미리보기. 왼쪽 3R 팔은 모든 관절이 구동(actuated)되어 제각기 움직이고,
 // 오른쪽 four-bar linkage는 crank 하나만 구동하면 나머지 관절이 loop closure 로 따라온다 — Ch.2/7 의
-// 심화(DoF 계산, 조립 모드/singularity)에 앞서 두 구조의 차이만 눈에 담게 한다.
+// 심화(DoF 계산, branch/singularity)에 앞서 두 구조의 차이만 보여 준다.
 const ARM_BASE = {x: -2.9, y: 0};
 const ARM_LINKS = [1.4, 1.05, 0.75];
 
 // Grashof crank-rocker (s+l ≤ p+q, 최단 링크가 crank): crank가 완전 회전할 수 있는 길이 조합.
-const FB_A = {x: 1.35, y: 0};       // crank ground 피벗
-const FB_D = {x: 3.55, y: 0};       // rocker ground 피벗
+const FB_A = {x: 1.35, y: 0};       // crank 지면 피벗
+const FB_D = {x: 3.55, y: 0};       // rocker 지면 피벗
 const FB_CRANK = 0.7;
 const FB_COUPLER = 2.2;
 const FB_ROCKER = 1.5;
@@ -48,7 +48,7 @@ const OpenVsClosedScene = ({width, height}: SceneProps) => {
         };
     }, [playing]);
 
-    // 세계좌표(단위 링크 길이) → 픽셀. ground 선을 캔버스 아래쪽 1/4 지점에 둔다.
+    // 세계좌표(단위 링크 길이) → 픽셀. 지면 선을 캔버스 아래쪽 1/4 지점에 둔다.
     const s = width / 10;
     const groundY = height * 0.74;
     const toPx = (x: number, y: number) => ({x: width / 2 + x * s, y: groundY - y * s});
@@ -78,7 +78,7 @@ const OpenVsClosedScene = ({width, height}: SceneProps) => {
             <Stage width={width} height={height}
                    className="bg-surface border border-border rounded-lg overflow-hidden">
                 <Layer>
-                    {/* 왼쪽: 팔 받침 ground / 오른쪽: 두 피벗을 잇는 ground link(점선) — Ch.7 four-bar 와 같은 표기 */}
+                    {/* 왼쪽: 팔 받침 / 오른쪽: 두 피벗을 잇는 지면 링크(점선) — Ch.7 four-bar 와 같은 표기 */}
                     <Line points={[8, ground, width * 0.42, ground]} stroke={colors.border} strokeWidth={2}/>
                     <Line points={[fbA.x, fbA.y, fbD.x, fbD.y]} stroke={colors.muted} strokeWidth={3}
                           dash={[6, 5]} lineCap="round"/>
@@ -92,7 +92,7 @@ const OpenVsClosedScene = ({width, height}: SceneProps) => {
                         <Line key={`arm-${i}`} points={[p.x, p.y, arm[i + 1].x, arm[i + 1].y]}
                               stroke={colors.accent} strokeWidth={4} lineCap="round"/>
                     ))}
-                    {/* actuated 관절(모두) */}
+                    {/* 구동 관절(모두) */}
                     {arm.slice(0, -1).map((p, i) => (
                         <Circle key={`armj-${i}`} x={p.x} y={p.y} radius={5.5} fill={colors.accent}
                                 stroke={colors.surface} strokeWidth={1.5}/>

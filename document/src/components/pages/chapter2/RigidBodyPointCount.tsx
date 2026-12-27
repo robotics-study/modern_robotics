@@ -141,7 +141,7 @@ const PointCountScene = ({width, height}: SceneProps) => {
                     <span>
                         <span className="text-[var(--accent)] font-semibold">A</span> +2 ·{" "}
                         <span style={{color: B_COLOR}} className="font-semibold">B</span> +1 ·{" "}
-                        <span style={{color: C_COLOR}} className="font-semibold">C</span> +0 → dof = 3
+                        <span style={{color: C_COLOR}} className="font-semibold">C</span> +0 → DoF = 3
                     </span>
                 </div>
             </div>
@@ -153,7 +153,7 @@ const RigidBodyPointCount = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "counting the DOF of a planar rigid body · drag A (+2), turn φ_AB (+1); C is pinned by two circles (+0)",
+            "counting the DoF of a planar rigid body · drag A (+2), turn φ_AB (+1); C is pinned by two circles (+0)",
             "평면 강체의 DoF 세기 · A 드래그(+2), φ_AB 회전(+1), C는 두 원의 교점에 고정(+0)",
         )}
         tight

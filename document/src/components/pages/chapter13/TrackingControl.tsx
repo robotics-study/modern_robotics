@@ -4,9 +4,9 @@ import CanvasFigure, {modalCanvasSize} from "../../CanvasFigure";
 import {useCanvasColors} from "../../../libs/useTheme";
 import {useTr} from "../../../libs/i18n";
 
-// 직선 도로를 달리는 기준 자세(회색 유령)를 쫓아가는 diff-drive 의 추종 제어 비교.
+// 직선 도로를 달리는 기준 자세(회색)를 따라가는 diff-drive 의 trajectory tracking 비교.
 //  - 선형 P (책 13.29): 물체 앞의 점 P 만 기준점으로 끌어당긴다. 방향에 대한 항이 없어서,
-//    거꾸로 보고 시작하면 한동안 후진으로 끌려가며 자취에 cusp 를 남긴다
+//    거꾸로 보고 시작하면 한동안 후진하며 자취에 cusp 를 남긴다
 //    (책 그림 13.19). 검은 화살표(heading)와 주황 화살표(실제 진행 방향)가
 //    반대를 가리키는 것이 그 상태다.
 //  - 비선형 (책 13.31): 방향 오차 φe 가 법칙 안에 들어 있어 물체를 돌려 세운 뒤 전진으로
@@ -111,7 +111,7 @@ const TrackingScene = ({panel = 360}: SceneProps) => {
 
     const W = panel, H = Math.round(panel * 0.72);
     const S = panel / 2.6;
-    // 카메라가 기준 자세를 따라간다: 유령은 항상 화면 중앙 근처, 로봇은 그 주위에 보인다.
+    // 카메라가 기준 자세를 따라간다: 기준 자세는 항상 화면 중앙 근처, 로봇은 그 주위에 보인다.
     const camX = s.xd;
     const sx = (x: number) => W / 2 + (x - camX) * S;
     const sy = (y: number) => H / 2 - y * S;
@@ -183,12 +183,12 @@ const TrackingScene = ({panel = 360}: SceneProps) => {
                               stroke={colors.accent} strokeWidth={2} opacity={0.4}
                               lineCap="round" lineJoin="round"/>
                     )}
-                    {/* cusp 지점: 뒤로 끌려가다 방향이 꺾인 흔적 */}
+                    {/* cusp 지점: 후진하다 방향이 바뀐 점 */}
                     {s.cusps.map(([cx2, cy2], i) => (
                         <Text key={i} x={sx(cx2) - 5} y={sy(cy2) - 7} text="✕" fontSize={13}
                               fontStyle="bold" fill="#e0533d"/>
                     ))}
-                    {/* 기준 유령 */}
+                    {/* 기준 자세 */}
                     <Line points={ref.pts} closed fill={colors.muted} opacity={0.35}/>
                     <Arrow points={[ref.base[0], ref.base[1], ref.tip[0], ref.tip[1]]}
                            stroke={colors.muted} fill={colors.muted} strokeWidth={2}

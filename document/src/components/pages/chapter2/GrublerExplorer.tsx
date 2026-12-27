@@ -8,7 +8,7 @@ import {circleCircleIntersect} from "../../../libs/planarArm";
 import {CanvasColors, useCanvasColors} from "../../../libs/useTheme";
 
 // Grübler's formula를 책 예제 2.3~2.8 의 메커니즘들에 대입해 보는 갤러리. 각 스키매틱은
-// 정확히 자기 DoF 개수만큼의 독립 입력(사인 파형)으로 움직인다 — actuated 관절은 accent,
+// 정확히 자기 DoF 개수만큼의 독립 입력(사인 파형)으로 움직인다 — 구동 관절은 accent,
 // loop closure 로 끌려오는 passive 관절은 주황으로 Ch.1 의 범례와 통일한다.
 const W = 340, H = 210;
 const PASSIVE_COLOR = "#f2a63a";
@@ -27,9 +27,9 @@ const MECHS: Mech[] = [
         name: {en: "four-bar", ko: "four-bar linkage"},
         counts: {
             en: "m = 3 (planar), N = 4 (3 links + ground), J = 4 revolute joints (fᵢ = 1) → 1 input drives all",
-            ko: "m = 3 (평면), N = 4 (링크 3 + ground), J = 4 revolute 관절 (fᵢ = 1) → 입력 1개면 전부 움직인다",
+            ko: "m = 3 (평면), N = 4 (링크 3 + 지면), J = 4 revolute 관절 (fᵢ = 1) → 입력 1개면 전부 움직인다",
         },
-        formula: String.raw`\mathrm{dof} = 3(4-1-4) + 4 = 1`,
+        formula: String.raw`\mathrm{DoF} = 3(4-1-4) + 4 = 1`,
     },
     {
         key: "slidercrank",
@@ -38,7 +38,7 @@ const MECHS: Mech[] = [
             en: "m = 3, N = 4, J = 4 (3 revolute + 1 prismatic, all fᵢ = 1) → 1 input",
             ko: "m = 3, N = 4, J = 4 (revolute 3 + prismatic 1, 모두 fᵢ = 1) → 입력 1개",
         },
-        formula: String.raw`\mathrm{dof} = 3(4-1-4) + 4 = 1`,
+        formula: String.raw`\mathrm{DoF} = 3(4-1-4) + 4 = 1`,
     },
     {
         key: "krchain",
@@ -47,28 +47,28 @@ const MECHS: Mech[] = [
             en: "m = 3, N = k+1 = 4, J = k = 3 revolute joints → all 3 joints move independently",
             ko: "m = 3, N = k+1 = 4, J = k = 3 revolute 관절 → 관절 3개가 제각기 독립으로 움직인다",
         },
-        formula: String.raw`\mathrm{dof} = 3(4-1-3) + 3 = 3`,
+        formula: String.raw`\mathrm{DoF} = 3(4-1-3) + 3 = 3`,
     },
     {
         key: "fivebar",
         name: {en: "five-bar", ko: "five-bar linkage"},
         counts: {
             en: "m = 3, N = 5 (4 links + ground), J = 5 revolute joints → 2 independent crank inputs",
-            ko: "m = 3, N = 5 (링크 4 + ground), J = 5 revolute 관절 → 독립 crank 입력 2개",
+            ko: "m = 3, N = 5 (링크 4 + 지면), J = 5 revolute 관절 → 독립 crank 입력 2개",
         },
-        formula: String.raw`\mathrm{dof} = 3(5-1-5) + 5 = 2`,
+        formula: String.raw`\mathrm{DoF} = 3(5-1-5) + 5 = 2`,
     },
     {
         key: "parallelogram",
         name: {en: "parallelogram", ko: "parallelogram linkage"},
         counts: {
-            en: "m = 3, N = 5, J = 6 revolute joints. It still moves with 1 DOF.",
+            en: "m = 3, N = 5, J = 6 revolute joints. It still moves with 1 DoF.",
             ko: "m = 3, N = 5, J = 6 revolute 관절. 그런데도 DoF 1로 움직인다.",
         },
-        formula: String.raw`\mathrm{dof} = 3(5-1-6) + 6 = 0 \;\;(\text{actual: } 1)`,
+        formula: String.raw`\mathrm{DoF} = 3(5-1-6) + 6 = 0 \;\;(\text{actual: } 1)`,
         note: {
             en: "The middle link duplicates a constraint, so the joint constraints are not independent and " +
-                "Grübler gives only a lower bound. Remove any one parallel link (N = 4, J = 4) → 1 DOF.",
+                "Grübler gives only a lower bound. Remove any one parallel link (N = 4, J = 4) → 1 DoF.",
             ko: "가운데 링크는 이미 있는 제약을 반복한다. 그래서 관절 제약들이 독립이 아니고, Grübler's formula는 lower bound만 " +
             "준다. 평행한 링크 하나를 지우고(N = 4, J = 4) 다시 세면 DoF 1이 나온다.",
         },
@@ -77,10 +77,10 @@ const MECHS: Mech[] = [
         key: "stewart",
         name: {en: "Stewart–Gough", ko: "Stewart–Gough"},
         counts: {
-            en: "m = 6 (spatial), N = 14, J = 18: six U (fᵢ=2) + six P (fᵢ=1) + six S (fᵢ=3) → the platform moves with full 6 DOF (3 shown in this side view)",
+            en: "m = 6 (spatial), N = 14, J = 18: six U (fᵢ=2) + six P (fᵢ=1) + six S (fᵢ=3) → the platform moves with full 6 DoF (3 shown in this side view)",
             ko: "m = 6 (공간), N = 14, J = 18: U 6개 (fᵢ=2) + P 6개 (fᵢ=1) + S 6개 (fᵢ=3) → 플랫폼이 6-DoF로 움직인다 (이 측면도에는 3개만 보인다)",
         },
-        formula: String.raw`\mathrm{dof} = 6(14-1-18) + 6(1) + 6(2) + 6(3) = 6`,
+        formula: String.raw`\mathrm{DoF} = 6(14-1-18) + 6(1) + 6(2) + 6(3) = 6`,
     },
 ];
 
@@ -298,7 +298,7 @@ const GrublerExplorer = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "Grübler's formula, worked out · each mechanism needs as many inputs as it has DOF",
+            "Grübler's formula, worked out · each mechanism needs as many inputs as it has DoF",
             "Grübler's formula 대입 연습 · 각 메커니즘을 움직이는 데 필요한 입력 수는 DoF와 같다",
         )}
         tight

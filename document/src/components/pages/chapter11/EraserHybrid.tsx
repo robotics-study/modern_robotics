@@ -92,7 +92,7 @@ const EraserScene = ({panel = 340}: SceneProps) => {
                 const uz = p.fd + 1.5 * fe + 30 * s.integ - 40 * s.dz;
                 s.dz += (uz - fc) * DT;
                 s.z = Math.max(0.5, Math.min(s.boardZ + 0.05, s.z + s.dz * DT));
-                // x: motion control. 왕복 trajectory를 PD 로 추종한다. 위상을 누적해 두면
+                // x: motion control. 왕복 trajectory를 PD 로 tracking한다. 위상을 누적해 두면
                 // 속도 슬라이더를 움직여도 목표 위치가 점프하지 않는다.
                 s.phase += p.speed * DT;
                 const xd = 0.5 + 0.38 * Math.sin(s.phase);

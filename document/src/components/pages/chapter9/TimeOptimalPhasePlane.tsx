@@ -6,7 +6,7 @@ import {useTr} from "../../../libs/i18n";
 import {coriolis2R, gravity2R, massMatrix2R} from "../chapter8/twoRModel";
 
 // time-optimal time scaling 을 (s, ṡ) phase plane 에서 실제 수치로 보여준다. 8장의 2R 팔을
-// joint space 직선 경로 θ(s) = θs + s·Δ 에 구속하면 m(s)s̈ + c(s)ṡ² + g(s) = τ 가 되고,
+// joint space 직선 경로 θ(s) = θs + s·Δ 로 제한하면 m(s)s̈ + c(s)ṡ² + g(s) = τ 가 되고,
 // |τᵢ| ≤ τmax 가 s̈ 의 허용 구간 [L, U] 를 준다. U 를 (0,0)에서 앞으로, L 을 (1,0)에서
 // 뒤로 적분해 만나는 점이 가속→감속 전환점이고, 그 위쪽 회색 영역(velocity limit curve 위)은
 // 어떤 토크로도 경로를 유지할 수 없는 상태다. τmax 슬라이더로 한계를 조이면 곡선 전체가 내려앉는다.
@@ -18,7 +18,7 @@ const SDOT_MAX_SCAN = 40;
 const F_COLOR = "#f2a63a";
 const SWITCH_COLOR = "#e0533d";
 
-// 경로 구속 dynamics의 계수: τ = m(s)s̈ + c(s)ṡ² + g(s) (성분별).
+// 경로로 제한한 dynamics의 계수: τ = m(s)s̈ + c(s)ṡ² + g(s) (성분별).
 const pathCoeffs = (s: number) => {
     const t1 = TH_START[0] + s * DELTA[0];
     const t2 = TH_START[1] + s * DELTA[1];

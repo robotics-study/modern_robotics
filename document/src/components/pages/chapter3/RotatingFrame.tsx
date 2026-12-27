@@ -64,7 +64,7 @@ const orientArrow = (node: TransformNode | null, at: Vector3, v: Vector3) => {
 };
 
 // 각속도의 핵심 직관: body 의 각 점 속도는 v = ω × r 로, 원 궤도의 접선이다.
-// 회전하는 body 프레임의 x̂·ẑ 축 끝에 속도 화살표를 붙이고, 축(ω) 위의 ŷ 끝은 속도가 0 임을 대비한다.
+// 회전하는 body frame의 x̂·ẑ 축 끝에 속도 화살표를 붙이고, 축(ω) 위의 ŷ 끝은 속도가 0 임을 대비한다.
 const AngularVelocityScene = () => {
     const scene = useScene();
     const velXRef = useRef<TransformNode | null>(null);

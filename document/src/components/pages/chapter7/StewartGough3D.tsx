@@ -155,7 +155,7 @@ const SGScene = ({canvasClassName}: SceneProps) => {
             </div>
             <div className="text-xs text-muted text-center">
                 {t("actuated: the 6 prismatic legs · passive: the spherical joints (orange) at both ends",
-                    "actuated: prismatic 다리 6개 · passive: 다리 양 끝의 spherical 관절 (주황)")}
+                    "구동: prismatic 다리 6개 · passive: 다리 양 끝의 spherical 관절 (주황)")}
             </div>
         </div>
     );

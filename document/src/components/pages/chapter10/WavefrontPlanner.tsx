@@ -155,7 +155,7 @@ const WavefrontScene = ({panel = 340}: SceneProps) => {
                             {t("preprocessing done: click any free cell to query instantly",
                                 "전처리 끝: 빈 셀을 클릭하면 바로 경로가 나온다")}
                         </span>)
-                    : t("breadth-first wave spreading from the goal...", "목표에서 breadth-first로 퍼지는 중...")}
+                    : t("breadth-first search from the goal...", "목표에서 breadth-first로 퍼지는 중...")}
             </div>
         </div>
     );

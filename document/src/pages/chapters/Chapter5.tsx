@@ -77,8 +77,8 @@ const Chapter5 = () => {
                     Pressing <strong>▶</strong> drives the arm with your chosen{" "}
                     <InlineMath math='\dot\theta'/>, and the tip leaves a trail along the arrow. The dashed
                     parallelogram at the tip is the set of all tip velocities reachable with{" "}
-                    <InlineMath math='|\dot\theta_i| \le 1'/>. The dashed ellipse is the image of the
-                    "equal-effort" circle, the <strong>manipulability ellipse</strong> discussed
+                    <InlineMath math='|\dot\theta_i| \le 1'/>. The dashed ellipse is the image of
+                    the "iso-effort" circle, the <strong>manipulability ellipse</strong> discussed
                     below. As you straighten the elbow (<InlineMath math='\theta_2 \to 0'/>), the reachable
                     tip velocities collapse onto a line. This is a singularity.
                 </p>}

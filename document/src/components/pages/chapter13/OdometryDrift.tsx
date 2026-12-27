@@ -129,7 +129,7 @@ const OdometryScene = ({panel = 360}: SceneProps) => {
                     {/* 오차 연결선 */}
                     <Line points={[sx(s.truePose[1]), sy(s.truePose[2]), sx(s.estPose[1]), sy(s.estPose[2])]}
                           stroke="#e0533d" strokeWidth={1.5} dash={[4, 4]}/>
-                    {/* odometry 유령 */}
+                    {/* odometry 추정 자세 */}
                     <Line points={es.pts} closed fill={colors.muted} opacity={0.45}/>
                     <Arrow points={[es.base[0], es.base[1], es.tip[0], es.tip[1]]}
                            stroke={colors.muted} fill={colors.muted} strokeWidth={2}

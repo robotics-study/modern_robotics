@@ -7,13 +7,13 @@ import {circleCircleIntersect} from "../../../libs/planarArm";
 import {useCanvasColors} from "../../../libs/useTheme";
 import {useTr} from "../../../libs/i18n";
 
-// five-bar linkage의 actuator singularity 를 손으로 만들어 보게 한다. ground의 두 crank만
+// five-bar linkage의 actuator singularity 를 손으로 만들어 보게 한다. 지면의 두 crank만
 // 구동하고 가운데 관절 M 은 두 coupler 원의 교점으로 따라온다(passive). 두 crank를 당겨
 // 두 coupler 가 일직선이 되는 순간, 교점 두 개가 하나로 합쳐지고 M 이 위로 꺾일지 아래로
 // 꺾일지 결정할 수 없게 된다. 그 지점이 nondegenerate actuator singularity 다.
-// 오른쪽 crank 각은 ground에서 잰 값이라, 본문의 상대 관절각 θ₄·θ₅와 구별해 φ로 쓴다.
+// 오른쪽 crank 각은 지면에서 잰 값이라, 본문의 상대 관절각 θ₄·θ₅와 구별해 φ로 쓴다.
 const RESOLUTION = 0.05;
-const L1 = 1.6, L4 = 1.6;       // actuated crank (ground 관절)
+const L1 = 1.6, L4 = 1.6;       // 구동 crank (지면 관절)
 const L2 = 2.2, L3 = 2.2;       // passive coupler
 const O1 = {x: -2, y: 0};
 const O2 = {x: 2, y: 0};
@@ -117,7 +117,7 @@ const FiveBarScene = ({width, height}: SceneProps) => {
                         <input type="range" min={0.15} max={Math.PI - 0.15} step={0.01} value={val}
                                onChange={(e) => set(parseFloat(e.target.value))}
                                className="w-full accent-[var(--accent)]"
-                               aria-label={t(`actuated crank angle ${label}`, `actuated crank 각도 ${label}`)}/>
+                               aria-label={t(`actuated crank angle ${label}`, `구동 crank 각도 ${label}`)}/>
                         <span className="w-12 shrink-0 text-right tabular-nums">
                             {Math.round((val * 180) / Math.PI)}°
                         </span>
@@ -151,7 +151,7 @@ const FiveBarSingularity = () => {
     return <CanvasFigure
         label={t(
             "five-bar linkage · drive the two ground cranks apart until the couplers align: an actuator singularity",
-            "five-bar linkage · ground의 두 crank를 벌려 coupler 두 개가 일직선이 되면 actuator singularity다"
+            "five-bar linkage · 지면의 두 crank를 벌려 coupler 두 개가 일직선이 되면 actuator singularity다"
         )}
         tight
         bodyClassName="w-fit"

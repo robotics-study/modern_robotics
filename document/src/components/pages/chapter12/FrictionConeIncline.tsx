@@ -154,7 +154,7 @@ const InclineScene = ({panel = 340}: SceneProps) => {
                         {t("α is past the cone: the coin slides", "α가 cone을 벗어났다. 동전이 미끄러진다")}
                     </span>
                     : <span className="font-semibold" style={{color: "var(--accent)"}}>
-                        {t("gravity still fits inside the cone: the coin sticks", "중력이 아직 cone 안에 있다. 동전은 미끄러지지 않는다")}
+                        {t("the gravity direction lies inside the cone: the coin sticks", "중력이 아직 cone 안에 있다. 동전은 미끄러지지 않는다")}
                     </span>}
             </div>
         </div>

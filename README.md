@@ -60,11 +60,11 @@ planar ones. Derivations are worked out step by step, and most figures have slid
 | #  | Title                          | Highlights                                                                                     | Sample code |
 | -- | ------------------------------ | ---------------------------------------------------------------------------------------------- | ----------- |
 | 1  | Preview                        | What a robot is; open vs. closed chains; roadmap                                               | —           |
-| 2  | Configuration Space            | DOF, Grübler's formula, C-space topology; animated joint types                                 | Python      |
+| 2  | Configuration Space            | DoF, Grübler's formula, C-space topology; animated joint types                                 | Python      |
 | 3  | Rigid-Body Motions             | SO(3)/SE(3), exponential coordinates, twists and wrenches; screw-motion demos                  | Python      |
 | 4  | Forward Kinematics             | Product of exponentials, URDF; interactive 3R chain and an animated cobot                      | —           |
 | 5  | Velocity Kinematics & Statics  | Jacobians, singularities, manipulability and force ellipsoids                                  | —           |
-| 6  | Inverse Kinematics             | Analytic 6-DOF solutions, Newton–Raphson / pseudoinverse iteration                             | —           |
+| 6  | Inverse Kinematics             | Analytic 6-DoF solutions, Newton–Raphson / pseudoinverse iteration                             | —           |
 | 7  | Kinematics of Closed Chains    | Five-bar and Stewart–Gough; multiple FK branches; actuation singularities                      | —           |
 | 8  | Dynamics of Open Chains        | Lagrangian & Newton–Euler; mass matrix geometry; motors, gearing, friction                     | —           |
 | 9  | Trajectory Generation          | Time scalings, via points, time-optimal scaling along a path                                   | —           |

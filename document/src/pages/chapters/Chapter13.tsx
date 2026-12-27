@@ -70,7 +70,7 @@ const Chapter13 = () => {
                     <InlineMath math='v = (v_x, v_y)'/> decomposes into a driven part and a freely sliding part:
                 </p>}
                 ko={<p>
-                    바퀴마다 모터는 하나(driving speed)뿐이므로, 3차원인 <InlineMath math='\dot q'/>를 자유롭게
+                    바퀴마다 모터는 하나(구동 속도)뿐이므로, 3차원인 <InlineMath math='\dot q'/>를 자유롭게
                     내려면 바퀴가 최소 3개 필요하다. 이 절에서는 원하는 chassis 속도를 낼 때 각 바퀴를 얼마나 빨리 돌려야
                     하는지 구한다. wheel frame(<InlineMath math='\hat x_w'/>가 구동
                     방향)에서 바퀴 중심 속도 <InlineMath math='v = (v_x, v_y)'/>를 구동 성분과 자유 미끄럼
@@ -100,7 +100,7 @@ const Chapter13 = () => {
                     <InlineMath math='v_{\mathrm{drive}}'/>가 나오고, 반지름 <InlineMath math='r'/>로 나누면 구동
                     각속도 <InlineMath math='u'/>가 된다. 여기에 변환 네 개를 오른쪽부터 차례로 이으면 ((1){" "}
                     <InlineMath math='\dot q \to \mathcal{V}_b'/>, (2) chassis twist → 바퀴 중심의 선속도, (3) 바퀴
-                    방향 <InlineMath math='\beta_i'/>만큼 돌려 wheel frame으로, (4) 위의 식) 바퀴 하나당 행벡터{" "}
+                    방향 <InlineMath math='\beta_i'/>만큼 돌려 바퀴 frame으로, (4) 위의 식) 바퀴 하나당 행벡터{" "}
                     <InlineMath math='h_i(\phi)'/>가 나온다. 이를 쌓으면 다음과 같다.
                 </p>}
             />
@@ -178,7 +178,7 @@ const Chapter13 = () => {
                         <InlineMath math='\omega = (v\tan\psi)/\ell'/> for wheelbase <InlineMath math='\ell'/>.</li>
                 </ul>}
                 ko={<ul className="list-disc pl-6 space-y-1">
-                    <li><strong>Unicycle</strong> (구르는 바퀴 하나): 입력은 driving speed와 heading 변화율이다.</li>
+                    <li><strong>Unicycle</strong> (구르는 바퀴 하나): 입력은 구동 속도와 heading 변화율이다.</li>
                     <li><strong>Diff-drive</strong>: 같은 축 위의 바퀴 두 개 (반지름 <InlineMath math='r'/>, 간격{" "}
                         <InlineMath math='2d'/>). 입력은 바퀴 속도 <InlineMath math='(u_L, u_R)'/>다.{" "}
                         <InlineMath math='u_L = -u_R'/>로 돌리면 제자리 회전이 된다.</li>
@@ -221,7 +221,7 @@ const Chapter13 = () => {
                     <InlineMath math='\dot x \sin\phi - \dot y \cos\phi = 0'/>이 되고, 이는 옆 방향 속도가 0이라는 뜻이다. 따라서
                     세 모델은 허용된 <InlineMath math='(v, \omega)'/> 영역{" "}
                     <InlineMath math='U'/>의 모양만 다르다. Unicycle은 직사각형이고, diff-drive는 마름모(빨리
-                    달릴수록 회전할 여유가 줄어든다)다. Car는 bowtie 모양이며,{" "}
+                    달릴수록 회전할 여유가 줄어든다)다. Car는 나비넥타이 모양이며,{" "}
                     <InlineMath math='|\omega| \le |v|/r_{\min}'/>이라 제자리 회전이 안 된다. 후진이 없는 car는 그 오른쪽
                     절반만 쓴다.
                 </p>}
@@ -459,7 +459,7 @@ const Chapter13 = () => {
                     <InlineMath math='P'/> from above: track its desired position with a proportional law{" "}
                     <InlineMath math='\dot p = k_p(p_d - p)'/> converted to <InlineMath math='(v, \omega)'/>. It
                     works, but it does not take the chassis angle into account. A robot that starts{" "}
-                    <em>facing backwards</em> is first dragged in reverse and leaves cusps in its path before it lines
+                    <em>facing backwards</em> first drives in reverse and leaves cusps in its path before it lines
                     up. To avoid this, control the full error, written in the reference frame {"{d}"}:
                 </p>}
                 ko={<p>

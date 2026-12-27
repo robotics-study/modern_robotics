@@ -251,7 +251,7 @@ const Chapter10 = () => {
                     step is added only if it is collision-free. The result is resolution-complete and, subject to the
                     allowed motions, optimal. If many queries share one goal, a <strong>wavefront</strong> pass
                     labels every free cell once with its distance to the goal, breadth-first. After that, a path from any
-                    cell is found by moving to neighbors with lower values. Below, wait for the wave to finish, then click
+                    cell is found by moving to neighbors with lower values. Below, wait until every free cell is labeled, then click
                     any cell:
                 </p>}
                 ko={<p>
@@ -354,7 +354,7 @@ const Chapter10 = () => {
             <T
                 en={<p>
                     Potential fields do not search. They define a virtual potential that is low at the goal and high near
-                    obstacles, and the robot moves downhill in real time. The construction has three steps:
+                    obstacles, and the robot follows its negative gradient in real time. The construction has three steps:
                 </p>}
                 ko={<p>
                     Potential field는 탐색을 하지 않는다. 목표에서 낮고 장애물 근처에서 높은 가상의 potential을 정의하고,
@@ -364,7 +364,7 @@ const Chapter10 = () => {
             <ol className="list-decimal pl-6 space-y-1">
                 <li>
                     <T
-                        en={<span>The goal gets a quadratic "bowl". Differentiating gives a spring-like attractive
+                        en={<span>The goal gets a quadratic potential. Differentiating gives a spring-like attractive
                             force, proportional to the distance from the goal:</span>}
                         ko={<span>목표에는 quadratic potential을 둔다. 미분하면 목표까지의 거리에 비례하는, 스프링
                             같은 attractive force가 나온다:</span>}
@@ -414,9 +414,9 @@ F_{\\mathcal{B}}(q) = -\\frac{\\partial \\mathcal{P}_{\\mathcal{B}}}{\\partial q
                 en={<p>
                     The figure below draws the potential as a costmap over an occupancy-grid floorplan. If you raise the
                     range of influence <InlineMath math='d_{\mathrm{range}}'/> and the repulsion
-                    gain <InlineMath math='k'/>, the doorway "closes" and a new local minimum appears in front of it. If
+                    gain <InlineMath math='k'/>, the potential blocks the doorway and a new local minimum appears in front of it. If
                     you then raise <InlineMath math='K'/>, the robot gets through the door but stops just short of the
-                    goal, because the wall behind the goal pushes it back.
+                    goal, because of the repulsive force from the wall behind the goal.
                 </p>}
                 ko={<p>
                     아래 그림은 이 potential을 occupancy grid 평면도 위에 costmap으로 그린 것이다. 영향 범위{" "}

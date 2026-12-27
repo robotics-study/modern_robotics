@@ -132,8 +132,8 @@ const Chapter1 = () => {
             <T
                 en={<p>
                     The minimum number of coordinates needed is the number of{" "}
-                    <strong>degrees of freedom</strong> (DOF), and the set of all configurations is the{" "}
-                    <strong>configuration space</strong> (C-space); the DOF is its dimension. For the 2R arm
+                    <strong>degrees of freedom</strong> (DoF), and the set of all configurations is the{" "}
+                    <strong>configuration space</strong> (C-space); the DoF is its dimension. For the 2R arm
                     below, two joint angles determine every point of both links, so the C-space is
                     two-dimensional: the square of all pairs <InlineMath math='(\theta_1, \theta_2)'/>. Each axis
                     is a circle (<InlineMath math='\pm 180^\circ'/> are the same angle), so the
@@ -152,9 +152,9 @@ const Chapter1 = () => {
             <CSpacePreview2R/>
             <T
                 en={<p>
-                    A robot's DOF is the sum of its links' freedoms minus the constraints imposed by its joints.
-                    For an open chain of one-DOF joints this is the number of joints. For closed chains the loop
-                    constraints remove freedoms: the four-bar above has four joints but only one DOF.
+                    A robot's DoF is the sum of its links' freedoms minus the constraints imposed by its joints.
+                    For an open chain of one-DoF joints this is the number of joints. For closed chains the loop
+                    constraints remove freedoms: the four-bar above has four joints but only one DoF.
                     The next chapter makes this count precise.
                 </p>}
                 ko={<p>

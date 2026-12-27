@@ -209,7 +209,7 @@ const MobileManipScene = ({panel = 360}: SceneProps) => {
                     ? <span className="font-semibold" style={{color: "#e0533d"}}>
                         {t("the arm alone reaches only a tiny circle: it cannot follow", "팔만으로는 반지름 L1인 작은 원 위만 닿을 수 있어 목표를 따라가지 못한다")}
                     </span>
-                    : t("the base carries the arm, and the arm makes up the rest", "base가 팔을 옮기고, 팔이 나머지를 맞춘다")}
+                    : t("the base moves the arm, and the arm joint provides the remaining motion", "base가 팔을 옮기고, 팔이 나머지를 맞춘다")}
             </div>
         </div>
     );

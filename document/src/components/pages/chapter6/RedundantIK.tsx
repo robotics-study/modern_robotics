@@ -10,7 +10,7 @@ import {useCanvasColors} from "../../../libs/useTheme";
 // IK 해의 개수가 "무한"이 되는 경우를 손에 잡히게 한다. 3R 팔이 tip 위치만 맞추면
 // 관절이 하나 남으므로(3 관절, 제약 2), 해는 1차원 가족을 이룬다. 마지막 링크의 방향 ψ 를
 // 매개변수로 잡으면: 손목 W = 목표 − L3(cosψ, sinψ) 를 2R IK 로 풀 수 있는 모든 ψ 가
-// 해 하나씩을 준다. ▶ 를 누르면 tip 을 목표에 붙인 채 팔 전체가 그 가족을 훑는다.
+// 해 하나씩을 준다. ▶ 를 누르면 tip 을 목표에 붙인 채 팔이 이 해들을 차례로 지난다.
 const L1 = 2, L2 = 1.6, L3 = 1.1;
 const RESOLUTION = 0.05;
 const GOAL_COLOR = "#e0533d";
@@ -21,7 +21,7 @@ interface Solution {
     joints: Vec2[];         // base, joint2, wrist, tip
 }
 
-// 주어진 ψ 에서의 해 (righty 가지). 손목이 2R 로 못 닿으면 null.
+// 주어진 ψ 에서의 해 (righty branch). 손목이 2R 로 못 닿으면 null.
 const solveAt = (goal: Vec2, psi: number): Solution | null => {
     const w: Vec2 = {x: goal.x - L3 * Math.cos(psi), y: goal.y - L3 * Math.sin(psi)};
     const s = ik2R(w.x, w.y, L1, L2);
@@ -47,7 +47,7 @@ const RedundantScene = ({width, height}: SceneProps) => {
     const rafRef = useRef<number>();
     const dirRef = useRef(1);
 
-    // 유효 ψ 집합과 고스트 가족. 목표가 바뀔 때만 재계산.
+    // 유효 ψ 집합과 흐리게 그릴 해들. 목표가 바뀔 때만 재계산.
     const family = useMemo(() => {
         const sols: Solution[] = [];
         for (let i = 0; i < GHOST_N; i++) {

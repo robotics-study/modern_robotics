@@ -7,7 +7,7 @@ import {contactWrench, positiveSpanTest} from "./graspUtils";
 
 // 마찰 없는 손가락들로 사각형을 form closure 로 가둘 수 있는지 실험한다. 손가락을 둘레를
 // 따라 끌면 매번 pos({Fi}) = R³ 판정을 다시 하고, 실패하면 몸체가 실제로 빠져나가는
-// twist 를 찾아 유령으로 움직여 보여 준다. 손가락 3개로는 어떤 배치로도 막을 수 없다는
+// twist 를 찾아 반투명한 외곽선으로 보여 준다. 손가락 3개로는 어떤 배치로도 막을 수 없다는
 // 정리 (평면은 최소 4개)도 버튼 하나로 확인된다.
 const SIDE = 1;                      // 사각형 반변
 const DEFAULT_S = [0.25, 1.8, 2.25, 3.8];
@@ -75,7 +75,7 @@ const FormClosureScene = ({panel = 340}: SceneProps) => {
     const sx = (x: number) => cx + x * S;
     const sy = (y: number) => cy - y * S;
 
-    // 탈출 twist 를 따라 몸체 유령을 움직인다 (sawtooth + 페이드).
+    // 탈출 twist 를 따라 반투명한 물체를 움직인다 (sawtooth + 페이드).
     const amp = 0.55 * phase;
     const ghost = useMemo(() => {
         if (closed || !escape) return null;
@@ -116,7 +116,7 @@ const FormClosureScene = ({panel = 340}: SceneProps) => {
             <Stage width={W} height={H}
                    className="bg-surface border border-border rounded-lg overflow-hidden">
                 <Layer>
-                    {/* 탈출 유령 */}
+                    {/* 탈출 운동 표시 */}
                     {ghost && (
                         <Line points={ghost.flatMap(([x, y]) => [sx(x), sy(y)])} closed
                               fill="#e0533d" opacity={0.25 * (1 - phase) + 0.05}
@@ -168,7 +168,7 @@ const FormClosureScene = ({panel = 340}: SceneProps) => {
                         {count === 3
                             ? t("3 fingers can never form-close a planar body: it always escapes (min. 4 needed)",
                                 "손가락 3개로는 어떻게 놓아도 form closure가 안 된다 (평면은 최소 4개)")
-                            : t("not form closure: the body escapes along the ghost motion",
+                            : t("not form closure: the body moves as the dashed red outline shows",
                                 "form closure 실패: 물체가 흐리게 표시된 방향으로 빠져나간다")}
                     </span>}
             </div>
@@ -180,7 +180,7 @@ const FormClosure = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "form closure: drag four frictionless fingers around a square until no escaping twist remains; with three fingers the body can always escape",
+            "form closure: drag four frictionless fingers around a square until no feasible twist remains; with three fingers one always remains",
             "form closure: 마찰 없는 손가락 네 개로 사각형을 고정할 수 있다. 세 개로는 어떻게 놓아도 물체가 빠져나간다",
         )}
         tight

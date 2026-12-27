@@ -4,7 +4,7 @@ import CanvasFigure, {modalCanvasSize} from "../../CanvasFigure";
 import {useCanvasColors} from "../../../libs/useTheme";
 import {useTr} from "../../../libs/i18n";
 
-// planner가 내놓은 삐걱대는 경로(회색)를 두 가지 방법으로 다듬는다.
+// planner가 내놓은 지그재그 경로(회색)를 두 가지 방법으로 다듬는다.
 //  - subdivide and reconnect: 경로 위 두 점을 무작위로 골라, 직선이 충돌 없으면
 //    그 사이를 직선으로 바꿔치기한다. 길이가 단조 감소한다.
 //  - gradient descent: 경로를 점열로 보고 Σ‖q_{i+1}−q_i‖² 를 gradient 로 줄인다.
@@ -15,7 +15,7 @@ const OBSTACLES = [
     {x: 0.66, y: 0.33, r: 0.16},
 ];
 
-// planner 출력을 흉내 낸 지그재그 경로 (grid/RRT 가 내놓을 법한 모양).
+// planner 출력과 비슷한 지그재그 경로 (grid/RRT 가 내놓을 법한 모양).
 const RAW_PATH: Array<{x: number; y: number}> = [
     {x: 0.08, y: 0.92}, {x: 0.1, y: 0.78}, {x: 0.2, y: 0.8}, {x: 0.22, y: 0.66},
     {x: 0.14, y: 0.55}, {x: 0.2, y: 0.42}, {x: 0.34, y: 0.4}, {x: 0.36, y: 0.28},
@@ -151,7 +151,7 @@ const SmoothingScene = ({panel = 340}: SceneProps) => {
                         <Circle key={i} x={o.x * panel} y={o.y * panel} radius={o.r * panel}
                                 fill={colors.muted} opacity={0.55}/>
                     ))}
-                    {/* 원래의 삐걱대는 경로 */}
+                    {/* 원래의 지그재그 경로 */}
                     <Line points={RAW_PATH.flatMap((p) => [X(p), Y(p)])} stroke={colors.muted}
                           strokeWidth={2} dash={[5, 4]} opacity={0.7}
                           lineCap="round" lineJoin="round"/>

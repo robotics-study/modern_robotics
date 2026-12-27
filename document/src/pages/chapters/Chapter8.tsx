@@ -25,8 +25,8 @@ const Chapter8 = () => {
             <T
                 en={<p>
                     Here <InlineMath math='M(\theta)'/> is the <InlineMath math='n \times n'/>{" "}
-                    <strong>mass matrix</strong>: symmetric, positive definite, and configuration-dependent, because a
-                    folded arm carries its inertia differently than an extended one. The term{" "}
+                    <strong>mass matrix</strong>: symmetric, positive definite, and configuration-dependent, because
+                    a folded arm and an extended one have different inertia. The term{" "}
                     <InlineMath math='h(\theta, \dot\theta)'/> lumps together everything that is not proportional to
                     acceleration: <strong>centripetal</strong> and <strong>Coriolis</strong> forces (quadratic in{" "}
                     <InlineMath math='\dot\theta'/>), <strong>gravity</strong>, and friction. The equation can be used in two
@@ -269,7 +269,7 @@ f = \\frac{d}{dt}\\frac{\\partial \\mathcal{L}}{\\partial \\dot x} - \\frac{\\pa
             <TwoRDynamics/>
             <T
                 en={<p>
-                    The same recipe runs for any <InlineMath math='n'/>. For rigid links the kinetic energy is always a
+                    The same procedure works for any <InlineMath math='n'/>. For rigid links the kinetic energy is always a
                     quadratic form <InlineMath math='\mathcal{K} = \tfrac12\dot\theta^{\mathsf T}M(\theta)\dot\theta'/>{" "}
                     (shown in the Newton&ndash;Euler section below). Applying the Euler&ndash;Lagrange equation to it gives
                     the general form in three steps:
@@ -398,15 +398,15 @@ f = \\frac{d}{dt}\\frac{\\partial \\mathcal{L}}{\\partial \\dot x} - \\frac{\\pa
             <T
                 en={<p>
                     Newton&ndash;Euler builds on the dynamics of one rigid body, so we derive that first. Model the body
-                    as point masses <InlineMath math='m_i'/> rigidly glued together at positions{" "}
+                    as point masses <InlineMath math='m_i'/> rigidly connected at positions{" "}
                     <InlineMath math='r_i'/> in a body frame <InlineMath math='\{b\}'/> whose origin is the{" "}
                     <strong>center of mass</strong>, the unique point where{" "}
                     <InlineMath math='\sum_i m_i r_i = 0'/>. Let the body move with body twist{" "}
                     <InlineMath math='\mathcal{V}_b = (\omega_b, v_b)'/>.
                 </p>}
                 ko={<p>
-                    Newton&ndash;Euler 정식화는 강체 하나의 dynamics에서 출발하므로 그것부터 유도한다. 강체를 서로 단단히
-                    붙은 점질량 <InlineMath math='m_i'/>들의 모임으로 모델링하고, body frame{" "}
+                    Newton&ndash;Euler 정식화는 강체 하나의 dynamics에서 출발하므로 그것부터 유도한다. 강체를
+                    서로 고정된 점질량 <InlineMath math='m_i'/>들의 모임으로 모델링하고, body frame{" "}
                     <InlineMath math='\{b\}'/>에서 본 위치를 <InlineMath math='r_i'/>라 한다.{" "}
                     <InlineMath math='\{b\}'/>의 원점은 <strong>center of mass</strong>, 즉{" "}
                     <InlineMath math='\sum_i m_i r_i = 0'/>이 되는 유일한 점에 둔다. 강체가 body twist{" "}
@@ -468,8 +468,8 @@ f = \\frac{d}{dt}\\frac{\\partial \\mathcal{L}}{\\partial \\dot x} - \\frac{\\pa
                     <InlineMath math='\tfrac12\omega_b^{\mathsf T}\mathcal{I}_b\omega_b'/>, and unlike{" "}
                     <InlineMath math='M(\theta)'/> it is constant. Its eigenvectors are the{" "}
                     <strong>principal axes</strong> and its eigenvalues the principal moments of inertia; aligning{" "}
-                    <InlineMath math='\{b\}'/> with them diagonalizes <InlineMath math='\mathcal{I}_b'/>. Two transport
-                    rules cover every other frame: a rotated frame <InlineMath math='\{c\}'/> gives{" "}
+                    <InlineMath math='\{b\}'/> with them diagonalizes <InlineMath math='\mathcal{I}_b'/>. Two rules
+                    give the inertia in any other frame: a rotated frame <InlineMath math='\{c\}'/> gives{" "}
                     <InlineMath math='\mathcal{I}_c = R_{bc}^{\mathsf T}\mathcal{I}_b R_{bc}'/> (kinetic energy is
                     frame-independent), and a frame displaced to a point <InlineMath math='q'/> obeys{" "}
                     <strong>Steiner's theorem</strong>{" "}
@@ -734,8 +734,8 @@ M(\\theta) = \\sum_{i=1}^{n}J_{ib}^{\\mathsf T}(\\theta)\\,\\mathcal{G}_i\\,J_{i
             <T
                 en={<ul className="list-disc pl-6 space-y-1">
                     <li>
-                        <strong>Energy drift</strong>: plain Euler integration slowly injects or bleeds energy, so an
-                        ideal double pendulum will visibly gain or lose swing. Smaller steps, or symplectic / RK4
+                        <strong>Energy drift</strong>: plain Euler integration slowly adds or removes energy, so an
+                        ideal double pendulum will visibly swing with a growing or shrinking amplitude. Smaller steps, or symplectic / RK4
                         integrators, keep the energy much closer to constant. Watch the reported <InlineMath math='E'/> in the figure to
                         see how well it holds.
                     </li>
@@ -932,7 +932,7 @@ w = \\frac{V}{k_t} - \\frac{R}{k_t^2}\\,\\tau`}/>
             </ol>
             <T
                 en={<p>
-                    At fixed <InlineMath math='V_{\max}'/> this is a straight <strong>speed&ndash;torque line</strong>{" "}
+                    At fixed <InlineMath math='V_{\max}'/> this <strong>speed&ndash;torque curve</strong> is a straight line{" "}
                     from the no-load speed <InlineMath math='w_0 = V_{\max}/k_t'/> down to the stall torque{" "}
                     <InlineMath math='\tau_{\mathrm{stall}} = k_t V_{\max}/R'/>; current and thermal limits bound
                     the usable region. Motor torque is typically far too small for a robot joint, so a{" "}
@@ -942,7 +942,7 @@ w = \\frac{V}{k_t} - \\frac{R}{k_t^2}\\,\\tau`}/>
                     <InlineMath math='V_{\max}'/>를 고정하면 이 식은 no-load 속도{" "}
                     <InlineMath math='w_0 = V_{\max}/k_t'/>에서 stall 토크{" "}
                     <InlineMath math='\tau_{\mathrm{stall}} = k_t V_{\max}/R'/>까지 내려가는 직선{" "}
-                    <strong>speed&ndash;torque 선</strong>이고, 사용 가능한 영역은 전류 한계와 열 한계로 더 좁아진다. 모터
+                    <strong>speed&ndash;torque curve</strong>이고, 사용 가능한 영역은 전류 한계와 열 한계로 더 좁아진다. 모터
                     토크는 로봇 관절에 쓰기에는 대개 너무 작다. 그래서 gear ratio <InlineMath math='G'/>의{" "}
                     <strong>gearhead</strong>를 달아 속도를 줄이고 토크를 키운다:
                 </p>}

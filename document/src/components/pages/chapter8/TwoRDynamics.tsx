@@ -8,7 +8,7 @@ import {useCanvasColors} from "../../../libs/useTheme";
 import {useTr} from "../../../libs/i18n";
 import {coriolis2R, gravity2R, massMatrix2R, TWO_R} from "./twoRModel";
 
-// 2R 팔의 순방향 dynamics 실시간 시뮬레이터(이 장의 대표 그림). 책의 점질량 모델을 그대로 쓴다:
+// 2R 팔의 forward dynamics 실시간 시뮬레이터(이 장의 대표 그림). 책의 점질량 모델을 그대로 쓴다:
 // τ = M(θ)θ̈ + c(θ,θ̇) + g(θ) 를 θ̈ = M⁻¹(τ − c − g) 로 풀어 준-암시적(symplectic) Euler 로 적분한다.
 // τ=0·중력 on 이면 double pendulum — 에너지는 보존되지만 chaotic이라 초기조건에 민감하다.
 const {l1: L1, l2: L2, m1: M1, m2: M2, g: G} = TWO_R;
@@ -171,7 +171,7 @@ const TwoRScene = ({width, height}: SceneProps) => {
     });
     const massRadius = (m: number) => 5 + Math.sqrt(m) * 5;
     const totalE = energy(render.theta, render.dot, gravity);
-    // 현재 순간의 관절가속도: 관성 결합을 수치로 보여준다 (τ₂=0 인데 θ̈₂≠0 등).
+    // 현재 순간의 관절가속도: inertial coupling을 수치로 보여준다 (τ₂=0 인데 θ̈₂≠0 등).
     const [aNow1, aNow2] = (() => {
         let t1 = tau[0], t2 = tau[1];
         if (gravity && gravComp) {

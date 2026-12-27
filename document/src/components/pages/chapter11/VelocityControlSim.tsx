@@ -4,7 +4,7 @@ import CanvasFigure, {modalCanvasSize} from "../../CanvasFigure";
 import {useCanvasColors} from "../../../libs/useTheme";
 import {useTr} from "../../../libs/i18n";
 
-// 속도 입력 1관절이 ramp 기준 θd(t) = c·t 를 쫓는 시뮬레이션. 제어기는 명령 속도를 그대로
+// 속도 입력 1관절이 ramp 기준 θd(t) = c·t 를 tracking하는 시뮬레이션. 제어기는 명령 속도를 그대로
 // 관절 속도로 만든다고 가정하므로 (θ̇ = 명령), error dynamics는 P 면 1차, PI 면 2차가 된다.
 // P 는 c/Kp 만큼 뒤처진 채 따라가고, PI 는 그 steady-state error를 0 으로 지우며, feedforward 를
 // 더하면 처음부터 기준 속도를 아는 채로 출발한다.

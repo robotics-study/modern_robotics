@@ -107,7 +107,7 @@ const Chapter6 = () => {
             <AnalyticIK2R/>
             <T
                 en={<p>
-                    Closed-form solutions also exist for six-dof arms of special design. For a <strong>PUMA-type</strong> 6R
+                    Closed-form solutions also exist for six-DoF arms of special design. For a <strong>PUMA-type</strong> 6R
                     arm the three wrist axes intersect at a point, the <em>wrist center</em>{" "}
                     <InlineMath math='p = (p_x, p_y, p_z)'/>, so the problem splits into position and
                     orientation. In the schematic below, the three wrist axes meet at the red point:

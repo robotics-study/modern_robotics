@@ -1,11 +1,11 @@
 import {Color3, TransformNode, Vector3} from "@babylonjs/core";
 import {Fragment} from "react";
 
-// body frame(움직이는 좌표계)을 화살표 3축으로 그린다. Physics3DCanvas 의 axis(고정 space frame)와
+// body frame(움직이는 frame)을 화살표 3축으로 그린다. Physics3DCanvas 의 axis(고정 space frame)와
 // 대비되도록 짧은 화살표 + emissive 로 렌더한다. onReady 로 노드를 넘겨 부모가 회전/이동/애니메이션을 건다.
 interface AxisTriadProps {
     name: string;
-    // 축 길이(홈 프레임 기준). 고정 축보다 짧게 잡아 화살표 끝이 보이게 한다.
+    // 축 길이(home frame 기준). 고정 축보다 짧게 잡아 화살표 끝이 보이게 한다.
     size?: number;
     radius?: number;
     onReady?: (node: TransformNode) => void;

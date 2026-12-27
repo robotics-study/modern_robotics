@@ -139,7 +139,7 @@ const ImpedanceScene = ({panel = 340}: SceneProps) => {
             <Stage width={W} height={H}
                    className="bg-surface border border-border rounded-lg overflow-hidden">
                 <Layer>
-                    {/* 트랙과 평형점 */}
+                    {/* 트랙과 equilibrium point */}
                     <Line points={[16, cy + 22, W - 16, cy + 22]} stroke={colors.border} strokeWidth={2}/>
                     <Line points={[cx, cy - 26, cx, cy + 22]} stroke={colors.muted} strokeWidth={1}
                           dash={[4, 4]}/>

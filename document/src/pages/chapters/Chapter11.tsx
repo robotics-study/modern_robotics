@@ -198,14 +198,14 @@ const Chapter11 = () => {
             </div>
             <T
                 en={<p>
-                    defines the <strong>natural frequency</strong> <InlineMath math='\omega_n'/> (how fast it wants
-                    to oscillate) and the <strong>damping ratio</strong> <InlineMath math='\zeta'/> (how strongly
-                    oscillation is suppressed). The characteristic equation and its roots:
+                    defines the <strong>natural frequency</strong> <InlineMath math='\omega_n'/> (the frequency
+                    of oscillation without damping) and the <strong>damping ratio</strong> <InlineMath math='\zeta'/> (how strongly
+                    damping reduces the oscillation). The characteristic equation and its roots:
                 </p>}
                 ko={<p>
                     에 맞추면 두 파라미터가 나온다. <strong>natural frequency</strong> <InlineMath math='\omega_n'/>은
-                    얼마나 빠르게 진동하려 하는지를, <strong>damping ratio</strong> <InlineMath math='\zeta'/>는 그 진동을
-                    얼마나 강하게 누르는지를 나타낸다. characteristic equation과 근은 다음과 같다:
+                    damping이 없을 때의 진동수를, <strong>damping ratio</strong> <InlineMath math='\zeta'/>는 damping이
+                    그 진동을 줄이는 정도를 나타낸다. characteristic equation과 근은 다음과 같다:
                 </p>}
             />
             <div className="overflow-x-auto">

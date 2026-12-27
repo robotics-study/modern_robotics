@@ -211,7 +211,7 @@ const ParallelParking = () => {
     return <CanvasFigure
         label={t(
             "the Lie bracket in parallel parking: cycling g1, g2, −g1, −g2 produces a net sideways motion of size O(ε²), a direction no control vector field provides",
-            "parallel parking과 Lie bracket: g1, g2, −g1, −g2를 한 사이클 돌면 어떤 control vector field에도 없는 옆 방향으로 O(ε²) 만큼 순 이동이 생긴다",
+            "평행 주차와 Lie bracket: g1, g2, −g1, −g2를 한 사이클 돌면 어떤 control vector field에도 없는 옆 방향으로 O(ε²) 만큼 순 이동이 생긴다",
         )}
         tight
         bodyClassName="w-fit"
