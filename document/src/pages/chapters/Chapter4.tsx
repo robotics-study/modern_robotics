@@ -310,14 +310,14 @@ T(\theta) &= e^{[\mathcal{S}_1]\theta_1} \cdots e^{[\mathcal{S}_{n-1}]\theta_{n-
                 en={<p>
                     The body form is convenient for arms described from the tool side. Barrett's <strong>WAM</strong>{" "}
                     7R arm is one example. It is <em>redundant</em>: seven joints for a six-dimensional task space leave a
-                    one-dimensional self-motion that can be used for obstacle avoidance. Its body-frame
+                    one-dimensional internal motion that can be used for obstacle avoidance. Its body-frame
                     table is simple. Among joints 2, 4, and 6, the closer an axis is to <InlineMath math='\{b\}'/>, the smaller its{" "}
                     <InlineMath math='v_i'/>:
                 </p>}
                 ko={<p>
                     Body Form은 툴 쪽을 기준으로 팔을 기술할 때 편리하다. Barrett의 <strong>WAM</strong> 7R 팔을
                     예로 든다. 6차원 task space에 관절이 일곱 개인 <em>redundant</em> 팔이라, 장애물 회피에 쓸 수 있는
-                    1차원 self-motion이 남는다. 이 팔의 body frame 표는 간단하다. 관절 2, 4, 6을 보면{" "}
+                    1차원 internal motion이 남는다. 이 팔의 body frame 표는 간단하다. 관절 2, 4, 6을 보면{" "}
                     <InlineMath math='\{b\}'/>에 가까운 축일수록 <InlineMath math='v_i'/>가 작다:
                 </p>}
             />

@@ -245,7 +245,7 @@ R(s) = R_{\\mathrm{start}}\\exp\\big(\\log(R_{\\mathrm{start}}^{\\mathsf T}R_{\\
                 en={<p>
                     When the goal is the <em>fastest</em> straight-line motion under velocity and acceleration limits,
                     the polynomial scalings are inefficient: they reach their peak speed only for an instant. The{" "}
-                    <strong>trapezoidal velocity profile</strong> instead accelerates at a constant{" "}
+                    <strong>trapezoidal motion profile</strong> instead accelerates at a constant{" "}
                     <InlineMath math='a'/> for a time <InlineMath math='t_a = v/a'/>, <strong>coasts</strong> at a
                     constant <InlineMath math='v'/>, then decelerates at <InlineMath math='-a'/>. Its{" "}
                     <InlineMath math='\dot s'/> is a trapezoid, and integrating each phase makes{" "}
@@ -253,7 +253,7 @@ R(s) = R_{\\mathrm{start}}\\exp\\big(\\log(R_{\\mathrm{start}}^{\\mathsf T}R_{\\
                 </p>}
                 ko={<p>
                     속도와 가속도 한계 안에서 <em>가장 빠른</em> 직선 운동을 원한다면 다항식 time scaling은 비효율적이다.
-                    최대 속도에 한순간만 도달하기 때문이다. <strong>Trapezoidal velocity profile</strong>은 시간{" "}
+                    최대 속도에 한순간만 도달하기 때문이다. <strong>Trapezoidal motion profile</strong>은 시간{" "}
                     <InlineMath math='t_a = v/a'/> 동안 일정한 가속도 <InlineMath math='a'/>로 가속하고, 일정한 속도{" "}
                     <InlineMath math='v'/>로 <strong>coast</strong>한 뒤, <InlineMath math='-a'/>로
                     감속한다. <InlineMath math='\dot s'/> 그래프는 사다리꼴이고, 구간마다 적분하면{" "}

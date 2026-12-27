@@ -46,12 +46,12 @@ interface SimState {
     z: number; dz: number;          // 보드를 파고드는 방향 (force control)
     boardZ: number; boardTarget: number; integ: number; time: number;
     phase: number;                  // 왕복 trajectory의 위상 (속도 슬라이더가 바뀌어도 연속)
-    quality: number[];              // 칸별 지워진 정도 0..1
+    erasedFrac: number[];              // 칸별 지워진 정도 0..1
 }
 
 const freshState = (): SimState => ({
     x: 0.5, dx: 0, z: 0.66, dz: 0, boardZ: 0.7, boardTarget: 0.7, integ: 0, time: 0, phase: 0,
-    quality: new Array(N_BINS).fill(0),
+    erasedFrac: new Array(N_BINS).fill(0),
 });
 
 interface SceneProps {
@@ -104,10 +104,10 @@ const EraserScene = ({panel = 340}: SceneProps) => {
                 s.x = Math.max(0.03, Math.min(0.97, nx));
                 s.time += DT;
                 // 지우개 폭 아래 칸들이 "그 순간의 힘 × 머문 시간"만큼 지워진다.
-                const strength = Math.min(1, fc / p.fd);
+                const forceRatio = Math.min(1, fc / p.fd);
                 const b0 = Math.floor((s.x - 0.045) * N_BINS), b1 = Math.floor((s.x + 0.045) * N_BINS);
                 for (let bn = Math.max(0, b0); bn <= Math.min(N_BINS - 1, b1); bn++) {
-                    s.quality[bn] = Math.min(1, s.quality[bn] + strength * DT * 0.45);
+                    s.erasedFrac[bn] = Math.min(1, s.erasedFrac[bn] + forceRatio * DT * 0.45);
                 }
             }
             setTick((n) => n + 1);
@@ -126,7 +126,7 @@ const EraserScene = ({panel = 340}: SceneProps) => {
     const eraserW = W * 0.09;
     // 낙서가 실제로 있는 칸만, 잉크량으로 가중해서 잰다.
     const inkTotal = ink.reduce((a, b) => a + b, 0);
-    const erasedPct = (ink.reduce((a, b, i) => a + b * s.quality[i], 0) / inkTotal) * 100;
+    const erasedPct = (ink.reduce((a, b, i) => a + b * s.erasedFrac[i], 0) / inkTotal) * 100;
     const binOf = (x: number) => Math.max(0, Math.min(N_BINS - 1, Math.floor(x * N_BINS)));
 
     // 단면 뷰: 보드 면이 위쪽 가로선, 지우개가 아래에서 위로 누른다. 눌린 깊이는 과장.
@@ -160,7 +160,7 @@ const EraserScene = ({panel = 340}: SceneProps) => {
                     {t("disturb the board", "보드에 disturbance 가하기")}
                 </button>
                 <button onClick={() => {
-                    stateRef.current.quality = new Array(N_BINS).fill(0);
+                    stateRef.current.erasedFrac = new Array(N_BINS).fill(0);
                 }}
                         className="px-2.5 py-1 rounded-md text-xs font-semibold border border-border text-muted hover:text-[var(--text)] transition-colors">
                     {t("redraw the scribbles", "낙서 다시 채우기")}
@@ -174,7 +174,7 @@ const EraserScene = ({panel = 340}: SceneProps) => {
                         <Rect x={W * 0.02} y={H1 * 0.12} width={W * 0.96} height={H1 * 0.82}
                               stroke={colors.border} strokeWidth={2} cornerRadius={6}/>
                         {segs.map((sg, i) => {
-                            const q = s.quality[binOf((sg.x1 + sg.x2) / 2)];
+                            const q = s.erasedFrac[binOf((sg.x1 + sg.x2) / 2)];
                             if (q > 0.96) return null;
                             return (
                                 <Line key={i}

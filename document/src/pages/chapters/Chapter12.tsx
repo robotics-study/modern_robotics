@@ -1,7 +1,7 @@
 import {BlockMath, InlineMath} from "../../components/math/Tex";
 import CorLabeler from "../../components/pages/chapter12/CorLabeler";
 import ForceClosureTwoFinger from "../../components/pages/chapter12/ForceClosureTwoFinger";
-import FormClosureLab from "../../components/pages/chapter12/FormClosureLab";
+import FormClosure from "../../components/pages/chapter12/FormClosure";
 import FrictionConeIncline from "../../components/pages/chapter12/FrictionConeIncline";
 import MeterStickTrick from "../../components/pages/chapter12/MeterStickTrick";
 import SpanExplorer from "../../components/pages/chapter12/SpanExplorer";
@@ -407,7 +407,7 @@ const Chapter12 = () => {
                     단위로 맞춘다). 공이 클수록 어느 방향의 disturbance든 그 크기까지는 확실히 버틸 수 있다.
                 </p>}
             />
-            <FormClosureLab/>
+            <FormClosure/>
 
             <T en={<h2>Friction and Wrench Cones</h2>} ko={<h2>마찰과 Wrench Cone</h2>}/>
             <T
@@ -684,14 +684,14 @@ const Chapter12 = () => {
                     it: the peg <strong>jams</strong>. A wrench outside the cone keeps the insertion moving. And if
                     the two friction cones see each other (force closure), the contacts may resist{" "}
                     <em>any</em> wrench depending on the internal force: the peg is <strong>wedged</strong>. A good
-                    insertion strategy keeps the commanded wrench outside the jamming cone.
+                    insertion strategy keeps the commanded wrench outside the composite cone.
                 </p>}
                 ko={<p>
                     <strong>Peg insertion.</strong> Force-controlled peg가 구멍과 두 점에서 닿아 있다. 명령한 wrench가
                     접촉들의 composite cone 안에 들어가면 구멍이 그 wrench를 상쇄해 peg가 그 자리에 낀다(
                     <strong>jamming</strong>). Cone 밖의 wrench를 명령하면 삽입이 계속 진행된다. 나아가 두
                     접촉을 잇는 선분이 양쪽 friction cone 안에 있으면 (force closure) internal force에 따라 접촉이 <em>어떤</em> wrench든 버틸
-                    수 있는데, 이때 peg는 <strong>wedged</strong> 상태다. 삽입을 잘하려면 명령 wrench를 jamming cone 밖에
+                    수 있는데, 이때 peg는 <strong>wedged</strong> 상태다. 삽입을 잘하려면 명령 wrench를 composite cone 밖에
                     두어야 한다.
                 </p>}
             />

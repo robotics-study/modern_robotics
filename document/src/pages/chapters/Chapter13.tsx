@@ -255,7 +255,7 @@ const Chapter13 = () => {
             <T en={<h2>Controllability and the Lie Bracket</h2>} ko={<h2>Controllability와 Lie Bracket</h2>}/>
             <T
                 en={<p>
-                    The canonical robot has only two control fields but three configuration
+                    The canonical robot has only two control vector fields but three configuration
                     variables, and <strong>no continuous time-invariant feedback law can stabilize it to a
                     point</strong> (a classical theorem: <InlineMath math='\mathrm{rank}\,G(0) < \dim q'/> forbids
                     it). Yet a real car can be parked in any pose. This is because the car is
@@ -266,7 +266,7 @@ const Chapter13 = () => {
                     little in <em>any</em> direction without leaving a tight parking spot.
                 </p>}
                 ko={<p>
-                    Canonical 로봇은 control field가 둘뿐인데 configuration은 3차원이다. 이런 로봇은{" "}
+                    Canonical 로봇은 control vector field가 둘뿐인데 configuration은 3차원이다. 이런 로봇은{" "}
                     <strong>연속인 time-invariant feedback으로는 한 점에 안정화할 수 없다</strong>는 고전 정리가 있다
                     (<InlineMath math='\mathrm{rank}\,G(0) < \dim q'/>이면 불가능). 그런데 실제로 차는 어떤 자세로든
                     주차할 수 있다. 더 약한 의미의 <em>controllability</em>가 성립하기 때문이다. Reachable set을 작은 neighborhood{" "}
@@ -487,16 +487,16 @@ const Chapter13 = () => {
                     With zero error the law reduces to the nominal{" "}
                     <InlineMath math='(v_d, \omega_d)'/> (so the reference must use non-saturating controls, leaving
                     effort to correct errors); the <InlineMath math='k_1'/> term speeds up or slows down to reduce
-                    the along-track error; the <InlineMath math='k_2'/> term steers toward the reference to reduce
-                    the cross-track error; the <InlineMath math='k_3'/> term aligns the heading. It assumes{" "}
+                    the error along the reference heading; the <InlineMath math='k_2'/> term steers toward the reference to reduce
+                    the error perpendicular to it; the <InlineMath math='k_3'/> term aligns the heading. It assumes{" "}
                     <InlineMath math='|\phi_e| < \pi/2'/> and <InlineMath math='v_d \neq 0'/>, so it cannot
                     stabilize spin-in-place maneuvers.
                 </p>}
                 ko={<p>
                     오차가 0이면 nominal input <InlineMath math='(v_d, \omega_d)'/>와 같아진다. 따라서 reference trajectory는 입력을
                     한계까지 쓰지 말고 오차를 보정할 여유를 남겨야 한다.{" "}
-                    <InlineMath math='k_1'/> 항은 속도를 조절해 진행 방향 오차를 줄이고,{" "}
-                    <InlineMath math='k_2'/> 항은 기준 쪽으로 방향을 틀어 cross-track error를 줄이며,{" "}
+                    <InlineMath math='k_1'/> 항은 속도를 조절해 reference heading 방향의 오차를 줄이고,{" "}
+                    <InlineMath math='k_2'/> 항은 기준 쪽으로 방향을 틀어 그와 수직인 방향의 오차를 줄이며,{" "}
                     <InlineMath math='k_3'/> 항은 heading을 맞춘다. <InlineMath math='|\phi_e| < \pi/2'/>와{" "}
                     <InlineMath math='v_d \neq 0'/>을 가정하므로 제자리 회전은 이 control law로 안정화할 수 없다.
                 </p>}

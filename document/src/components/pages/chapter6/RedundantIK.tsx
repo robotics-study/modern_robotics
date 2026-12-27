@@ -139,7 +139,7 @@ const RedundantScene = ({width, height}: SceneProps) => {
                            disabled={playing}
                            onChange={(e) => setPsi(parseFloat(e.target.value))}
                            className="w-full accent-[var(--accent)]"
-                           aria-label={t("self-motion parameter", "self-motion 파라미터")}/>
+                           aria-label={t("internal motion parameter", "internal motion 파라미터")}/>
                     <span className="w-12 shrink-0 text-right tabular-nums">
                         {Math.round(psi * 180 / Math.PI)}°
                     </span>
@@ -150,7 +150,7 @@ const RedundantScene = ({width, height}: SceneProps) => {
                         onClick={() => setPlaying((p) => !p)}
                         className="px-2.5 py-1 rounded border border-[var(--accent)] text-[var(--accent)] font-semibold"
                     >
-                        {playing ? "❚❚ Pause" : `▶ ${t("play the self-motion", "self-motion 재생")}`}
+                        {playing ? "❚❚ Pause" : `▶ ${t("play the internal motion", "internal motion 재생")}`}
                     </button>
                     <span className="tabular-nums">
                         {family.length === 0
@@ -163,7 +163,7 @@ const RedundantScene = ({width, height}: SceneProps) => {
     );
 };
 
-const RedundantIKFamily = () => {
+const RedundantIK = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
@@ -179,4 +179,4 @@ const RedundantIKFamily = () => {
     </CanvasFigure>;
 };
 
-export default RedundantIKFamily;
+export default RedundantIK;

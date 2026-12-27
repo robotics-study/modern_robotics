@@ -129,7 +129,7 @@ const FiveBarScene = ({width, height}: SceneProps) => {
                         onClick={() => setSign((s) => -s)}
                         className="px-2 py-0.5 rounded border border-border hover:bg-surface"
                     >
-                        {t("M branch", "M branch")}: {sign > 0 ? "▲" : "▼"}
+                        branch: {sign > 0 ? "▲" : "▼"}
                     </button>
                     {!reachable ? (
                         <span className="font-semibold">{t("cannot assemble: the two coupler circles do not meet", "조립 불가: 두 coupler 원이 만나지 않는다")}</span>

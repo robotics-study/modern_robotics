@@ -75,7 +75,7 @@ const TwistScene = ({panel = 300}: SceneProps) => {
     }, [normals]);
 
     const actual = useMemo(() => projectToCone(desired, normals), [desired, normals]);
-    const blockedAmt = Math.hypot(desired[0] - actual[0], desired[1] - actual[1]);
+    const desiredMinusActual = Math.hypot(desired[0] - actual[0], desired[1] - actual[1]);
     const moving = Math.hypot(actual[0], actual[1]) > EPS;
     const tried = Math.hypot(desired[0], desired[1]) > EPS;
 
@@ -148,7 +148,7 @@ const TwistScene = ({panel = 300}: SceneProps) => {
                                       opacity={0.8}/>
                             ))}
                             {/* 막힌 성분 (빨간 화살표): 여기로는 더 못 간다 */}
-                            {blockedAmt > EPS && (
+                            {desiredMinusActual > EPS && (
                                 <Arrow points={[cx + shift[0], cy + shift[1],
                                     cx + desired[0] * S2 * 0.55, cy - desired[1] * S2 * 0.55]}
                                        stroke="#e0533d" fill="#e0533d" strokeWidth={3}
@@ -174,7 +174,7 @@ const TwistScene = ({panel = 300}: SceneProps) => {
                                   text={t("grab the hexagon and pull it around",
                                       "육각형을 드래그")}
                                   fontSize={11} fill={colors.muted}/>
-                            {blockedAmt > EPS && (
+                            {desiredMinusActual > EPS && (
                                 <Text x={6} y={H - 20}
                                       text={t("red = the part of your pull the fingers block",
                                           "빨강 = 손가락이 막은 성분")}
@@ -233,7 +233,7 @@ const TwistScene = ({panel = 300}: SceneProps) => {
                             <span className="font-semibold" style={{color: "var(--accent)"}}>
                                 {labels.map((l, i) => `${i + 1}:${l}`).join("  ")}
                             </span>
-                            {blockedAmt > EPS && (
+                            {desiredMinusActual > EPS && (
                                 <span className="font-semibold" style={{color: "#e0533d"}}>
                                     {" · "}{t("part of the pull is blocked", "끌려는 방향의 일부 성분이 막혔다")}
                                 </span>

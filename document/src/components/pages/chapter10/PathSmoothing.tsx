@@ -5,9 +5,9 @@ import {useCanvasColors} from "../../../libs/useTheme";
 import {useTr} from "../../../libs/i18n";
 
 // planner가 내놓은 삐걱대는 경로(회색)를 두 가지 방법으로 다듬는다.
-//  - shortcut (subdivide & reconnect): 경로 위 두 점을 무작위로 골라, 직선이 충돌 없으면
+//  - subdivide and reconnect: 경로 위 두 점을 무작위로 골라, 직선이 충돌 없으면
 //    그 사이를 직선으로 바꿔치기한다. 길이가 단조 감소한다.
-//  - elastic band (gradient): 경로를 점열로 보고 Σ‖q_{i+1}−q_i‖² 를 gradient 로 줄인다.
+//  - gradient descent: 경로를 점열로 보고 Σ‖q_{i+1}−q_i‖² 를 gradient 로 줄인다.
 //    고무줄처럼 팽팽해지되, 장애물 반발 항이 통로 밖으로 밀려나는 것을 막는다.
 // 두 방법 모두 "전역 탐색은 planner에게, 다듬기는 후처리에게"라는 분업의 예다.
 const OBSTACLES = [
@@ -41,7 +41,7 @@ const pathLen = (pts: P[]) => {
     return L;
 };
 
-// elastic band 용으로 경로를 촘촘한 점열로 리샘플한다.
+// gradient descent 용으로 경로를 촘촘한 점열로 리샘플한다.
 const densify = (pts: P[], n = 56): P[] => {
     const total = pathLen(pts);
     const out: P[] = [pts[0]];
@@ -63,7 +63,7 @@ const densify = (pts: P[], n = 56): P[] => {
     return out;
 };
 
-type Mode = "shortcut" | "elastic";
+type Mode = "reconnect" | "gradient";
 
 interface SceneProps {
     panel?: number;
@@ -72,20 +72,20 @@ interface SceneProps {
 const SmoothingScene = ({panel = 340}: SceneProps) => {
     const colors = useCanvasColors();
     const t = useTr();
-    const [mode, setMode] = useState<Mode>("shortcut");
+    const [mode, setMode] = useState<Mode>("reconnect");
     const [path, setPath] = useState<P[]>(RAW_PATH);
     const [iter, setIter] = useState(0);
     const [runId, setRunId] = useState(0);
     const timerRef = useRef<number>();
 
     useEffect(() => {
-        const init = mode === "shortcut" ? [...RAW_PATH] : densify(RAW_PATH);
+        const init = mode === "reconnect" ? [...RAW_PATH] : densify(RAW_PATH);
         setPath(init);
         setIter(0);
         let cur = init.map((p) => ({...p}));
         let count = 0;
         timerRef.current = window.setInterval(() => {
-            if (mode === "shortcut") {
+            if (mode === "reconnect") {
                 // 무작위 두 점을 직선으로 바꿔치기 (충돌 없을 때만). 한 tick 에 3회 시도.
                 for (let k = 0; k < 3; k++) {
                     if (cur.length <= 2) break;
@@ -96,7 +96,7 @@ const SmoothingScene = ({panel = 340}: SceneProps) => {
                     count++;
                 }
             } else {
-                // elastic band: 내부 점마다 이웃 평균으로 당기고 (Σ‖Δq‖² 의 gradient),
+                // gradient descent: 내부 점마다 이웃 평균으로 당기고 (Σ‖Δq‖² 의 gradient),
                 // 장애물에 너무 가까우면 밖으로 밀어낸다. 한 tick 에 4 스텝.
                 for (let k = 0; k < 4; k++) {
                     const next = cur.map((p) => ({...p}));
@@ -120,7 +120,7 @@ const SmoothingScene = ({panel = 340}: SceneProps) => {
             }
             setPath(cur.map((p) => ({...p})));
             setIter(count);
-            const budget = mode === "shortcut" ? 120 : 240;
+            const budget = mode === "reconnect" ? 120 : 240;
             if (count >= budget) window.clearInterval(timerRef.current);
         }, 50);
         return () => window.clearInterval(timerRef.current);
@@ -169,8 +169,8 @@ const SmoothingScene = ({panel = 340}: SceneProps) => {
             </Stage>
 
             <div className="flex items-center justify-center gap-2 text-xs text-muted flex-wrap">
-                {modeBtn("shortcut", t("shortcut (subdivide & reconnect)", "shortcut (subdivide & reconnect)"))}
-                {modeBtn("elastic", t("elastic band (gradient)", "elastic band (gradient)"))}
+                {modeBtn("reconnect", "subdivide and reconnect")}
+                {modeBtn("gradient", "gradient descent on Σ‖qᵢ₊₁ − qᵢ‖²")}
                 <button type="button" onClick={() => setRunId((r) => r + 1)}
                         className="px-2 py-0.5 rounded border border-border hover:bg-surface">
                     ↻ {t("re-run", "다시 실행")}
@@ -193,8 +193,8 @@ const PathSmoothing = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "smoothing a planner's path: random shortcuts shorten it step by step, and an elastic band smooths it",
-            "planner가 낸 경로의 smoothing: 무작위 shortcut은 경로를 점점 짧게 만들고, elastic band는 매끄럽게 만든다",
+            "smoothing a planner's path: subdivide and reconnect shortens it step by step, and gradient descent on Σ‖qᵢ₊₁ − qᵢ‖² smooths it",
+            "planner가 낸 경로의 smoothing: subdivide and reconnect는 경로를 점점 짧게 만들고, Σ‖qᵢ₊₁ − qᵢ‖²에 대한 gradient descent는 매끄럽게 만든다",
         )}
         tight
         bodyClassName="w-fit"

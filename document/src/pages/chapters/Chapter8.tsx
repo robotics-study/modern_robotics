@@ -375,20 +375,20 @@ f = \\frac{d}{dt}\\frac{\\partial \\mathcal{L}}{\\partial \\dot x} - \\frac{\\pa
             </div>
             <T
                 en={<p>
-                    <InlineMath math='\Lambda(\theta) = J^{-\mathsf T}M(\theta)J^{-1}'/> is the apparent
+                    <InlineMath math='\Lambda(\theta) = J^{-\mathsf T}M(\theta)J^{-1}'/> is the effective
                     end-effector mass. In the figure below, drag the handle to push the tip with a fixed
-                    1 N in different directions, and read off the acceleration and the apparent mass.
-                    Unless <InlineMath math='\Lambda = cI'/> the apparent mass depends on the direction, and
+                    1 N in different directions, and read off the acceleration and the effective mass.
+                    Unless <InlineMath math='\Lambda = cI'/> the effective mass depends on the direction, and
                     near a straightened (singular) posture the acceleration ellipse collapses toward a line. This
-                    configuration-dependent apparent mass is a problem for haptic devices, which is one reason
+                    configuration-dependent effective mass is a problem for haptic devices, which is one reason
                     their links are made light.
                 </p>}
                 ko={<p>
-                    <InlineMath math='\Lambda(\theta) = J^{-\mathsf T}M(\theta)J^{-1}'/>는 apparent
+                    <InlineMath math='\Lambda(\theta) = J^{-\mathsf T}M(\theta)J^{-1}'/>는 effective
                     end-effector mass다. 아래 그림에서 핸들을 끌어 끝점을 여러 방향으로 1 N씩 밀어 보고, 가속도와
-                    apparent mass를 비교할 수 있다. <InlineMath math='\Lambda = cI'/>가 아닌
-                    한 apparent mass는 방향마다 다르다. 팔을 곧게 편 singular 자세 근처에서는 가속도 타원이
-                    선으로 납작해진다. 이렇게 configuration에 따라 바뀌는 apparent mass는 햅틱 장치에서 문제가 되며, 링크를
+                    effective mass를 비교할 수 있다. <InlineMath math='\Lambda = cI'/>가 아닌
+                    한 effective mass는 방향마다 다르다. 팔을 곧게 편 singular 자세 근처에서는 가속도 타원이
+                    선으로 납작해진다. 이렇게 configuration에 따라 바뀌는 effective mass는 햅틱 장치에서 문제가 되며, 링크를
                     가볍게 만드는 이유 중 하나다.
                 </p>}
             />
@@ -803,17 +803,17 @@ M(\\theta) = \\sum_{i=1}^{n}J_{ib}^{\\mathsf T}(\\theta)\\,\\mathcal{G}_i\\,J_{i
                     <T
                         en={<span>The result <InlineMath math='\mathcal{F} = \Lambda(\theta)\dot{\mathcal{V}} + \eta(\theta,\mathcal{V})'/>{" "}
                             is the equation of motion of the end-effector itself, with the same{" "}
-                            <InlineMath math='\Lambda'/> is the apparent end-effector mass introduced above. Both{" "}
+                            <InlineMath math='\Lambda'/> is the effective mass of the end-effector introduced above. Both{" "}
                             <InlineMath math='\Lambda'/> and <InlineMath math='\eta'/> still depend on{" "}
-                            <InlineMath math='\theta'/>, not just on the end-effector pose, so the apparent mass differs
+                            <InlineMath math='\theta'/>, not just on the end-effector pose, so the effective mass differs
                             between IK branches.</span>}
                         ko={<span>결과{" "}
                             <InlineMath math='\mathcal{F} = \Lambda(\theta)\dot{\mathcal{V}} + \eta(\theta,\mathcal{V})'/>는
                             end-effector 자체의 운동 방정식이고, <InlineMath math='\Lambda'/>는 앞에서 본,
-                            apparent end-effector mass다. <InlineMath math='\Lambda'/>와{" "}
+                            effective end-effector mass다. <InlineMath math='\Lambda'/>와{" "}
                             <InlineMath math='\eta'/>는 end-effector pose만으로 정해지지 않고 여전히{" "}
                             <InlineMath math='\theta'/>에 의존한다. 같은 pose라도 IK 해가 다르면
-                            apparent mass가 다르다.</span>}
+                            effective mass가 다르다.</span>}
                     />
                 </li>
             </ol>
@@ -973,7 +973,7 @@ w = \\frac{V}{k_t} - \\frac{R}{k_t^2}\\,\\tau`}/>
                     speed, efficiency, and back-drivability. There is also an optimal gear ratio: the maximum
                     joint acceleration <InlineMath math='\alpha(G) = G\tau_{\max}/(I_{\mathrm{link}} + G^2 I_{\mathrm{rotor}})'/>{" "}
                     grows linearly in the numerator but quadratically in the denominator, and peaks at the
-                    inertia-matching ratio <InlineMath math='G^* = \sqrt{I_{\mathrm{link}}/I_{\mathrm{rotor}}}'/>.
+                    inertia-matched gear ratio <InlineMath math='G^* = \sqrt{I_{\mathrm{link}}/I_{\mathrm{rotor}}}'/>.
                     Sweep <InlineMath math='G'/> below to see the operating region, the reflected inertia, and the
                     acceleration change together:
                 </p>}

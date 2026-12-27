@@ -161,13 +161,13 @@ const Chapter7 = () => {
             <T
                 en={<p>
                     The <InlineMath math='\pm'/> selects one of the{" "}
-                    <strong>two assembly branches</strong>. No solution exists when{" "}
+                    <strong>two branches</strong>. No solution exists when{" "}
                     <InlineMath math='\gamma^2 > \alpha^2 + \beta^2'/> (the loop cannot close at that crank angle). Sweep
                     the driving angle below and press the branch button. In the C-space panel, the mechanism follows
                     the curve of the selected branch.
                 </p>}
                 ko={<p>
-                    <InlineMath math='\pm'/>는 <strong>두 assembly branch</strong>{" "}
+                    <InlineMath math='\pm'/>는 <strong>두 branch</strong>{" "}
                     중 하나를 고른다. <InlineMath math='\gamma^2 > \alpha^2 + \beta^2'/>이면 그 crank 각에서는
                     루프가 닫히지 않으므로 해가 없다. 아래에서 구동각을 바꾸고 branch 버튼으로 해를 선택할 수 있다. C-space 패널에서 메커니즘은
                     선택한 branch의 곡선을 따라간다.
@@ -701,15 +701,15 @@ L_1\\sin\\theta_1 + L_2\\sin(\\theta_1{+}\\theta_2) + L_3\\sin(\\theta_1{+}\\the
             <T
                 en={<p>
                     The four-bar figure at the top of this chapter shows configuration-space singularities. In its C-space panel the two
-                    curves are the two assembly branches, and the marked points where they meet are the{" "}
+                    curves are the two branches, and the marked points where they meet are the{" "}
                     <strong>configuration-space singularities</strong>. At these bifurcation points all four links are
                     collinear, the two circle intersections merge, and the mechanism can switch branches. They are
                     determined by the loop-closure equations, so they do not depend on which joint we
                     choose to drive.
                 </p>}
                 ko={<p>
-                    이 챕터 맨 위의 Four-Bar Linkage 그림에서는 configuration-space singularity를 볼 수 있다. C-space 패널의 두 곡선이 두 assembly
-                    branch이고, 두 곡선이 만나는 곳에 표시된 점이 <strong>configuration-space singularity</strong>다.
+                    이 챕터 맨 위의 Four-Bar Linkage 그림에서는 configuration-space singularity를 볼 수 있다. C-space 패널의 두 곡선이
+                    두 branch이고, 두 곡선이 만나는 곳에 표시된 점이 <strong>configuration-space singularity</strong>다.
                     이 bifurcation point에서는 네 링크가 모두 일직선이 되고, 두 원의 교점이 합쳐지며, 메커니즘이 다른 branch로 넘어갈 수 있다.
                     bifurcation point는 loop-closure equation으로 정해지므로 어느 관절을 구동하든 달라지지 않는다.
                 </p>}

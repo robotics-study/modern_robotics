@@ -682,7 +682,7 @@ const Chapter11 = () => {
                     관절이 <InlineMath math='n'/>개가 되어도 위의 내용은 행렬로 그대로 성립한다:{" "}
                     <InlineMath math='\tau = \tilde M(\theta)(\ddot\theta_d + K_p\theta_e + K_i\int\theta_e + K_d\dot\theta_e) + \tilde h(\theta, \dot\theta)'/>.
                     관절마다 독립적인 PID를 돌리는 방식을 <strong>decentralized</strong> control이라 하는데, gear ratio가 높아
-                    apparent rotor inertia가 지배적이고 관절 사이 coupling이 약한 로봇이라면 이것으로 충분하다. 반면 빠르게
+                    rotor의 apparent inertia가 지배적이고 관절 사이 coupling이 약한 로봇이라면 이것으로 충분하다. 반면 빠르게
                     움직이거나 gear ratio가 낮거나 사람과 접촉하는 로봇은 온전한 <InlineMath math='M'/>과{" "}
                     <InlineMath math='h'/>를 쓰는 <strong>centralized</strong> control이 필요하다. 특별한 경우로{" "}
                     <strong>PD + gravity compensation</strong>{" "}

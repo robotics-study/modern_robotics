@@ -5,12 +5,12 @@ import {useCanvasColors} from "../../../libs/useTheme";
 import {useTr} from "../../../libs/i18n";
 
 // 2차 error dynamics θ̈e + 2ζωn θ̇e + ωn²θe = 0 을 두 패널로 잇는다. 왼쪽은 characteristic equation의 근이
-// 놓인 s-plane, 오른쪽은 unit error response θe(t). ζ, ωn 슬라이더를 움직이면 근이 이동하고 응답이
+// 놓인 s-plane, 오른쪽은 error response θe(t). ζ, ωn 슬라이더를 움직이면 근이 이동하고 응답이
 // 따라 변한다: 왼쪽으로 갈수록 settling 이 짧고, 실축에서 멀수록 overshoot 가 커진다.
 const T_END = 6;
 const N_PTS = 240;
 
-// 단위 error response의 해석해 (θe(0)=1, θ̇e(0)=0). 세 damping 경우를 그대로 옮겼다.
+// error response의 해석해 (θe(0)=1, θ̇e(0)=0). 세 damping 경우를 그대로 옮겼다.
 const errorResponse = (zeta: number, wn: number, t: number): number => {
     if (zeta > 1.0001) {
         const rt = Math.sqrt(zeta * zeta - 1);
@@ -112,7 +112,7 @@ const ErrorScene = ({panel = 300}: SceneProps) => {
                             <Text x={panel - 34} y={rY(0) + 4} text="t →" fontSize={11} fill={colors.muted}/>
                         </Layer>
                     </Stage>
-                    <span className="text-xs text-muted">{t("unit error response θe(t)", "unit error response θe(t)")}</span>
+                    <span className="text-xs text-muted">error response θe(t)</span>
                 </div>
             </div>
             <div className="w-full flex flex-col gap-1">

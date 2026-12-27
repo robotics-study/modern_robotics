@@ -3,7 +3,7 @@ import AnalyticIK2R from "../../components/pages/chapter6/AnalyticIK2R";
 import BasinOfAttraction from "../../components/pages/chapter6/BasinOfAttraction";
 import NewtonRaphsonIK from "../../components/pages/chapter6/NewtonRaphsonIK";
 import {Puma3D, Stanford3D} from "../../components/pages/chapter6/PumaStanford3D";
-import RedundantIKFamily from "../../components/pages/chapter6/RedundantIKFamily";
+import RedundantIK from "../../components/pages/chapter6/RedundantIK";
 import {T} from "../../libs/i18n";
 
 const Chapter6 = () => {
@@ -56,7 +56,7 @@ const Chapter6 = () => {
                     <strong>redundant</strong> 팔이라 부른다:
                 </p>}
             />
-            <RedundantIKFamily/>
+            <RedundantIK/>
 
             <T en={<h2>Analytic Inverse Kinematics</h2>} ko={<h2>Analytic Inverse Kinematics</h2>}/>
             <T

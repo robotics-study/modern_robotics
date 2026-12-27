@@ -44,7 +44,7 @@ const ManipulabilityScene = ({width, height}: SceneProps) => {
     // Konva 회전은 시계방향(+y 아래)이므로 수학적 반시계 각도를 부호 반전한다.
     const rotationDeg = (-ell.angle * 180) / Math.PI;
     const scale = 1 / res;
-    const ratio = ell.minor > 1e-4 ? ell.major / ell.minor : Infinity;
+    const mu1 = ell.minor > 1e-4 ? ell.major / ell.minor : Infinity;
     // 타원 축 끝 라벨 위치: 긴 축 = 움직이기 쉬운 방향, 짧은 축 = 어려운 방향.
     const axisEnd = (len: number, ang: number) => ({
         x: tipPx.x + len * scale * Math.cos(ang),
@@ -133,10 +133,10 @@ const ManipulabilityScene = ({width, height}: SceneProps) => {
                 ))}
                 <div className="flex items-center justify-between pt-1">
                     <span>
-                        {t("fast ÷ slow", "빠른 방향 ÷ 느린 방향")} ={" "}
-                        {ratio === Infinity
+                        μ₁ = ℓmax / ℓmin ={" "}
+                        {mu1 === Infinity
                             ? `∞ (${t("singular", "singular")})`
-                            : ratio.toFixed(2)}
+                            : mu1.toFixed(2)}
                     </span>
                     <label className="flex items-center gap-1.5 cursor-pointer">
                         <input type="checkbox" checked={showForce}

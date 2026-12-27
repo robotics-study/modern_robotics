@@ -10,7 +10,7 @@ import {massMatrix2R, TWO_R} from "./twoRModel";
 
 // "끝점을 잡고 밀면 얼마나 무겁게 느껴지나"를 물리 공간에서 직접 체험하게 한다.
 // tip에 단위 힘 f (드래그)를 가하면 가속도는 ẍ = Λ⁻¹f = (J M⁻¹ Jᵀ) f. 모든 방향의 결과가
-// tip에 그린 가속도 타원이고, 방향별 felt mass = 1/(f̂ᵀ Λ⁻¹ f̂) 가 실시간으로 나온다.
+// tip에 그린 가속도 타원이고, 방향별 effective mass = 1/(f̂ᵀ Λ⁻¹ f̂) 가 실시간으로 나온다.
 // J M⁻¹ Jᵀ 형태를 쓰므로 J 를 뒤집지 않아, 특이 자세에서는 타원이 선으로 접히는 것까지 보인다.
 const {l1: L1, l2: L2} = TWO_R;
 const RESOLUTION = 0.02;
@@ -66,12 +66,12 @@ const MassMatrixScene = ({width, height}: SceneProps) => {
         return {tip: pts[2], elbow: pts[1], S, eig: symEig(a11, a12, a22)};
     }, [theta]);
 
-    // 단위 힘 f 와 그 결과 가속도 ẍ = Λ⁻¹ f, 방향별 felt mass = 1 / (f̂ᵀ Λ⁻¹ f̂).
+    // 단위 힘 f 와 그 결과 가속도 ẍ = Λ⁻¹ f, 방향별 effective mass = 1 / (f̂ᵀ Λ⁻¹ f̂).
     const f = {x: Math.cos(phi), y: Math.sin(phi)};
     const acc = {x: S.a11 * f.x + S.a12 * f.y, y: S.a12 * f.x + S.a22 * f.y};
     const accMag = Math.hypot(acc.x, acc.y);
     const quad = f.x * (S.a11 * f.x + S.a12 * f.y) + f.y * (S.a12 * f.x + S.a22 * f.y);
-    const feltMass = quad > 1e-9 ? 1 / quad : Infinity;
+    const effectiveMass = quad > 1e-9 ? 1 / quad : Infinity;
 
     const toPx = (p: {x: number; y: number}) => {
         const scale = 1 / res;
@@ -164,10 +164,10 @@ const MassMatrixScene = ({width, height}: SceneProps) => {
                     </label>
                 ))}
                 <div className="text-center tabular-nums pt-1">
-                    {t("drag the handle around the tip. apparent mass in this direction:",
-                        "끝점 주위의 핸들을 돌릴 수 있다. 이 방향의 apparent mass는")}{" "}
+                    {t("drag the handle around the tip. effective mass in this direction:",
+                        "끝점 주위의 핸들을 돌릴 수 있다. 이 방향의 effective mass는")}{" "}
                     <span className="font-semibold" style={{color: FORCE_COLOR}}>
-                        {feltMass === Infinity ? "∞" : feltMass.toFixed(2)} kg
+                        {effectiveMass === Infinity ? "∞" : effectiveMass.toFixed(2)} kg
                     </span>
                     {t(", acceleration", ", 가속도는")}{" "}
                     <span className="font-semibold">{accMag.toFixed(2)} m/s²</span>
@@ -185,8 +185,8 @@ const MassMatrixEllipse = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "apparent mass at the end-effector: the acceleration produced by a 1 N force depends on its direction",
-            "end-effector의 apparent mass: 1 N의 힘이 만드는 가속도는 힘의 방향에 따라 다르다",
+            "effective mass at the end-effector: the acceleration produced by a 1 N force depends on its direction",
+            "end-effector의 effective mass: 1 N의 힘이 만드는 가속도는 힘의 방향에 따라 다르다",
         )}
         tight
         bodyClassName="w-fit"

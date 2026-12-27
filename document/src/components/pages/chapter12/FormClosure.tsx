@@ -176,7 +176,7 @@ const FormClosureScene = ({panel = 340}: SceneProps) => {
     );
 };
 
-const FormClosureLab = () => {
+const FormClosure = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
@@ -192,4 +192,4 @@ const FormClosureLab = () => {
     </CanvasFigure>;
 };
 
-export default FormClosureLab;
+export default FormClosure;

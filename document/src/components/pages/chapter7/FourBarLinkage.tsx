@@ -9,7 +9,7 @@ import {useTr} from "../../../libs/i18n";
 
 // four-bar linkage(four-bar): 가장 단순한 closed chain — 루프 하나, C-space 1-DoF.
 // ground P0—P3 를 기준으로 crank P0→A 를 슬라이더 θ 로 돌리면, coupler b 와 rocker c 가
-// 그리는 원 두 개의 교점으로 B 가 결정된다(loop closure). 교점이 둘 → 두 조립 모드(가지).
+// 그리는 원 두 개의 교점으로 B 가 결정된다(loop closure). 교점이 둘 → 두 branch.
 // change-point(평행사변형) 링크 길이라 두 가지가 θ=0,π 에서 만나며 — 그 지점이
 // configuration-space singularity(bifurcation)다.
 const GROUND = 3;       // P0—P3 ground 길이
@@ -37,7 +37,7 @@ interface Solution {
     h: number;
 }
 
-// 원(A,COUPLER) 과 원(P3,ROCKER) 의 교점. sign 이 두 조립 모드를 고른다.
+// 원(A,COUPLER) 과 원(P3,ROCKER) 의 교점. sign 이 두 branch를 고른다.
 const solveFourBar = (theta: number, sign: number): Solution => {
     const A = {x: P0.x + CRANK * Math.cos(theta), y: P0.y + CRANK * Math.sin(theta)};
     // 두 원이 만나지 않으면(너무 멀거나 한쪽이 다른쪽 안) 그 θ 에서는 조립 불가.
@@ -169,7 +169,7 @@ const FourBarScene = ({width, height}: SceneProps) => {
                         onClick={() => setSign((s) => -s)}
                         className="px-2 py-0.5 rounded border border-border hover:bg-surface"
                     >
-                        assembly branch: {sign > 0 ? "▲" : "▼"}
+                        branch: {sign > 0 ? "▲" : "▼"}
                     </button>
                     <span>
                         φ = {sol.reachable ? `${Math.round((sol.psi * 180) / Math.PI)}°` : "—"}{" "}

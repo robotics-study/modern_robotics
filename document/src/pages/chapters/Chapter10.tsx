@@ -429,8 +429,8 @@ F_{\\mathcal{B}}(q) = -\\frac{\\partial \\mathcal{P}_{\\mathcal{B}}}{\\partial q
             <T
                 en={<p>
                     The main weakness of the method is <strong>local minima</strong>, where attraction and repulsion cancel
-                    away from the goal. There are several ways around it. The wavefront potential has no
-                    local minima by construction. <strong>Navigation functions</strong> are smooth potentials with a
+                    away from the goal. There are several ways around it. The distance to the goal computed by
+                    the wavefront planner has no local minima by construction. <strong>Navigation functions</strong> are smooth potentials with a
                     single minimum at the goal and nondegenerate critical points, constructible on sphere
                     worlds and extendable to star-shaped obstacles by a deformation. A potential can also serve as the
                     heuristic of a graph search, which does not get permanently stuck. Two practical notes: when{" "}
@@ -443,7 +443,7 @@ F_{\\mathcal{B}}(q) = -\\frac{\\partial \\mathcal{P}_{\\mathcal{B}}}{\\partial q
                 </p>}
                 ko={<p>
                     이 방법의 가장 큰 약점은 <strong>local minimum</strong>이다. 목표가 아닌 곳에서 attractive force와 repulsive force가 상쇄되면
-                    로봇이 멈춘다. 피하는 방법은 몇 가지 있다. Wavefront potential에는 local minimum이 없다.{" "}
+                    로봇이 멈춘다. 피하는 방법은 몇 가지 있다. Wavefront planner가 구한 목표까지의 거리에는 local minimum이 없다.{" "}
                     <strong>Navigation function</strong>은 목표에서만 최소가 되고 critical point가 모두 nondegenerate인
                     매끄러운 potential이다. Sphere world에서 구성할 수 있고, 공간을 변형하면 star-shaped 장애물에도 쓸 수
                     있다. Potential을 그래프 탐색의 heuristic으로 쓰는 방법도 있다. 탐색은 한곳에 영영 갇히지 않는다.
@@ -486,9 +486,9 @@ x(0) = x_{\\mathrm{start}},\\quad x(T) = x_{\\mathrm{goal}}
                     for <strong>smoothing</strong>: start from a planner's rough solution and minimize, say,{" "}
                     <InlineMath math='J = \tfrac12\int_0^T \dot u^{\mathsf T}\dot u\, dt'/> to soften rapid control
                     changes. The other classic smoother is <strong>subdivide and reconnect</strong>: repeatedly try
-                    to replace path segments with shorter collision-free local-planner shortcuts. Both turn a feasible
-                    plan into one that is easier for a real robot to follow. The figure below applies the shortcut method
-                    and a gradient-based elastic band to the same zigzag path:
+                    to replace path segments with shorter collision-free paths found by a local planner. Both turn a feasible
+                    plan into one that is easier for a real robot to follow. The figure below applies subdivide and reconnect,
+                    and gradient descent on <InlineMath math='\sum\|q_{i+1}-q_i\|^2'/>, to the same zigzag path:
                 </p>}
                 ko={<p>
                     유한 차원 문제로 만들려면 시간 함수를 다항식·Fourier 계수, spline, piecewise-constant 함수 등으로 매개변수화하고,
@@ -501,9 +501,9 @@ x(0) = x_{\\mathrm{start}},\\quad x(T) = x_{\\mathrm{goal}}
                     거친 해를 초기값으로 두고, 급격한 제어 변화에 penalty를 주는{" "}
                     <InlineMath math='J = \tfrac12\int_0^T \dot u^{\mathsf T}\dot u\, dt'/> 같은 비용을 최소화한다.
                     또 다른 고전적인 방법은 <strong>subdivide and reconnect</strong>다. 경로의 일부를 local planner로 만든
-                    더 짧고 충돌 없는 shortcut으로 바꾸기를 반복한다. 두 방법 모두 실현 가능하기만 한 계획을 실제 로봇이
-                    따라가기 쉬운 계획으로 바꾼다. 아래 그림은 같은 지그재그 경로에 shortcut 방법과 gradient 기반 elastic
-                    band를 각각 적용한 것이다:
+                    더 짧고 충돌 없는 경로로 바꾸기를 반복한다. 두 방법 모두 실현 가능하기만 한 계획을 실제 로봇이
+                    따라가기 쉬운 계획으로 바꾼다. 아래 그림은 같은 지그재그 경로에 subdivide and reconnect와 <InlineMath math='\sum\|q_{i+1}-q_i\|^2'/>에
+                    대한 gradient descent를 각각 적용한 것이다:
                 </p>}
             />
             <PathSmoothing/>

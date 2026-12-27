@@ -59,8 +59,8 @@ const GearedMotorScene = ({width, height}: SceneProps) => {
         return {W, H, padL, padB, X, Y, motor: region(1), geared: region(g)};
     }, [width, height, g]);
 
-    const appInertia = g * g * I_ROTOR;
-    const share = appInertia / (appInertia + I_LINK);
+    const apparentInertia = g * g * I_ROTOR;
+    const rotorFraction = apparentInertia / (apparentInertia + I_LINK);
 
     // 구체적인 payoff: 이 관절이 낼 수 있는 최대 가속도 α(G) = G·τmax / (I_link + G²·I_rotor).
     // 분자는 G 에 선형, 분모의 반영 관성은 G² 로 자라서 최적 gear ratio G* = √(I_link/I_rotor) 가 생긴다.
@@ -114,19 +114,19 @@ const GearedMotorScene = ({width, height}: SceneProps) => {
                 </label>
                 {/* apparent inertia 구성 바 */}
                 <div className="flex items-center gap-2">
-                    <span className="w-24 shrink-0 text-right">{t("inertia at joint", "관절에서 본 관성")}</span>
+                    <span className="w-32 shrink-0 text-right">I_link + G²·I_rotor</span>
                     <div className="flex-1 h-3 rounded bg-surface border border-border overflow-hidden flex">
-                        <div className="h-full" style={{width: `${(1 - share) * 100}%`, background: "var(--accent)"}}/>
-                        <div className="h-full" style={{width: `${share * 100}%`, background: GEARED_COLOR}}/>
+                        <div className="h-full" style={{width: `${(1 - rotorFraction) * 100}%`, background: "var(--accent)"}}/>
+                        <div className="h-full" style={{width: `${rotorFraction * 100}%`, background: GEARED_COLOR}}/>
                     </div>
-                    <span className="w-40 shrink-0 tabular-nums">
-                        {t("rotor share", "rotor 비중")} {(share * 100).toFixed(0)}%
-                    </span>
                 </div>
                 <div className="text-center tabular-nums">
-                    {t("apparent rotor inertia", "apparent rotor inertia")}{" "}
+                    G²·I_rotor / (I_link + G²·I_rotor) = {(rotorFraction * 100).toFixed(0)}%
+                </div>
+                <div className="text-center tabular-nums">
+                    {t("apparent inertia of the rotor", "rotor의 apparent inertia")}{" "}
                     <span style={{color: GEARED_COLOR}} className="font-semibold">
-                        G²·I_rotor = {appInertia.toFixed(3)} kg·m²
+                        G²·I_rotor = {apparentInertia.toFixed(3)} kg·m²
                     </span>
                     {" vs. "}
                     <span className="font-semibold" style={{color: "var(--accent)"}}>

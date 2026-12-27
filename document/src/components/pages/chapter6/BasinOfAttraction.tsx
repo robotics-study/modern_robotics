@@ -23,7 +23,7 @@ const GOAL_COLOR = "#e0533d";
 const STEP_MS = 450;        // 팔 애니메이션에서 반복 한 스텝의 시간
 
 const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
-const poseDist = (a: [number, number], b: {theta1: number; theta2: number}) =>
+const jointDist = (a: [number, number], b: {theta1: number; theta2: number}) =>
     Math.hypot(wrap(a[0] - b.theta1), wrap(a[1] - b.theta2));
 
 interface NRResult {
@@ -45,7 +45,7 @@ const solveNR = (
         const ex = goal.x - tip.x, ey = goal.y - tip.y;
         if (Math.hypot(ex, ey) < TOL) {
             const cur: [number, number] = [t1, t2];
-            return {kind: poseDist(cur, righty) <= poseDist(cur, lefty) ? 0 : 1, trace};
+            return {kind: jointDist(cur, righty) <= jointDist(cur, lefty) ? 0 : 1, trace};
         }
         const [j1, j2] = jacobian2R(t1, t2, L1, L2);
         const det = j1.x * j2.y - j2.x * j1.y;
