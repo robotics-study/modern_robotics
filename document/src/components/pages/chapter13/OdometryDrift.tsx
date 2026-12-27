@@ -4,11 +4,11 @@ import CanvasFigure, {modalCanvasSize} from "../../CanvasFigure";
 import {useCanvasColors} from "../../../libs/useTheme";
 import {useTr} from "../../../libs/i18n";
 
-// odometry 의 약점을 보여 주는 시뮬레이션. diff-drive 가 원을 돌고, odometry 는 엔코더로
+// odometry 의 약점을 보여 주는 시뮬레이션. diff-drive 가 원을 돌고, odometry 는 encoder로
 // 잰 바퀴 각도에서 자세를 적분한다. 문제는 모델이 완벽하지 않다는 것: 오른쪽 바퀴의 실제
 // 반지름이 모델보다 아주 조금만 달라도 (공기압, 마모) 추정이 매 바퀴 조금씩 어긋나고,
 // odometry 만으로는 이 오차를 바로잡을 수 없다. 그래서 odometry 는 짧은 구간에서는 훌륭하지만
-// 주기적으로 다른 센서(GPS, 랜드마크)로 보정해 줘야 한다.
+// 주기적으로 다른 센서(GPS, landmark)로 보정해 줘야 한다.
 const R_NOM = 0.04, D_HALF = 0.12;
 const V_CMD = 0.24, W_CMD = 0.45;
 
@@ -59,7 +59,7 @@ const OdometryScene = ({panel = 360}: SceneProps) => {
             const rR = R_NOM * (1 + errRef.current / 100);
             const vTrue = (R_NOM * uL + rR * uR) / 2;
             const wTrue = (rR * uR - R_NOM * uL) / (2 * D_HALF);
-            // odometry: 엔코더 각도(정확)에 명목 반지름을 곱해 적분 → 완벽한 원이 나온다고 믿는다.
+            // odometry: encoder 각도(정확)에 명목 반지름을 곱해 적분 → 완벽한 원이 나온다고 믿는다.
             s.truePose = stepPose(s.truePose, vTrue, wTrue, dt);
             s.estPose = stepPose(s.estPose, V_CMD, W_CMD, dt);
             s.dist += Math.abs(vTrue) * dt;
@@ -102,7 +102,7 @@ const OdometryScene = ({panel = 360}: SceneProps) => {
                     stateRef.current.estTrail = [];
                 }}
                         className="px-2.5 py-1 rounded-md text-xs font-semibold border border-border text-muted hover:text-[var(--text)] transition-colors">
-                    {t("external fix (GPS/landmark)", "외부 센서로 보정 (GPS/랜드마크)")}
+                    {t("external correction (GPS/landmark)", "외부 센서로 보정 (GPS/landmark)")}
                 </button>
                 <button onClick={() => {
                     stateRef.current = freshState();
@@ -129,7 +129,7 @@ const OdometryScene = ({panel = 360}: SceneProps) => {
                     {/* 오차 연결선 */}
                     <Line points={[sx(s.truePose[1]), sy(s.truePose[2]), sx(s.estPose[1]), sy(s.estPose[2])]}
                           stroke="#e0533d" strokeWidth={1.5} dash={[4, 4]}/>
-                    {/* odometry 유령 */}
+                    {/* odometry 추정 자세 */}
                     <Line points={es.pts} closed fill={colors.muted} opacity={0.45}/>
                     <Arrow points={[es.base[0], es.base[1], es.tip[0], es.tip[1]]}
                            stroke={colors.muted} fill={colors.muted} strokeWidth={2}
@@ -166,7 +166,7 @@ const OdometryScene = ({panel = 360}: SceneProps) => {
                 </span>
                 {" · "}{t("distance driven", "주행 거리")} {s.dist.toFixed(1)}
                 {" · "}
-                {t("odometry cannot correct itself. after you press the fix button, the error starts building up again",
+                {t("odometry cannot correct itself. after an external correction, the error starts building up again",
                     "odometry는 스스로 오차를 바로잡지 못한다. 보정 버튼을 눌러도 오차가 다시 쌓이기 시작한다")}
             </div>
         </div>

@@ -8,8 +8,8 @@ import {Vec2} from "../../../libs/planarArm";
 import {useCanvasColors} from "../../../libs/useTheme";
 
 // wrench 의 최소 직관: 볼트(원점)에서 떨어진 점 r 에 힘 f 를 걸면 볼트는 힘만이 아니라
-// 비틀림 m = r×f 도 느낀다. 작용점을 작용선(점선)을 따라 끌면 m 이 변하지 않고,
-// 작용선을 벗어나면 변한다 — |m| = |f|·d (d = 원점에서 작용선까지 수직 거리)가 눈에 보인다.
+// 비틀림 m = r×f 도 느낀다. 작용점을 line of action(점선)을 따라 끌면 m 이 변하지 않고,
+// line of action을 벗어나면 변한다 — |m| = |f|·d (d = 원점에서 line of action까지 수직 거리)가 눈에 보인다.
 const RESOLUTION = 0.05;
 const FORCE_COLOR = "#e0533d";
 const MOMENT_COLOR = "#f2a63a";
@@ -30,15 +30,15 @@ const WrenchIntuitionScene = ({width, height}: SceneProps) => {
 
     const f: Vec2 = {x: F_MAG * Math.cos(phi), y: F_MAG * Math.sin(phi)};
     const m = r.x * f.y - r.y * f.x;               // 평면 모멘트 (z 성분)
-    const d = Math.abs(m) / F_MAG;                 // 원점 ↔ 작용선 수직 거리
+    const d = Math.abs(m) / F_MAG;                 // 원점 ↔ line of action 수직 거리
 
     const toPx = (p: Vec2) => globalToMap(width, height, p.x, p.y, res);
     const origin = toPx({x: 0, y: 0});
     const rPx = toPx(r);
-    // 작용선: r 를 지나고 방향 f̂ 인 직선 (양쪽으로 길게)
+    // line of action: r 를 지나고 방향 f̂ 인 직선 (양쪽으로 길게)
     const lineA = toPx({x: r.x - 6 * Math.cos(phi), y: r.y - 6 * Math.sin(phi)});
     const lineB = toPx({x: r.x + 6 * Math.cos(phi), y: r.y + 6 * Math.sin(phi)});
-    // 원점에서 작용선에 내린 수선의 발
+    // 원점에서 line of action에 내린 수선의 발
     const s = (0 - r.x) * Math.cos(phi) + (0 - r.y) * Math.sin(phi);
     const foot = toPx({x: r.x + s * Math.cos(phi), y: r.y + s * Math.sin(phi)});
     const fEnd = toPx({x: r.x + f.x, y: r.y + f.y});
@@ -60,7 +60,7 @@ const WrenchIntuitionScene = ({width, height}: SceneProps) => {
                 resolution={res}
                 className="bg-surface border border-border rounded-lg"
             >
-                {/* 작용선과, 원점에서 내린 수직 거리 d */}
+                {/* line of action과, 원점에서 내린 수직 거리 d */}
                 <Line points={[lineA.x, lineA.y, lineB.x, lineB.y]} stroke={colors.muted}
                       strokeWidth={1.5} dash={[7, 6]}/>
                 <Line points={[origin.x, origin.y, foot.x, foot.y]} stroke={MOMENT_COLOR}
@@ -116,7 +116,7 @@ const WrenchIntuitionScene = ({width, height}: SceneProps) => {
                 </div>
                 <div className="text-center">
                     {t("drag r along the dashed line (m stays put) or off it (m changes)",
-                        "r을 점선(작용선)을 따라 끌면 m은 그대로이고, 선을 벗어나면 m이 변한다")}
+                        "r을 점선(line of action)을 따라 끌면 m은 그대로이고, 선을 벗어나면 m이 변한다")}
                 </div>
             </div>
         </div>

@@ -7,8 +7,8 @@ import {useCanvasColors} from "../../../libs/useTheme";
 import {useTr} from "../../../libs/i18n";
 
 // Newton–Euler inverse dynamics 의 두 패스를 실제 수치로 재생한다. 평면 3R 팔(링크 끝 점질량)에
-// 주어진 (θ, θ̇, θ̈) 에 대해: 순방향 패스는 베이스→끝단으로 각 질량의 가속도(자주색 화살표)를
-// 전파하고, 역방향 패스는 끝단→베이스로 각 질량이 요구하는 힘 fᵢ = mᵢ(aᵢ − g) (빨강 화살표)를
+// 주어진 (θ, θ̇, θ̈) 에 대해: forward pass는 base→tip으로 각 질량의 가속도(자주색 화살표)를
+// 전파하고, backward pass는 tip→base로 각 질량이 요구하는 힘 fᵢ = mᵢ(aᵢ − g) (빨강 화살표)를
 // 모멘트로 모아 관절 토크 τᵢ 를 만든다. 스텝이 진행될 때마다 해당 링크/관절이 켜진다.
 const L = [1.6, 1.3, 1.0];
 const M = [1.0, 0.8, 0.5];
@@ -47,7 +47,7 @@ const compute = (th: number[], dth: number[], ddth: number[]) => {
         acc.push({x: ax, y: ay});
         joints.push({x: px, y: py});
     }
-    // 역방향: fᵢ = mᵢ(aᵢ + g ŷ 보상) = mᵢaᵢ − mᵢg(0,−1). 관절 j 의 토크 = Σ_{i≥j} (pᵢ−jointⱼ)×fᵢ (z성분)
+    // backward: fᵢ = mᵢ(aᵢ + g ŷ 보상) = mᵢaᵢ − mᵢg(0,−1). 관절 j 의 토크 = Σ_{i≥j} (pᵢ−jointⱼ)×fᵢ (z성분)
     const forces: Vec[] = masses.map((_, i) => ({
         x: M[i] * acc[i].x,
         y: M[i] * (acc[i].y + G_ACC),
@@ -67,7 +67,7 @@ interface SceneProps {
     height: number;
 }
 
-// 스텝 0~2: 순방향 (링크 1→3 가속도), 3~5: 역방향 (질량 3→1 힘+토크), 6: 결과 τ 전체
+// 스텝 0~2: forward (링크 1→3 가속도), 3~5: backward (질량 3→1 힘+토크), 6: 결과 τ 전체
 const NewtonEulerScene = ({width, height}: SceneProps) => {
     // 큰 모달 캔버스에서는 world 스케일(resolution)도 함께 키운다 (460px 기준 유지).
     const res = RESOLUTION * Math.min(1, 460 / width);
@@ -98,9 +98,9 @@ const NewtonEulerScene = ({width, height}: SceneProps) => {
     const tauActive = (j: number) => step >= 5 - j || step >= 6;
 
     const phaseLabel = step <= 2
-        ? t(`forward pass: link ${step + 1} acceleration`, `순방향 패스: 링크 ${step + 1} 가속도`)
+        ? t(`forward pass: link ${step + 1} acceleration`, `forward pass: 링크 ${step + 1} 가속도`)
         : step <= 5
-            ? t(`backward pass: mass ${6 - step} force → joint torque`, `역방향 패스: 질량 ${6 - step} 힘 → 관절 토크`)
+            ? t(`backward pass: mass ${6 - step} force → joint torque`, `backward pass: 질량 ${6 - step} 힘 → 관절 토크`)
             : t("done: all joint torques known", "완료: 모든 관절 토크를 구했다");
 
     // 지금 스텝에서 실제로 계산된 수치를 문장으로 말해 준다.
@@ -156,7 +156,7 @@ const NewtonEulerScene = ({width, height}: SceneProps) => {
                     <Circle key={`m${i}`} x={p.x} y={p.y} radius={7} fill={colors.text}
                             opacity={step >= i ? 1 : 0.3}/>
                 ))}
-                {/* 순방향: 가속도 화살표 */}
+                {/* forward: 가속도 화살표 */}
                 {mPx.map((p, i) => fwdActive(i) && (
                     <Arrow key={`a${i}`}
                            points={[p.x, p.y,
@@ -165,7 +165,7 @@ const NewtonEulerScene = ({width, height}: SceneProps) => {
                            stroke={ACC_COLOR} fill={ACC_COLOR} strokeWidth={2.5}
                            pointerLength={7} pointerWidth={7}/>
                 ))}
-                {/* 역방향: 질량이 요구하는 힘 화살표 */}
+                {/* backward: 질량이 요구하는 힘 화살표 */}
                 {mPx.map((p, i) => bwdActive(i) && step >= 3 && (
                     <Arrow key={`f${i}`}
                            points={[p.x, p.y,
@@ -205,11 +205,11 @@ const NewtonEulerScene = ({width, height}: SceneProps) => {
                 <div className="text-center tabular-nums">{narration}</div>
                 <div className="text-center">
                     <span style={{color: ACC_COLOR}} className="font-semibold">
-                        → {t("mass acceleration (forward)", "질량 가속도 (순방향)")}
+                        → {t("mass acceleration (forward)", "질량 가속도 (forward)")}
                     </span>
                     {" · "}
                     <span style={{color: FORCE_COLOR}} className="font-semibold">
-                        → {t("required force m(a − g) (backward)", "필요한 힘 m(a − g) (역방향)")}
+                        → {t("required force m(a − g) (backward)", "필요한 힘 m(a − g) (backward)")}
                     </span>
                     {" · "}
                     <span style={{color: TAU_COLOR}} className="font-semibold">

@@ -4,10 +4,10 @@ import CanvasFigure, {modalCanvasSize} from "../../CanvasFigure";
 import {useCanvasColors} from "../../../libs/useTheme";
 import {useTr} from "../../../libs/i18n";
 
-// 샘플링 플래너 두 가지를 같은 환경에서 재생한다. RRT 는 시작점에서 트리 하나가 자라며
-// 목표를 찾는 single-query 플래너 (goal bias 슬라이더로 샘플이 목표 쪽으로 얼마나 치우칠지
-// 조절), PRM 은 샘플 → k-최근접 연결 → A* 질의의 3단계로 roadmap 을 먼저 짓는
-// multiple-query 플래너다. 재생할 때마다 난수가 달라 트리/로드맵 모양이 달라진다.
+// sampling planner 두 가지를 같은 환경에서 재생한다. RRT 는 시작점에서 트리 하나가 자라며
+// 목표를 찾는 single-query planner (goal bias 슬라이더로 sample이 목표 쪽으로 얼마나 치우칠지
+// 조절), PRM 은 sample → k-최근접 연결 → A* 질의의 3단계로 roadmap 을 먼저 짓는
+// multiple-query planner다. 재생할 때마다 난수가 달라 트리/로드맵 모양이 달라진다.
 const START = {x: 0.08, y: 0.9};
 const GOAL = {x: 0.92, y: 0.1};
 const GOAL_R = 0.05;
@@ -26,7 +26,7 @@ const OBSTACLES = [
 ];
 
 const inObstacle = (p: P) => OBSTACLES.some((o) => Math.hypot(p.x - o.x, p.y - o.y) < o.r);
-// 선분을 잘게 샘플해 충돌 검사 (보수적이지만 그림 용도로 충분).
+// 선분을 잘게 sample해 collision detection (보수적이지만 그림 용도로 충분).
 const segFree = (a: P, b: P) => {
     const n = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 0.015) + 1;
     for (let i = 0; i <= n; i++) {
@@ -54,7 +54,7 @@ const SamplingScene = ({panel = 340}: SceneProps) => {
     const [mode, setMode] = useState<Mode>("rrt");
     const [bias, setBias] = useState(0.1);
     const [step, setStep] = useState(0.045);   // RRT 한 걸음 d
-    const [prmN, setPrmN] = useState(130);     // PRM 샘플 수
+    const [prmN, setPrmN] = useState(130);     // PRM sample 수
     const [prmK, setPrmK] = useState(4);       // PRM 최근접 이웃 수
     const [runId, setRunId] = useState(0);
     // RRT 상태
@@ -65,7 +65,7 @@ const SamplingScene = ({panel = 340}: SceneProps) => {
         {pts: [], edges: [], path: [], phase: "samples"});
     const timerRef = useRef<number>();
 
-    // PRM 전체 결과를 미리 계산해 두고 (샘플/간선/질의) 단계별로 드러낸다.
+    // PRM 전체 결과를 미리 계산해 두고 (sample/edge/질의) 단계별로 드러낸다.
     const prmFull = useMemo(() => {
         void runId;
         const pts: P[] = [{...START}, {...GOAL}];
@@ -137,7 +137,7 @@ const SamplingScene = ({panel = 340}: SceneProps) => {
                     window.clearInterval(timerRef.current);
                     return;
                 }
-                // 한 tick 에 RRT 3 반복: 샘플 → 최근접 → d 만큼 전진 → 충돌 검사
+                // 한 tick 에 RRT 3 반복: sample → 최근접 → d 만큼 전진 → collision detection
                 for (let k = 0; k < 3; k++) {
                     const samp = Math.random() < bias
                         ? GOAL
@@ -174,7 +174,7 @@ const SamplingScene = ({panel = 340}: SceneProps) => {
                 }
                 setNodes([...localNodes]);
             } else {
-                // PRM: 샘플 → 간선 → 질의 순서로 드러낸다
+                // PRM: sample → edge → 질의 순서로 드러낸다
                 shown += mode === "prm" ? 6 : 0;
                 if (shown < prmFull.pts.length) {
                     setPrm({pts: prmFull.pts.slice(0, shown), edges: [], path: [], phase: "samples"});
@@ -209,11 +209,11 @@ const SamplingScene = ({panel = 340}: SceneProps) => {
     const status = mode === "rrt"
         ? (rrtPath.length > 0
             ? t(`path found with ${nodes.length} nodes`, `노드 ${nodes.length}개로 경로 발견`)
-            : t(`growing: ${nodes.length} nodes`, `자라는 중: 노드 ${nodes.length}개`))
+            : t(`growing: ${nodes.length} nodes`, `트리 확장 중: 노드 ${nodes.length}개`))
         : prm.phase === "samples"
-            ? t(`sampling Cfree: ${prm.pts.length}`, `Cfree 샘플링: ${prm.pts.length}개`)
+            ? t(`sampling Cfree: ${prm.pts.length}`, `Cfree sampling: ${prm.pts.length}개`)
             : prm.phase === "edges"
-                ? t(`connecting k = ${prmK} neighbors: ${prm.edges.length} edges`, `k = ${prmK} 최근접 연결: 간선 ${prm.edges.length}개`)
+                ? t(`connecting k = ${prmK} neighbors: ${prm.edges.length} edges`, `k = ${prmK} 최근접 연결: edge ${prm.edges.length}개`)
                 : prm.path.length > 0
                     ? t("roadmap built, A* found a path", "roadmap 완성, A*로 경로를 찾았다")
                     : t("roadmap built, but start and goal are disconnected", "roadmap 완성. 시작점과 목표가 연결되지 않았다");
@@ -292,11 +292,11 @@ const SamplingScene = ({panel = 340}: SceneProps) => {
             {mode === "prm" && (
                 <>
                     <label className="w-full flex items-center gap-2 text-xs text-muted">
-                        <span className="w-16 shrink-0">N {t("samples", "샘플")}</span>
+                        <span className="w-16 shrink-0">N {t("samples", "sample")}</span>
                         <input type="range" min={40} max={300} step={10} value={prmN}
                                onChange={(e) => setPrmN(parseInt(e.target.value, 10))}
                                className="w-full accent-[var(--accent)]"
-                               aria-label={t("PRM sample count N", "PRM 샘플 수 N")}/>
+                               aria-label={t("PRM sample count N", "PRM sample 수 N")}/>
                         <span className="w-10 shrink-0 text-right tabular-nums">{prmN}</span>
                     </label>
                     <label className="w-full flex items-center gap-2 text-xs text-muted">

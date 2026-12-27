@@ -1,5 +1,5 @@
-// 평면 개방연쇄(planar open chain)의 공용 기구학. Ch4~6 의 2R/3R 그림이 공유해
-// 정방향/역방향 기구학·Jacobian·조작성 타원 계산을 한 곳에서 관리한다.
+// 평면 open chain의 공용 kinematics. Ch4~6 의 2R/3R 그림이 공유해
+// forward/inverse kinematics·Jacobian·manipulability ellipse 계산을 한 곳에서 관리한다.
 
 export interface Vec2 {
     x: number;
@@ -31,19 +31,19 @@ export function jacobian2R(t1: number, t2: number, l1: number, l2: number): [Vec
     ];
 }
 
-// det J = l1 l2 sin θ2 — 0 이 되는 곳(θ2 = 0 또는 π)이 특이점이다.
+// det J = l1 l2 sin θ2 — 0 이 되는 곳(θ2 = 0 또는 π)이 singularity다.
 export function det2R(t2: number, l1: number, l2: number): number {
     return l1 * l2 * Math.sin(t2);
 }
 
 export interface Ellipse2 {
-    // 주축(major)·부축(minor) 반지름 = J 의 특이값(√(JJᵀ 고윳값)). angle 은 major 축 방향.
+    // major·minor 축 반지름 = J 의 singular value(√(JJᵀ 고윳값)). angle 은 major 축 방향.
     major: number;
     minor: number;
     angle: number;
 }
 
-// 조작성 타원: 단위 관절속도 원을 J 로 사상한 타원. JJᵀ 의 고유분해로 반축과 방향을 얻는다.
+// manipulability ellipse: 단위 관절속도 원을 J 로 사상한 타원. JJᵀ 의 고유분해로 반축과 방향을 얻는다.
 export function manipulabilityEllipse(j1: Vec2, j2: Vec2): Ellipse2 {
     const a = j1.x * j1.x + j2.x * j2.x;
     const b = j1.x * j1.y + j2.x * j2.y;
@@ -57,9 +57,9 @@ export function manipulabilityEllipse(j1: Vec2, j2: Vec2): Ellipse2 {
     };
 }
 
-// 원(c1,r1)·원(c2,r2)의 교점. 폐연쇄(four-bar 등)의 loop-closure 를 푸는 기본 연산으로,
-// sign 이 두 교점(조립 모드) 중 하나를 고른다. h 는 중심선에서 교점까지의 수직 오프셋 —
-// h=0 이면 두 모드가 합쳐지는 특이 배치다. 두 원이 만나지 않으면 null.
+// 원(c1,r1)·원(c2,r2)의 교점. closed chain(four-bar 등)의 loop-closure 를 푸는 기본 연산으로,
+// sign 이 두 교점(branch) 중 하나를 고른다. h 는 중심선에서 교점까지의 수직 오프셋 —
+// h=0 이면 두 branch 가 합쳐지는 singularity다. 두 원이 만나지 않으면 null.
 export function circleCircleIntersect(
     c1: Vec2,
     r1: number,
@@ -81,7 +81,7 @@ export interface IkSolution {
     theta2: number;
 }
 
-// 2R 위치 역기구학. 작업공간(annulus) 밖이면 reachable=false, 안이면 lefty/righty 두 해를 준다.
+// 2R 위치 inverse kinematics. workspace(annulus) 밖이면 reachable=false, 안이면 lefty/righty 두 해를 준다.
 export function ik2R(
     x: number,
     y: number,

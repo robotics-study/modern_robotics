@@ -24,11 +24,11 @@ const Chapter1 = () => {
                     following chapters build on.
                 </p>}
                 ko={<p>
-                    이 노트는 로봇 메커니즘의 <strong>역학(mechanics)</strong>, <strong>계획(planning)</strong>,{" "}
-                    <strong>제어(control)</strong>를 다룬다. 로봇 팔, 바퀴 달린 이동체, 그리고 그 위에 얹힌
-                    로봇 팔이 모두 여기에 속한다. 로보틱스는 인공지능과 컴퓨터 인식도 활용하지만,
-                    로봇의 본질은 <em>물리 세계 안에서 움직인다</em>는 데 있고 이 노트도 거기에 집중한다. 이
-                    장에서는 이후 장들의 바탕이 되는 개념을 미리 훑어본다.
+                    이 노트는 로봇 메커니즘의 <strong>mechanics</strong>, <strong>planning</strong>,{" "}
+                    <strong>제어(control)</strong>를 다룬다. 로봇 팔, 바퀴 달린 mobile platform, 그리고 그
+                    위에 장착한 로봇 팔이 모두 여기에 속한다. 로보틱스는 인공지능과 computer perception도 활용하지만,
+                    이 노트는 <em>물리 세계 안에서 움직이는</em> 로봇의 성질에 집중한다. 이
+                    장에서는 이후 장들의 바탕이 되는 개념을 소개한다.
                 </p>}
             />
 
@@ -42,7 +42,7 @@ const Chapter1 = () => {
                 </p>}
                 ko={<p>
                     로봇 메커니즘은 <strong>링크</strong>라 불리는 강체들을 <strong>관절</strong>로 연결한 것으로, 인접한
-                    링크끼리 상대 운동을 할 수 있다. <strong>구동기</strong>(보통 전기 모터)가 관절을
+                    링크끼리 상대 운동을 할 수 있다. <strong>actuator</strong>(보통 전기 모터)가 관절을
                     구동하면 로봇이 움직이고 힘을 낸다.
                 </p>}
             />
@@ -59,10 +59,10 @@ const Chapter1 = () => {
                 ko={<p>
                     링크를 직렬로 이으면 <strong>open chain</strong>이 된다. 모든 관절이 구동되는
                     익숙한 로봇 팔이 이 형태다. 비행 시뮬레이터에 쓰이는 Stewart–Gough 플랫폼처럼 링크가{" "}
-                    <strong>닫힌 루프</strong>를 이룰 수도 있다. 닫힌 루프에서는 일부 관절만 구동되고 나머지는{" "}
-                    <strong>수동(passive)</strong> 관절이다. 수동 관절의 움직임은 모든 루프가 닫혀 있어야 한다는
-                    조건에서 정해진다. 아래 그림에서 차이를 보자. 직렬 팔의 세 관절은 제각기 독립적으로 움직이지만, 오른쪽 4절
-                    링크 루프는 구동되는 크랭크 하나가 전체를 이끈다.
+                    <strong>closed loop</strong>를 이룰 수도 있다. closed loop에서는 일부 관절만 구동되고 나머지는{" "}
+                    <strong>passive</strong> 관절이다. passive 관절의 움직임은 모든 루프가 닫혀 있어야 한다는
+                    조건에서 정해진다. 아래 그림은 두 구조를 비교한다. serial 팔의 세 관절은 제각기 독립적으로 움직이지만, 오른쪽 four-bar
+                    linkage 루프에서는 구동되는 crank 하나가 전체 운동을 정한다.
                 </p>}
             />
             <OpenVsClosedChain/>
@@ -73,13 +73,13 @@ const Chapter1 = () => {
                     <strong>rigid body</strong>. The geometry of the coming chapters rests on this assumption.
                 </p>}
                 ko={<p>
-                    실제 링크는 휘고, 실제 관절에는 탄성·백래시·마찰·히스테리시스가 있다. 이 노트에서는
+                    실제 링크는 휘고, 실제 관절에는 탄성·backlash·마찰·hysteresis가 있다. 이 노트에서는
                     그런 효과를 무시하고 모든 링크를 완벽한 <strong>강체</strong>로 취급한다. 이후 장들의 기하학은
                     모두 이 가정을 전제로 한다.
                 </p>}
             />
 
-            <T en={<h2>Actuators, Transmissions, and Sensors</h2>} ko={<h2>구동기, 동력 전달 장치, 센서</h2>}/>
+            <T en={<h2>Actuators, Transmissions, and Sensors</h2>} ko={<h2>Actuator, Transmission, 센서</h2>}/>
             <T
                 en={<p>
                     Here is a quick look at the hardware behind the theory. Joints are moved by{" "}
@@ -91,11 +91,11 @@ const Chapter1 = () => {
                     <strong>backlash</strong> (the free play at the output when the input is held still).
                 </p>}
                 ko={<p>
-                    이론에 앞서 하드웨어를 잠깐 살펴보자. 관절은 <strong>구동기</strong>가 움직인다. 대개 DC·AC
-                    전기 모터이고, 스테퍼 모터, 공압·유압 실린더, 형상기억합금도 쓰인다. 이상적인 모터라면 가볍고,
+                    관절은 <strong>actuator</strong>가 움직인다. 대개 DC·AC
+                    전기 모터이고, stepper motor, 공압·유압 실린더, shape memory alloy도 쓰인다. 이상적인 모터라면 가볍고,
                     천천히 돌고(수백 RPM), 큰 토크를 내야 한다. 실제 모터는 그 반대라서{" "}
-                    <strong>동력 전달 장치</strong>(기어, 케이블 드라이브, 벨트·풀리)가 감속과 토크 증폭을 맡는다.
-                    좋은 전달 장치는 미끄러짐과 <strong>백래시</strong>(입력을 고정했을 때 출력단에 남는 유격)가
+                    <strong>transmission</strong>(기어, 케이블 드라이브, 벨트·풀리)이 감속과 토크 증폭을 맡는다.
+                    좋은 transmission은 미끄러짐과 <strong>backlash</strong>(입력을 고정했을 때 출력단에 남는 회전 여유)가
                     작아야 한다.
                 </p>}
             />
@@ -108,14 +108,14 @@ const Chapter1 = () => {
                     the objects around it.
                 </p>}
                 ko={<p>
-                    제어를 하려면 로봇이 자신의 움직임을 감지해야 한다. 각 회전(revolute)·직동(prismatic) 관절의
-                    변위는 <strong>엔코더</strong>·포텐셔미터·리졸버가, 속도는 타코미터가 측정한다. 힘–토크 센서는
-                    관절이나 end-effector에 걸리는 하중을 읽고, 카메라·RGB-D 센서·레이저 거리계는 로봇과 주변
+                    제어를 하려면 로봇이 자신의 움직임을 감지해야 한다. 각 revolute·prismatic 관절의
+                    변위는 <strong>encoder</strong>·potentiometer·resolver가, 속도는 tachometer가 측정한다. force–torque sensor는
+                    관절이나 end-effector에 걸리는 하중을 읽고, 카메라·RGB-D 센서·laser range finder는 로봇과 주변
                     물체의 위치를 파악한다.
                 </p>}
             />
 
-            <T en={<h2>Configuration and Degrees of Freedom</h2>} ko={<h2>Configuration과 자유도</h2>}/>
+            <T en={<h2>Configuration and Degrees of Freedom</h2>} ko={<h2>Configuration과 DoF</h2>}/>
             <T
                 en={<p>
                     The <strong>configuration</strong> of a robot is a specification of the position of{" "}
@@ -132,8 +132,8 @@ const Chapter1 = () => {
             <T
                 en={<p>
                     The minimum number of coordinates needed is the number of{" "}
-                    <strong>degrees of freedom</strong> (DOF), and the set of all configurations is the{" "}
-                    <strong>configuration space</strong> (C-space); the DOF is its dimension. For the 2R arm
+                    <strong>degrees of freedom</strong> (DoF), and the set of all configurations is the{" "}
+                    <strong>configuration space</strong> (C-space); the DoF is its dimension. For the 2R arm
                     below, two joint angles determine every point of both links, so the C-space is
                     two-dimensional: the square of all pairs <InlineMath math='(\theta_1, \theta_2)'/>. Each axis
                     is a circle (<InlineMath math='\pm 180^\circ'/> are the same angle), so the
@@ -141,8 +141,8 @@ const Chapter1 = () => {
                     C-spaces have a <em>shape</em> as well as a dimension.
                 </p>}
                 ko={<p>
-                    필요한 좌표의 최소 개수가 <strong>자유도</strong>(DOF)다. 모든 configuration의 집합은{" "}
-                    <strong>configuration 공간</strong>(C-space)이고, 그 차원이 자유도다. 아래 2R 팔에서는
+                    필요한 좌표의 최소 개수가 <strong>DoF</strong>(degrees of freedom)다. 모든 configuration의 집합은{" "}
+                    <strong>configuration space</strong>(C-space)이고, 그 차원이 DoF다. 아래 2R 팔에서는
                     관절각 두 개가 두 링크의 모든 점을 결정하므로 C-space가 2차원이고, 모든 쌍{" "}
                     <InlineMath math='(\theta_1, \theta_2)'/>의 정사각형으로 그릴 수 있다. 각 축은 사실 원이므로
                     (<InlineMath math='\pm 180^\circ'/>는 같은 각) 정사각형의 마주보는 변은 서로 이어진다.
@@ -152,15 +152,15 @@ const Chapter1 = () => {
             <CSpacePreview2R/>
             <T
                 en={<p>
-                    A robot's DOF is the sum of its links' freedoms minus the constraints imposed by its joints.
-                    For an open chain of one-DOF joints this is the number of joints. For closed chains the loop
-                    constraints remove freedoms: the four-bar above has four joints but only one DOF.
+                    A robot's DoF is the sum of its links' freedoms minus the constraints imposed by its joints.
+                    For an open chain of one-DoF joints this is the number of joints. For closed chains the loop
+                    constraints remove freedoms: the four-bar above has four joints but only one DoF.
                     The next chapter makes this count precise.
                 </p>}
                 ko={<p>
-                    로봇의 자유도는 링크들이 가진 자유도의 합에서 관절이 거는 제약의 수를 뺀 값이다. 1자유도
-                    관절로 이루어진 open chain이라면 관절 수와 같다. closed chain에서는 루프 제약 때문에 자유도가
-                    줄어든다. 위 4절 링크는 관절이 넷이지만 자유도는 하나다. 다음 장에서 이 셈을 엄밀하게
+                    로봇의 DoF는 링크들이 가진 DoF의 합에서 관절이 거는 제약의 수를 뺀 값이다. 1-DoF
+                    관절로 이루어진 open chain이라면 관절 수와 같다. closed chain에서는 loop-closure constraint 때문에 DoF가
+                    줄어든다. 위 four-bar linkage는 관절이 넷이지만 DoF는 하나다. 다음 장에서 이 계산을 엄밀하게
                     정리한다.
                 </p>}
             />
@@ -175,9 +175,9 @@ const Chapter1 = () => {
                     card to open that chapter.
                 </p>}
                 ko={<p>
-                    장은 순서대로 이어진다. 2·3장에서 기초(configuration과 rigid-body motion)를 다지고,
-                    4–7장에서 그 위에 kinematics를 쌓는다. 8장은 dynamics, 9장은 움직임을 실행 가능한
-                    trajectory로 바꾸는 방법, 10–13장은 planning·제어·manipulation·모바일 로봇을 다룬다.
+                    장은 순서대로 이어진다. 2·3장에서 기초(configuration과 rigid-body motion)를 다루고,
+                    4–7장에서 kinematics를 다룬다. 8장은 dynamics, 9장은 움직임을 실행 가능한
+                    trajectory로 바꾸는 방법, 10–13장은 motion planning·제어·manipulation·mobile robot을 다룬다.
                     카드를 누르면 해당 장으로 이동한다.
                 </p>}
             />

@@ -6,7 +6,7 @@ import {useTr} from "../../../libs/i18n";
 
 // 12장 도구 상자의 첫 페이지: 벡터 집합의 span(선형 결합), pos(계수 ≥ 0), conv(계수 ≥ 0,
 // 합 = 1)를 화살표 세 개를 끌어 보며 확인한다. 세 화살표가 원점을 둘러싸면 pos 가 평면
-// 전체가 되고 (R² 는 3개면 positively span 된다), 모두 한쪽 반평면으로 모으면 부채꼴로
+// 전체가 되고 (R² 는 3개면 positively span 된다), 모두 한쪽 half-plane으로 모으면 부채꼴로
 // 줄어드는 것이 즉시 보인다.
 type Mode = "span" | "pos" | "conv";
 
@@ -38,7 +38,7 @@ const SpanScene = ({panel = 340}: SceneProps) => {
     }
     const posIsPlane = maxGap <= Math.PI + 1e-9;
 
-    // 부채꼴 폴리곤 (원점에서 큰 반지름까지 호를 샘플링).
+    // 부채꼴 폴리곤 (원점에서 큰 반지름까지 호를 sampling).
     const conePoly: number[] = [];
     if (!posIsPlane) {
         const a0 = gapStart + maxGap, a1 = gapStart + 2 * Math.PI;
@@ -50,7 +50,7 @@ const SpanScene = ({panel = 340}: SceneProps) => {
         }
     }
 
-    // conv: 세 점의 볼록 껍질 = 삼각형 (퇴화해도 Konva 가 알아서 그린다).
+    // conv: 세 점의 convex hull = 삼각형 (퇴화해도 Konva 가 알아서 그린다).
     const convPoly = vecs.flatMap((v) => toPx(v));
 
     const modeBtn = (m: Mode, label: string) => (
@@ -112,7 +112,7 @@ const SpanScene = ({panel = 340}: SceneProps) => {
                         );
                     })}
                     <Text x={6} y={6}
-                          text={t("drag the arrow tips", "화살표 끝을 끌어 보라")}
+                          text={t("drag the arrow tips", "화살표 끝을 드래그")}
                           fontSize={11} fill={colors.muted}/>
                 </Layer>
             </Stage>
@@ -126,8 +126,8 @@ const SpanScene = ({panel = 340}: SceneProps) => {
                         {t("pos: the whole plane. three vectors surrounding the origin positively span R²",
                             "pos: 평면 전체. 세 벡터가 원점을 둘러싸면 R²를 positively span 한다")}
                     </span>
-                    : t("pos: a cone. with all arrows in one half-plane, the positive span is only this wedge",
-                        "pos: 부채꼴. 화살표들이 한쪽 반평면에 모이면 이 부채꼴로 줄어든다"))}
+                    : t("pos: a cone. with all arrows in one half-plane, the positive span is only this cone",
+                        "pos: cone. 화살표들이 한쪽 half-plane에 모이면 이 cone으로 줄어든다"))}
                 {mode === "conv" && t(
                     "conv: coefficients are nonnegative and sum to 1, giving the polygon spanned by the tips",
                     "conv: 계수가 0 이상이고 합이 1이므로, 끝점들이 만드는 다각형이 된다",
@@ -141,8 +141,8 @@ const SpanExplorer = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "span, positive span, convex span of three draggable vectors. contacts can only push (coefficients ≥ 0), so pos (the wedge) determines what a grasp can do",
-            "화살표 세 개로 보는 span · pos · conv. 접촉은 밀 수만 있어서 (계수 ≥ 0) grasp가 할 수 있는 일은 pos(부채꼴)로 정해진다",
+            "span, positive span, convex span of three draggable vectors. contacts can only push (coefficients ≥ 0), so pos (the cone) determines what a grasp can do",
+            "화살표 세 개로 보는 span · pos · conv. 접촉은 밀 수만 있어서 (계수 ≥ 0) grasp가 할 수 있는 일은 pos(cone)로 정해진다",
         )}
         tight
         bodyClassName="w-fit"

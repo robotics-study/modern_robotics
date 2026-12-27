@@ -8,7 +8,7 @@ import {useTr} from "../../../libs/i18n";
 // r=0.1 m, b=0.1 N·m·s/rad. 실험 두 개를 탭으로 나눈다.
 //  - setpoint: 아래로 늘어진 팔(−90°)을 수평(0°)까지 들어 올린다. PD 는 중력에 밀려 목표
 //    직전에 멈추고, I 를 더하면 끝까지 올라가지만 Ki 가 (b+Kd)Kp/M 을 넘는 순간 발산한다.
-//  - tracking: 모델이 무게중심 r 을 잘못 알고 있을 때 세 제어기를 하나씩 골라 비교한다.
+//  - tracking: 모델이 center of mass r 을 잘못 알고 있을 때 세 제어기를 하나씩 골라 비교한다.
 const M_IN = 0.5, MASS = 1, R_TRUE = 0.1, B_FR = 0.1, G = 9.81;
 const DT = 0.0005;
 const T_SET = 6, T_TRK = 5;
@@ -16,7 +16,7 @@ const N_PLOT = 300;
 
 type Tab = "setpoint" | "tracking";
 
-// tracking 기준 궤적: −90° 에서 +90° 까지 2.5초 동안 cosine time scaling, 이후 유지.
+// tracking reference trajectory: −90° 에서 +90° 까지 2.5초 동안 cosine time scaling, 이후 유지.
 const trackRef = (time: number) => {
     const T1 = 2.5;
     if (time >= T1) return {th: Math.PI / 2, dth: 0, ddth: 0};
@@ -96,7 +96,7 @@ const PendulumScene = ({panel = 320}: SceneProps) => {
                 const d = trackRef(time);
                 return M_IN * d.ddth + gravModel * Math.cos(d.th) + B_FR * d.dth;
             }, (time) => trackRef(time).th),
-            // ② feedback 만: 모델 없이 오차만 보고 쫓아간다.
+            // ② feedback 만: 모델 없이 오차만 보고 tracking한다.
             integrate(T_TRK, (time, th, dth, integ) => {
                 const d = trackRef(time);
                 const e = d.th - th;
@@ -180,8 +180,8 @@ const PendulumScene = ({panel = 320}: SceneProps) => {
     return (
         <div className="flex flex-col gap-2 items-center">
             <div className="flex flex-row flex-wrap gap-1.5 justify-center">
-                {tabBtn("setpoint", t("lift against gravity", "중력을 이기고 들어 올리기"))}
-                {tabBtn("tracking", t("follow a trajectory with a wrong model", "틀린 모델로 궤적 따라가기"))}
+                {tabBtn("setpoint", t("setpoint control under gravity", "중력이 있을 때의 setpoint control"))}
+                {tabBtn("tracking", t("trajectory tracking with model error", "모델 오차가 있는 trajectory tracking"))}
             </div>
             {tab === "tracking" && (
                 <div className="flex flex-row flex-wrap gap-1.5 justify-center">
@@ -267,9 +267,9 @@ const PendulumScene = ({panel = 320}: SceneProps) => {
                     </span>
                 ) : (
                     <span>
-                        {t("the model believes r̃ = ", "모델은 무게중심을 r̃ = ")}
+                        {t("model parameter r̃ = ", "모델 파라미터 r̃ = ")}
                         <span className="font-semibold">{(rModel * 100).toFixed(1)} cm</span>
-                        {t(" (true 10 cm) · max|θe| ", "로 알고 있다 (실제 10 cm) · max|θe| ")}
+                        {t(" (true 10 cm) · max|θe| ", " (실제 10 cm) · max|θe| ")}
                         {sims.map((sm, i) => (
                             <span key={i}>
                                 <span className="font-semibold" style={{color: TRK_META[i].color}}>
@@ -289,8 +289,8 @@ const TorqueControlPendulum = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "a single link under gravity: PD stops just short of the goal, and PID removes the remaining error (as long as Ki stays below its bound); with the same wrong model, computed torque tracks far better than feedforward or feedback alone",
-            "중력을 받는 단일 링크: PD는 목표 직전에 멈추고 PID는 남은 오차까지 없앤다(Ki가 한계를 넘지 않을 때). 같은 틀린 모델이라도 computed torque가 feedforward나 feedback만 쓸 때보다 훨씬 잘 따라간다",
+            "a single link under gravity: PD stops just short of the goal, and PID removes the remaining error (as long as Ki stays below its bound); with the same inaccurate model, computed torque tracks far better than feedforward or feedback alone",
+            "중력을 받는 단일 링크: PD는 목표 직전에 멈추고 PID는 남은 오차까지 없앤다(Ki가 한계를 넘지 않을 때). 같은 오차가 있는 모델이라도 computed torque가 feedforward나 feedback만 쓸 때보다 훨씬 잘 따라간다",
         )}
         tight
         bodyClassName="w-fit"

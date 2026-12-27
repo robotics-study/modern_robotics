@@ -88,7 +88,7 @@ const words = (al: number, be: number, d: number): Array<{name: string; segs: Se
     return out;
 };
 
-// 세그먼트를 앞으로 굴려 경로를 샘플링한다. 끝점 검증에도 쓴다.
+// 세그먼트를 앞으로 굴려 경로를 sampling한다. 끝점 검증에도 쓴다.
 const rollout = (start: [number, number, number], segs: Seg[]) => {
     let [phi, x, y] = start;
     const pts: number[] = [x, y];
@@ -192,7 +192,7 @@ const DubinsScene = ({panel = 360}: SceneProps) => {
                     {poseHandles(goal, setGoal, "#e0533d", t("goal", "도착"))}
                     <Text x={6} y={6}
                           text={t("drag the dots (position) and small dots (heading)",
-                              "큰 점 = 위치, 작은 점 = 진행 방향. 끌어 보라")}
+                              "큰 점 = 위치, 작은 점 = heading. 드래그할 수 있다")}
                           fontSize={11} fill={colors.muted}/>
                 </Layer>
             </Stage>
@@ -209,7 +209,7 @@ const DubinsScene = ({panel = 360}: SceneProps) => {
                                 "원호 셋 (CCC): 목표가 가까워서 직선을 넣은 경로보다 짧다")}
                     </span>
                     : t("no valid path found for this pose (numerical edge case): move a handle slightly",
-                        "수치 오차 때문에 이 자세에서는 경로를 찾지 못했다. 핸들을 조금 움직여 보라")}
+                        "수치 오차 때문에 이 자세에서는 경로를 찾지 못했다. 핸들을 조금 움직이면 해결된다")}
             </div>
         </div>
     );

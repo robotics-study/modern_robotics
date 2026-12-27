@@ -4,9 +4,9 @@ import CanvasFigure, {modalCanvasSize} from "../../CanvasFigure";
 import {useCanvasColors} from "../../../libs/useTheme";
 import {useTr} from "../../../libs/i18n";
 
-// 속도 입력 1관절이 ramp 기준 θd(t) = c·t 를 쫓는 시뮬레이션. 제어기는 명령 속도를 그대로
-// 관절 속도로 만든다고 가정하므로 (θ̇ = 명령), 오차 동역학은 P 면 1차, PI 면 2차가 된다.
-// P 는 c/Kp 만큼 뒤처진 채 따라가고, PI 는 그 잔여 오차를 0 으로 지우며, feedforward 를
+// 속도 입력 1관절이 ramp 기준 θd(t) = c·t 를 tracking하는 시뮬레이션. 제어기는 명령 속도를 그대로
+// 관절 속도로 만든다고 가정하므로 (θ̇ = 명령), error dynamics는 P 면 1차, PI 면 2차가 된다.
+// P 는 c/Kp 만큼 뒤처진 채 따라가고, PI 는 그 steady-state error를 0 으로 지우며, feedforward 를
 // 더하면 처음부터 기준 속도를 아는 채로 출발한다.
 const C_RAMP = 0.5;
 const THETA0 = -0.3;
@@ -58,10 +58,10 @@ const VelocityScene = ({panel = 300}: SceneProps) => {
     const E_MAX = 0.45;
     const eY = (v: number) => (1 - (v + E_MAX) / (2 * E_MAX)) * H_BOT;
 
-    // PI 오차 동역학 θ̈e + Kp θ̇e + Ki θe = 0 의 감쇠비. 상태줄에서 근의 위치를 알려준다.
+    // PI error dynamics θ̈e + Kp θ̇e + Ki θe = 0 의 damping ratio. 상태줄에서 근의 위치를 알려준다.
     const zeta = ki > 0 ? kp / (2 * Math.sqrt(ki)) : Infinity;
     const regime = mode === "P"
-        ? t("1st-order decay toward θe = c/Kp", "1차 감쇠, θe → c/Kp로 수렴")
+        ? t("1st-order decay toward θe = c/Kp", "1차 decay, θe → c/Kp로 수렴")
         : zeta > 1.02 ? "overdamped" : zeta < 0.98 ? "underdamped" : "critically damped";
 
     const slider = (label: string, val: number, set: (v: number) => void,

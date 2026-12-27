@@ -7,8 +7,8 @@ import {planarFk} from "../../../libs/planarArm";
 import {useCanvasColors} from "../../../libs/useTheme";
 import {useTr} from "../../../libs/i18n";
 
-// 작업 공간의 장애물이 C-space 에서 어떤 모양이 되는지 직접 본다. 왼쪽은 2R 팔과 장애물
-// A·B·C 가 있는 작업 공간, 오른쪽은 (θ1, θ2) C-space 지도이고, 지도의 색칠된 영역이 그
+// workspace의 장애물이 C-space 에서 어떤 모양이 되는지 직접 본다. 왼쪽은 2R 팔과 장애물
+// A·B·C 가 있는 workspace, 오른쪽은 (θ1, θ2) C-space 지도이고, 지도의 색칠된 영역이 그
 // 색 장애물과의 충돌 configuration 전체다. 지도 위 점을 끌면 팔이 따라 움직여, 각 영역이
 // 어느 장애물과의 충돌인지 확인할 수 있다.
 const L1 = 1.0, L2 = 0.8;
@@ -59,7 +59,7 @@ interface SceneProps {
 const CSpaceScene = ({panel = 260}: SceneProps) => {
     const colors = useCanvasColors();
     const t = useTr();
-    // C-space 좌표 (θ1, θ2) ∈ [0, 2π)². 초기값은 자유 공간.
+    // C-space 좌표 (θ1, θ2) ∈ [0, 2π)². 초기값은 free space.
     const [th, setTh] = useState<[number, number]>([1.1, 4.9]);
     const res = RESOLUTION * (260 / panel);
 
@@ -108,7 +108,7 @@ const CSpaceScene = ({panel = 260}: SceneProps) => {
     return (
         <div className="flex flex-col gap-2 items-center">
             <div className="flex flex-row flex-wrap gap-3 items-start justify-center">
-                {/* 작업 공간 */}
+                {/* workspace */}
                 <div className="flex flex-col items-center gap-0.5">
                     <CoordinateSystem
                         width={panel}
@@ -135,7 +135,7 @@ const CSpaceScene = ({panel = 260}: SceneProps) => {
                         ))}
                     </CoordinateSystem>
                     <span className="text-xs text-muted">
-                        {t("workspace: arm + obstacles A, B, C", "작업 공간: 팔 + 장애물 A, B, C")}
+                        {t("workspace: arm + obstacles A, B, C", "workspace: 팔 + 장애물 A, B, C")}
                     </span>
                 </div>
 
@@ -165,7 +165,7 @@ const CSpaceScene = ({panel = 260}: SceneProps) => {
                         </Layer>
                     </Stage>
                     <span className="text-xs text-muted">
-                        {t("C-space: drag the configuration point", "C-space: configuration 점을 끌어 보라")}
+                        {t("C-space: drag the configuration point", "C-space: configuration 점을 드래그")}
                     </span>
                 </div>
             </div>
@@ -188,7 +188,7 @@ const CSpaceObstacle2R = () => {
     return <CanvasFigure
         label={t(
             "workspace obstacles become C-space obstacles: drag the point to see which obstacle each colored region belongs to",
-            "작업 공간 장애물이 C-space 장애물이 된다: 점을 끌어 색칠된 영역이 각각 어느 장애물과의 충돌인지 확인해 보라",
+            "workspace 장애물이 C-space obstacle이 된다: 점을 드래그하면 색칠된 영역이 각각 어느 장애물과의 충돌인지 표시된다",
         )}
         tight
         bodyClassName="w-fit"

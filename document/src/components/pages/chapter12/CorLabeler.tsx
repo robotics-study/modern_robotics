@@ -6,10 +6,10 @@ import {useTr} from "../../../libs/i18n";
 import {Wrench3, contactWrench} from "./graspUtils";
 
 // 책 예제 12.5: 테이블 위에 서 있는 사각형 몸체를 왼쪽에서 손가락 하나가 대고 있다.
-// 평면에서 twist 는 회전 중심(CoR) 하나로 그릴 수 있으므로, 화면의 아무 점이나 클릭해
+// 평면에서 twist 는 center of rotation(CoR) 하나로 그릴 수 있으므로, 화면의 아무 점이나 클릭해
 // "이 점을 중심으로 + (반시계) 또는 − (시계) 로 돌면 어떻게 되는가"를 직접 확인한다.
 // 허용되는 CoR 영역은 미리 색으로 칠해 두고, 클릭하면 몸체가 실제로 흔들리며
-// 각 접촉의 라벨 (B/Sl/Sr/R)과 관통 여부를 보여 준다.
+// 각 접촉의 라벨 (B/Sl/Sr/R)과 penetration 여부를 보여 준다.
 const BODY = {x0: -1, x1: 1, y0: 0, y1: 2};
 const CONTACTS: Array<{p: [number, number]; n: [number, number]}> = [
     {p: [-1, 0], n: [0, 1]},      // 테이블, 왼쪽 모서리
@@ -46,7 +46,7 @@ const CorScene = ({panel = 340}: SceneProps) => {
         let start: number | null = null;
         const loop = (ts: number) => {
             if (start === null) start = ts;
-            // 허용 방향으로만 흔든다 (0 ↔ 최대). 반대쪽 절반은 관통 방향이라 그리지 않는다.
+            // 허용 방향으로만 흔든다 (0 ↔ 최대). 반대쪽 절반은 penetration 방향이라 그리지 않는다.
             setPhase((1 - Math.cos(((ts - start) / 1000) * 2.2)) / 2);
             rafRef.current = requestAnimationFrame(loop);
         };
@@ -154,7 +154,7 @@ const CorScene = ({panel = 340}: SceneProps) => {
                        if (pos) setSel([invx(pos.x), invy(pos.y)]);
                    }}>
                 <Layer>
-                    {/* 지금 고른 회전 방향으로 돌아도 안 뚫리는 경첩 위치만 칠한다 */}
+                    {/* 지금 고른 회전 방향으로 돌아도 penetration 이 없는 CoR 위치만 칠한다 */}
                     {tiles.map((tl, i) => {
                         const ok = sigma === 1 ? tl.plus : tl.minus;
                         if (!ok) return null;
@@ -177,7 +177,7 @@ const CorScene = ({panel = 340}: SceneProps) => {
                     {/* 손가락 */}
                     <Line points={[sx(-1), sy(1.2), sx(-1.7), sy(1.5), sx(-1.7), sy(0.9)]} closed
                           fill={colors.text} opacity={0.75}/>
-                    {/* 접촉 normal 화살표 + 현재 라벨을 접촉점 옆에 바로 표시 */}
+                    {/* contact normal 화살표 + 현재 라벨을 접촉점 옆에 바로 표시 */}
                     {CONTACTS.map((c, i) => (
                         <Arrow key={i}
                                points={[sx(c.p[0]), sy(c.p[1]),
@@ -193,7 +193,7 @@ const CorScene = ({panel = 340}: SceneProps) => {
                               fontSize={14} fontStyle="bold"
                               fill={analysis.labels[i] === "!" ? "#e0533d" : "var(--accent)"}/>
                     ))}
-                    {/* 선택한 경첩 */}
+                    {/* 선택한 CoR */}
                     {sel && (
                         <>
                             <Circle x={sx(sel[0])} y={sy(sel[1])} radius={8}
@@ -204,17 +204,17 @@ const CorScene = ({panel = 340}: SceneProps) => {
                     )}
                     <Text x={6} y={6}
                           text={t("click anywhere: the body rotates about that point",
-                              "아무 점이나 클릭해 보라. 그 점을 회전 중심으로 물체를 돌려 본다")}
+                              "클릭한 점을 CoR로 물체가 회전한다")}
                           fontSize={11} fill={colors.muted}/>
                 </Layer>
             </Stage>
             <div className="text-xs text-muted text-center tabular-nums">
                 {t("shaded = rotation centers that work for the chosen direction",
-                    "칠해진 곳 = 고른 방향으로 돌려도 접촉을 뚫지 않는 회전 중심")}
+                    "칠해진 곳 = 고른 방향으로 돌려도 penetration이 없는 CoR")}
                 {analysis && sel && (
                     analysis.penetrating
                         ? <span className="font-semibold" style={{color: "#e0533d"}}>
-                            {" · "}{t("here it digs into a contact (✗)", "여기서는 접촉을 뚫고 들어간다 (✗)")}
+                            {" · "}{t("here it penetrates a contact (✗)", "여기서는 접촉에서 penetration이 생긴다 (✗)")}
                         </span>
                         : <span>
                             {" · "}{t("feasible, labels shown at each contact", "가능. 라벨은 각 접촉점 옆에 표시")}

@@ -4,7 +4,7 @@ import CanvasFigure, {modalCanvasSize} from "../../CanvasFigure";
 import {useCanvasColors} from "../../../libs/useTheme";
 import {useTr} from "../../../libs/i18n";
 
-// wavefront 플래너: 목표에서 breadth-first 로 "파도"가 번지며 모든 자유 셀에 목표까지의
+// wavefront planner: 목표에서 breadth-first 로 "파도"가 번지며 모든 자유 셀에 목표까지의
 // 거리를 새긴다 (애니메이션). 전처리가 끝나면 아무 셀이나 클릭해 보라. 그 자리에서 낮은
 // 이웃으로 내려가기만 하는 경로가 즉시 나온다. 같은 목표에 대한 질의가 공짜가 되는
 // multiple-query 전처리의 요점이고, 이 퍼텐셜에는 local minimum 이 아예 없다.
@@ -146,16 +146,16 @@ const WavefrontScene = ({panel = 340}: SceneProps) => {
                     ? (path.length > 1
                         ? <span>
                             <span className="font-semibold" style={{color: "#e0533d"}}>
-                                {t("downhill path", "내리막 경로")} {path.length - 1}
+                                {t("path to the goal", "목표까지의 경로")} {path.length - 1}
                             </span>
                             {" · "}
-                            {t("click another free cell", "다른 자유 셀도 클릭해 보라")}
+                            {t("click another free cell", "다른 빈 셀을 클릭할 수 있다")}
                         </span>
                         : <span className="font-semibold">
                             {t("preprocessing done: click any free cell to query instantly",
-                                "전처리 끝: 아무 자유 셀이나 클릭하면 바로 경로가 나온다")}
+                                "전처리 끝: 빈 셀을 클릭하면 바로 경로가 나온다")}
                         </span>)
-                    : t("breadth-first wave spreading from the goal...", "목표에서 breadth-first로 퍼지는 중...")}
+                    : t("breadth-first search from the goal...", "목표에서 breadth-first로 퍼지는 중...")}
             </div>
         </div>
     );

@@ -8,7 +8,7 @@ import {Vec2} from "../../../libs/planarArm";
 import {useCanvasColors} from "../../../libs/useTheme";
 
 // 평면 twist 의 기하: 순간적으로 모든 평면 운동은 어떤 점 q 둘레의 회전이다 (병진은 q 가 무한대).
-// 몸체 위 점들의 속도 v = ω ẑ×(x−q) 를 화살표로 보여주고, 특히 "무한히 큰 몸체에서 지금 {s} 원점을
+// 물체 위 점들의 속도 v = ω ẑ×(x−q) 를 화살표로 보여주고, 특히 "무한히 큰 물체에서 지금 {s} 원점을
 // 지나는 점"의 속도가 twist 의 vs 라는 — 책에서 가장 오해하기 쉬운 — 해석을 그대로 그린다.
 const RESOLUTION = 0.05;
 const VS_COLOR = "#e0533d";
@@ -28,7 +28,7 @@ const PlanarTwistScene = ({width, height}: SceneProps) => {
     const [q, setQ] = useState<Vec2>({x: -1.5, y: 1});
     const [omega, setOmega] = useState(0.8);
     const [playing, setPlaying] = useState(true);
-    // 몸체 자세: 중심 c 와 각 α. q 둘레 회전을 적분한다 (q 를 끌면 그 순간부터 새 중심 기준).
+    // 물체 자세: 중심 c 와 각 α. q 둘레 회전을 적분한다 (q 를 끌면 그 순간부터 새 중심 기준).
     const [pose, setPose] = useState({c: {x: 1.6, y: -0.6} as Vec2, alpha: 0});
     const rafRef = useRef<number>();
     const lastRef = useRef<number | null>(null);
@@ -74,7 +74,7 @@ const PlanarTwistScene = ({width, height}: SceneProps) => {
         const a = toPx(p), b = toPx({x: p.x + 0.55 * v.x, y: p.y + 0.55 * v.y});
         return [a.x, a.y, b.x, b.y];
     };
-    // 몸체 모서리 (자세 α 적용)
+    // 물체 모서리 (자세 α 적용)
     const corners: Vec2[] = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([sx, sy]) => {
         const lx = sx * BODY_W / 2, ly = sy * BODY_H / 2;
         return {
@@ -93,10 +93,10 @@ const PlanarTwistScene = ({width, height}: SceneProps) => {
                 resolution={res}
                 className="bg-surface border border-border rounded-lg"
             >
-                {/* 원점이 그리는 원 (반지름 |q|): "원점에 있는 몸체 점"의 궤적 */}
+                {/* 원점이 그리는 원 (반지름 |q|): "원점에 있는 물체 점"의 trajectory */}
                 <Circle x={qPx.x} y={qPx.y} radius={rOrigin / res} stroke={colors.border}
                         strokeWidth={1.5} dash={[6, 5]}/>
-                {/* 몸체 */}
+                {/* 물체 */}
                 <Group>
                     <Line points={corners.flatMap((p) => { const m = toPx(p); return [m.x, m.y]; })}
                           closed fill={colors.accent} opacity={0.18}
@@ -107,14 +107,14 @@ const PlanarTwistScene = ({width, height}: SceneProps) => {
                     ))}
                     <Circle x={cPx.x} y={cPx.y} radius={3.5} fill={colors.accent}/>
                 </Group>
-                {/* {s} 원점의 vs — 몸체를 무한히 키웠을 때 지금 원점을 지나는 점의 속도 */}
+                {/* {s} 원점의 vs — 물체를 무한히 키웠을 때 지금 원점을 지나는 점의 속도 */}
                 <Arrow points={velArrow({x: 0, y: 0})} stroke={VS_COLOR} fill={VS_COLOR}
                        strokeWidth={2.5} pointerLength={7} pointerWidth={7}/>
                 <Circle x={origin.x} y={origin.y} radius={5} fill={colors.surface}
                         stroke={VS_COLOR} strokeWidth={2}/>
                 <Text x={origin.x + 8} y={origin.y + 6} text="vs" fontSize={13} fontStyle="bold"
                       fill={VS_COLOR}/>
-                {/* 회전 중심 q (드래그 가능) */}
+                {/* center of rotation q (드래그 가능) */}
                 <Circle
                     x={qPx.x}
                     y={qPx.y}
@@ -158,7 +158,7 @@ const PlanarTwistScene = ({width, height}: SceneProps) => {
                 </div>
                 <div className="text-center">
                     {t("drag q: vs is the velocity of the (imagined) body point now at the origin",
-                        "q를 끌어 보자. vs는 물체를 원점까지 넓혔다고 상상했을 때, 지금 원점에 있는 물체 점의 속도다")}
+                        "q를 드래그할 수 있다. vs는 물체를 원점까지 넓혔다고 상상했을 때, 지금 원점에 있는 물체 점의 속도다")}
                 </div>
             </div>
         </div>

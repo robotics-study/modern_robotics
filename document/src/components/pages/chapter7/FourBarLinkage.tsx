@@ -7,15 +7,15 @@ import {circleCircleIntersect} from "../../../libs/planarArm";
 import {useCanvasColors} from "../../../libs/useTheme";
 import {useTr} from "../../../libs/i18n";
 
-// 4절 링크(four-bar): 가장 단순한 폐연쇄 — 루프 하나, C-space 1자유도.
-// 지면 P0—P3 를 기준으로 크랭크 P0→A 를 슬라이더 θ 로 돌리면, 커플러 b 와 로커 c 가
-// 그리는 원 두 개의 교점으로 B 가 결정된다(loop closure). 교점이 둘 → 두 조립 모드(가지).
+// four-bar linkage(four-bar): 가장 단순한 closed chain — 루프 하나, C-space 1-DoF.
+// 지면 P0—P3 를 기준으로 crank P0→A 를 슬라이더 θ 로 돌리면, coupler b 와 rocker c 가
+// 그리는 원 두 개의 교점으로 B 가 결정된다(loop closure). 교점이 둘 → 두 branch.
 // change-point(평행사변형) 링크 길이라 두 가지가 θ=0,π 에서 만나며 — 그 지점이
 // configuration-space singularity(bifurcation)다.
 const GROUND = 3;       // P0—P3 지면 길이
-const CRANK = 2;        // P0→A 입력 크랭크
-const COUPLER = 3;      // A→B 커플러
-const ROCKER = 2;       // P3→B 출력 로커
+const CRANK = 2;        // P0→A 입력 crank
+const COUPLER = 3;      // A→B coupler
+const ROCKER = 2;       // P3→B 출력 rocker
 const RESOLUTION = 0.05;
 
 // P0/P3 를 원점 기준 좌우 대칭으로 두어 그림을 가운데 정렬한다.
@@ -33,11 +33,11 @@ interface Solution {
     reachable: boolean;
     B: P;
     psi: number;
-    // 두 교점 사이 거리의 절반(원-원 수직 오프셋). 0 이면 두 가지가 합쳐지는 특이점.
+    // 두 교점 사이 거리의 절반(원-원 수직 오프셋). 0 이면 두 가지가 합쳐지는 singularity.
     h: number;
 }
 
-// 원(A,COUPLER) 과 원(P3,ROCKER) 의 교점. sign 이 두 조립 모드를 고른다.
+// 원(A,COUPLER) 과 원(P3,ROCKER) 의 교점. sign 이 두 branch를 고른다.
 const solveFourBar = (theta: number, sign: number): Solution => {
     const A = {x: P0.x + CRANK * Math.cos(theta), y: P0.y + CRANK * Math.sin(theta)};
     // 두 원이 만나지 않으면(너무 멀거나 한쪽이 다른쪽 안) 그 θ 에서는 조립 불가.
@@ -46,7 +46,7 @@ const solveFourBar = (theta: number, sign: number): Solution => {
     return {reachable: true, B: hit.p, psi: Math.atan2(hit.p.y - P3.y, hit.p.x - P3.x), h: hit.h};
 };
 
-// C-space 미니플롯 좌표계.
+// C-space 미니플롯 frame.
 const CS_W = 320, CS_H = 150, CS_PAD = 24;
 const csX = (theta: number) => CS_PAD + (theta / (2 * Math.PI)) * (CS_W - 2 * CS_PAD);
 const csY = (psi: number) => CS_PAD + (1 - (psi + Math.PI) / (2 * Math.PI)) * (CS_H - 2 * CS_PAD);
@@ -114,20 +114,20 @@ const FourBarScene = ({width, height}: SceneProps) => {
                 resolution={res}
                 className="bg-surface border border-border rounded-lg"
             >
-                {/* 지면 P0—P3 */}
+                {/* ground P0—P3 */}
                 <Line points={[p0.x, p0.y, p3.x, p3.y]} stroke={colors.muted} strokeWidth={3}
                       dash={[6, 5]} lineCap="round"/>
                 {sol.reachable && (
                     <>
-                        {/* 커플러 A—B */}
+                        {/* coupler A—B */}
                         <Line points={[aPx.x, aPx.y, bPx.x, bPx.y]} stroke={colors.text} strokeWidth={4}
                               lineCap="round"/>
-                        {/* 로커 P3—B */}
+                        {/* rocker P3—B */}
                         <Line points={[p3.x, p3.y, bPx.x, bPx.y]} stroke={ROCKER_COLOR} strokeWidth={4}
                               lineCap="round"/>
                     </>
                 )}
-                {/* 크랭크 P0—A (항상 유효) */}
+                {/* crank P0—A (항상 유효) */}
                 <Line points={[p0.x, p0.y, aPx.x, aPx.y]} stroke={colors.accent} strokeWidth={4}
                       lineCap="round"/>
                 {/* 지면 고정 관절 */}
@@ -157,7 +157,7 @@ const FourBarScene = ({width, height}: SceneProps) => {
                         value={theta}
                         onChange={(e) => setTheta(parseFloat(e.target.value))}
                         className="w-full accent-[var(--accent)]"
-                        aria-label={t("driving crank angle theta", "구동 크랭크 각도 theta")}
+                        aria-label={t("driving crank angle theta", "구동 crank 각도 theta")}
                     />
                     <span className="w-12 shrink-0 text-right tabular-nums">
                         {Math.round((theta * 180) / Math.PI)}°
@@ -169,7 +169,7 @@ const FourBarScene = ({width, height}: SceneProps) => {
                         onClick={() => setSign((s) => -s)}
                         className="px-2 py-0.5 rounded border border-border hover:bg-surface"
                     >
-                        assembly branch: {sign > 0 ? "▲" : "▼"}
+                        branch: {sign > 0 ? "▲" : "▼"}
                     </button>
                     <span>
                         φ = {sol.reachable ? `${Math.round((sol.psi * 180) / Math.PI)}°` : "—"}{" "}
@@ -180,7 +180,7 @@ const FourBarScene = ({width, height}: SceneProps) => {
                 </div>
             </div>
 
-            {/* C-space 패널: ψ vs θ. 현재 가지는 진하게, 반대 가지는 흐리게; 두 가지의 만남점이 특이점. */}
+            {/* C-space 패널: ψ vs θ. 현재 가지는 진하게, 반대 가지는 흐리게; 두 가지의 만남점이 singularity. */}
             <Stage width={CS_W} height={CS_H} className="bg-surface border border-border rounded-lg overflow-hidden">
                 <Layer>
                     <Rect x={CS_PAD} y={CS_PAD} width={CS_W - 2 * CS_PAD} height={CS_H - 2 * CS_PAD}
@@ -215,7 +215,7 @@ const FourBarLinkage = () => {
     return <CanvasFigure
         label={t(
             "four-bar linkage · sweep θ; the C-space panel shows φ(θ) and its bifurcations",
-            "Four-Bar Linkage · θ를 바꾸면 C-space 패널에 φ(θ)와 분기점이 나타난다"
+            "Four-Bar Linkage · θ를 바꾸면 C-space 패널에 φ(θ)와 bifurcation point가 나타난다"
         )}
         tight
         bodyClassName="w-fit"

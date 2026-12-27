@@ -6,9 +6,9 @@ import {useTr} from "../../../libs/i18n";
 
 // 책의 대표 예제인 화이트보드 지우기. 두 그림은 같은 순간, 같은 지우개를 서로 다른 각도에서
 // 본 것이고 좌우(x) 위치가 정렬되어 있다.
-//  - 위: 정면에서 본 보드. 지우개가 왕복하며 낙서를 지운다 → x 방향은 motion 제어.
+//  - 위: 정면에서 본 보드. 지우개가 왕복하며 낙서를 지운다 → x 방향은 motion control.
 //  - 아래: 위에서 내려다본 단면. 지우개가 보드를 파고드는 깊이와 누르는 힘이 보인다
-//    → z 방향은 force 제어 (PI 로 Fd 유지).
+//    → z 방향은 force control (PI 로 Fd 유지).
 // 낙서는 "지나가는 순간의 힘 × 머문 시간"만큼 지워지므로, "보드 흔들기" 버튼으로 힘을
 // 잠깐 꺼뜨리면 그 동안 지나간 자리만 덜 지워진 줄무늬로 남는다. 같은 방향에 힘과 움직임을
 // 동시에 명령할 수는 없고, 방향을 나눠서 하나씩 맡기는 것이 hybrid 제어다.
@@ -42,16 +42,16 @@ const makeScribbles = () => {
 };
 
 interface SimState {
-    x: number; dx: number;          // 보드와 나란한 방향 (motion 제어)
-    z: number; dz: number;          // 보드를 파고드는 방향 (force 제어)
+    x: number; dx: number;          // 보드와 나란한 방향 (motion control)
+    z: number; dz: number;          // 보드를 파고드는 방향 (force control)
     boardZ: number; boardTarget: number; integ: number; time: number;
-    phase: number;                  // 왕복 궤적의 위상 (속도 슬라이더가 바뀌어도 연속)
-    quality: number[];              // 칸별 지워진 정도 0..1
+    phase: number;                  // 왕복 trajectory의 위상 (속도 슬라이더가 바뀌어도 연속)
+    erasedFrac: number[];              // 칸별 지워진 정도 0..1
 }
 
 const freshState = (): SimState => ({
     x: 0.5, dx: 0, z: 0.66, dz: 0, boardZ: 0.7, boardTarget: 0.7, integ: 0, time: 0, phase: 0,
-    quality: new Array(N_BINS).fill(0),
+    erasedFrac: new Array(N_BINS).fill(0),
 });
 
 interface SceneProps {
@@ -83,7 +83,7 @@ const EraserScene = ({panel = 340}: SceneProps) => {
                 // 보드는 목표 위치로 부드럽게 이동한다. 순간이동시키면 복귀 순간에
                 // 지우개를 때리면서 튀는 모션이 생긴다.
                 s.boardZ += (s.boardTarget - s.boardZ) * Math.min(1, DT * 6);
-                // z: force 제어. 접촉힘을 재서 PI 로 Fd 에 붙인다.
+                // z: force control. 접촉힘을 재서 PI 로 Fd 에 붙인다.
                 const pen = Math.max(0, s.z - s.boardZ);
                 const fc = K_ENV * pen;
                 const fe = p.fd - fc;
@@ -92,7 +92,7 @@ const EraserScene = ({panel = 340}: SceneProps) => {
                 const uz = p.fd + 1.5 * fe + 30 * s.integ - 40 * s.dz;
                 s.dz += (uz - fc) * DT;
                 s.z = Math.max(0.5, Math.min(s.boardZ + 0.05, s.z + s.dz * DT));
-                // x: motion 제어. 왕복 궤적을 PD 로 추종한다. 위상을 누적해 두면
+                // x: motion control. 왕복 trajectory를 PD 로 tracking한다. 위상을 누적해 두면
                 // 속도 슬라이더를 움직여도 목표 위치가 점프하지 않는다.
                 s.phase += p.speed * DT;
                 const xd = 0.5 + 0.38 * Math.sin(s.phase);
@@ -104,10 +104,10 @@ const EraserScene = ({panel = 340}: SceneProps) => {
                 s.x = Math.max(0.03, Math.min(0.97, nx));
                 s.time += DT;
                 // 지우개 폭 아래 칸들이 "그 순간의 힘 × 머문 시간"만큼 지워진다.
-                const strength = Math.min(1, fc / p.fd);
+                const forceRatio = Math.min(1, fc / p.fd);
                 const b0 = Math.floor((s.x - 0.045) * N_BINS), b1 = Math.floor((s.x + 0.045) * N_BINS);
                 for (let bn = Math.max(0, b0); bn <= Math.min(N_BINS - 1, b1); bn++) {
-                    s.quality[bn] = Math.min(1, s.quality[bn] + strength * DT * 0.45);
+                    s.erasedFrac[bn] = Math.min(1, s.erasedFrac[bn] + forceRatio * DT * 0.45);
                 }
             }
             setTick((n) => n + 1);
@@ -126,7 +126,7 @@ const EraserScene = ({panel = 340}: SceneProps) => {
     const eraserW = W * 0.09;
     // 낙서가 실제로 있는 칸만, 잉크량으로 가중해서 잰다.
     const inkTotal = ink.reduce((a, b) => a + b, 0);
-    const erasedPct = (ink.reduce((a, b, i) => a + b * s.quality[i], 0) / inkTotal) * 100;
+    const erasedPct = (ink.reduce((a, b, i) => a + b * s.erasedFrac[i], 0) / inkTotal) * 100;
     const binOf = (x: number) => Math.max(0, Math.min(N_BINS - 1, Math.floor(x * N_BINS)));
 
     // 단면 뷰: 보드 면이 위쪽 가로선, 지우개가 아래에서 위로 누른다. 눌린 깊이는 과장.
@@ -157,10 +157,10 @@ const EraserScene = ({panel = 340}: SceneProps) => {
                     }, 1200);
                 }}
                         className="px-2.5 py-1 rounded-md text-xs font-semibold border border-border text-muted hover:text-[var(--text)] transition-colors">
-                    {t("jolt the board", "보드 흔들기")}
+                    {t("disturb the board", "보드에 disturbance 가하기")}
                 </button>
                 <button onClick={() => {
-                    stateRef.current.quality = new Array(N_BINS).fill(0);
+                    stateRef.current.erasedFrac = new Array(N_BINS).fill(0);
                 }}
                         className="px-2.5 py-1 rounded-md text-xs font-semibold border border-border text-muted hover:text-[var(--text)] transition-colors">
                     {t("redraw the scribbles", "낙서 다시 채우기")}
@@ -174,7 +174,7 @@ const EraserScene = ({panel = 340}: SceneProps) => {
                         <Rect x={W * 0.02} y={H1 * 0.12} width={W * 0.96} height={H1 * 0.82}
                               stroke={colors.border} strokeWidth={2} cornerRadius={6}/>
                         {segs.map((sg, i) => {
-                            const q = s.quality[binOf((sg.x1 + sg.x2) / 2)];
+                            const q = s.erasedFrac[binOf((sg.x1 + sg.x2) / 2)];
                             if (q > 0.96) return null;
                             return (
                                 <Line key={i}
@@ -195,12 +195,12 @@ const EraserScene = ({panel = 340}: SceneProps) => {
                               fill={colors.accent}/>
                         <Text x={W * 0.04} y={H1 * 0.02}
                               text={t("front view: motion control sweeps the eraser left-right",
-                                  "정면: motion 제어가 지우개를 좌우로 왕복시킨다")}
+                                  "정면: motion control이 지우개를 좌우로 왕복시킨다")}
                               fontSize={11} fill={colors.muted}/>
                     </Layer>
                 </Stage>
             </div>
-            {/* 내려다본 단면: 원인 (force 제어가 누른다) */}
+            {/* 내려다본 단면: 원인 (force control이 누른다) */}
             <div className="flex flex-col items-center gap-0.5">
                 <Stage width={W} height={H2}
                        className="bg-surface border border-border rounded-lg overflow-hidden">
@@ -238,7 +238,7 @@ const EraserScene = ({panel = 340}: SceneProps) => {
                               fontSize={10} fill={colors.text}/>
                         <Text x={W * 0.02} y={H2 - 18}
                               text={t("top-down view: force control presses with F = " + fNow.toFixed(1) + " N",
-                                  "내려다본 단면: force 제어가 F = " + fNow.toFixed(1) + " N으로 누른다")}
+                                  "내려다본 단면: force control이 F = " + fNow.toFixed(1) + " N으로 누른다")}
                               fontSize={11}
                               fill={onTarget ? "#e0533d" : "#e0a33d"}/>
                     </Layer>
@@ -254,11 +254,11 @@ const EraserScene = ({panel = 340}: SceneProps) => {
                     {erasedPct.toFixed(0)}%
                 </span>
                 {" · "}
-                {t("the two views share the x axis: one controller owns x, the other owns the pressing direction",
-                    "두 그림은 x 축을 공유한다. x는 motion 제어가, 누르는 방향은 force 제어가 따로 맡는다")}
+                {t("the two views share the x axis: motion control acts along x, force control acts in the pressing direction",
+                    "두 그림은 x 축을 공유한다. x 방향에는 motion control을, 누르는 방향에는 force control을 적용한다")}
                 <div>
-                    {t("try the jolt: the force drops for a moment, and the strip passed during the drop stays darker",
-                        "보드 흔들기를 눌러 보라. 힘이 잠깐 줄고, 그 사이 지나간 자리에는 낙서가 진하게 남는다")}
+                    {t("after a disturbance, the force drops for a moment, and the strip passed during the drop stays darker",
+                        "보드에 disturbance를 가하면 힘이 잠깐 줄고, 그 사이 지나간 자리에는 낙서가 진하게 남는다")}
                 </div>
             </div>
         </div>
@@ -269,8 +269,8 @@ const EraserHybrid = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "hybrid motion-force control as whiteboard erasing: motion is controlled along the board and force into the board, at the same time",
-            "화이트보드 지우기로 본 hybrid motion-force 제어: 보드 면을 따라서는 motion을, 보드 안쪽으로는 force를 동시에 제어한다",
+            "hybrid motion–force control for whiteboard erasing: motion is controlled along the board and force into the board, at the same time",
+            "화이트보드 지우기로 본 hybrid motion–force control: 보드 면을 따라서는 motion을, 보드 안쪽으로는 force를 동시에 제어한다",
         )}
         tight
         bodyClassName="w-fit"

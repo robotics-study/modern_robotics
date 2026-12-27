@@ -17,7 +17,7 @@ const Chapter3 = () => {
                     Chapter 2 showed that a rigid body needs six numbers. This chapter builds the tools for
                     working with them. We attach a frame to the body and represent its configuration as a{" "}
                     <InlineMath math='4 \times 4'/> matrix. This <em>implicit</em> representation has more
-                    numbers than DOF but no singularities. The same matrices represent configurations, change
+                    numbers than DoF but no singularities. The same matrices represent configurations, change
                     reference frames, and displace bodies. The C-space is curved, but velocities are vectors in{" "}
                     <InlineMath math='\mathbb{R}^6'/>: angular and linear velocity form a <strong>twist</strong>, and
                     moment and force form a <strong>wrench</strong>. We will also see that every rigid-body motion
@@ -25,9 +25,9 @@ const Chapter3 = () => {
                 </p>}
                 ko={<p>
                     2장에서 강체를 나타내려면 수 여섯 개가 필요하다는 것을 보았다. 이 장에서는 그 수들을 다루는 도구를
-                    만든다. 물체에 프레임을 붙이고 그 configuration을 <InlineMath math='4 \times 4'/> 행렬로
-                    나타낸다. 자유도보다 수가 많지만 특이점이 없는 <em>암시적</em> 표현이다. 이 행렬로
-                    configuration을 표현하고, 기준 프레임을 바꾸고, 강체를 이동시킨다.
+                    소개한다. 물체에 frame을 붙이고 그 configuration을 <InlineMath math='4 \times 4'/> 행렬로
+                    나타낸다. DoF보다 수가 많지만 singularity가 없는 <em>implicit</em> 표현이다. 이 행렬로
+                    configuration을 표현하고, reference frame을 바꾸고, 강체를 이동시킨다.
                     C-space는 굽어 있지만 속도는 <InlineMath math='\mathbb{R}^6'/>의 벡터로 나타낼 수 있다.
                     각속도와 선속도를 묶은 것이 <strong>twist</strong>, 모멘트와 힘을 묶은 것이 <strong>wrench</strong>다. 모든
                     강체 운동이 <strong>screw motion</strong>이라는 것도 보게 된다. 이후의 모든 장은 이 기하를 바탕으로 한다.
@@ -42,7 +42,7 @@ const Chapter3 = () => {
                     its origin <InlineMath math='p'/> plus the directions of its axes, packaged as columns:
                 </p>}
                 ko={<p>
-                    평면에서 시작하자. 고정 프레임 <InlineMath math='\{s\}'/>를 두고 물체에 프레임{" "}
+                    먼저 평면을 다룬다. fixed frame <InlineMath math='\{s\}'/>를 두고 물체에 frame{" "}
                     <InlineMath math='\{b\}'/>를 붙인다. <InlineMath math='\{b\}'/>의 configuration은 원점{" "}
                     <InlineMath math='p'/>와 축의 방향들이다. 축들을 열로 묶으면 다음과 같다:
                 </p>}
@@ -53,7 +53,7 @@ const Chapter3 = () => {
             </div>
             <T
                 en={<p>
-                    There are four numbers and three constraints (unit columns, orthogonality), so one DOF remains,
+                    There are four numbers and three constraints (unit columns, orthogonality), so one DoF remains,
                     parametrized by <InlineMath math='\theta'/>. This is our first <strong>rotation matrix</strong>. The pair{" "}
                     <InlineMath math='(P, p)'/> serves three purposes: it <em>represents</em>{" "}
                     <InlineMath math='\{b\}'/> in <InlineMath math='\{s\}'/>; it <em>changes reference
@@ -66,10 +66,10 @@ const Chapter3 = () => {
                     spatial version comes later in this chapter.
                 </p>}
                 ko={<p>
-                    수 넷에 제약이 셋(단위 열, 직교)이므로 자유도는 하나이고, <InlineMath math='\theta'/>로 나타낸다. 이것이 처음 만나는{" "}
+                    수 넷에 제약이 셋(단위 열, 직교)이므로 DoF는 하나이고, <InlineMath math='\theta'/>로 나타낸다. 이것이 처음 만나는{" "}
                     <strong>회전 행렬</strong>이다. 쌍 <InlineMath math='(P, p)'/>의 용도는 세 가지다.{" "}
-                    <InlineMath math='\{s\}'/>에서 본 <InlineMath math='\{b\}'/>를 <em>표현</em>하고, <em>기준
-                    프레임을 바꾸며</em>(<InlineMath math='R = PQ,\; r = Pq + p'/>가 <InlineMath math='\{b\}'/>{" "}
+                    <InlineMath math='\{s\}'/>에서 본 <InlineMath math='\{b\}'/>를 <em>표현</em>하고, <em>reference
+                    frame을 바꾸며</em>(<InlineMath math='R = PQ,\; r = Pq + p'/>가 <InlineMath math='\{b\}'/>{" "}
                     표현을 <InlineMath math='\{s\}'/> 표현으로 바꾼다), 강체를 <em>이동</em>시킨다
                     (<InlineMath math="R' = PR,\; r' = Pr + p"/>). 순수 병진을 빼면
                     이런 평면 이동은 모두 어떤 고정점 <InlineMath math='s'/> 둘레로 각 <InlineMath math='\beta'/>만큼 한 번 회전한 것과 같다.
@@ -91,7 +91,7 @@ const Chapter3 = () => {
                     공간에서는 <InlineMath math='R = [\hat{\mathrm{x}}_b \; \hat{\mathrm{y}}_b \;
                     \hat{\mathrm{z}}_b] \in \mathbb{R}^{3\times 3}'/>이 필요하다. 각
                     열은 단위 벡터이고(방정식 3개) 열들은 서로 직교한다(방정식 3개). 수 아홉 개에 제약이 여섯 개이며, 이를
-                    묶어 쓰면 <InlineMath math='R^T R = I'/>다. 이것만으로는 왼손 프레임도 허용된다. 행렬식을
+                    묶어 쓰면 <InlineMath math='R^T R = I'/>다. 이것만으로는 왼손 frame도 허용된다. 행렬식을
                     취하면 <InlineMath math='\det R = \pm 1'/>이 나오는데, 오른손 조건{" "}
                     (<InlineMath math='\hat{\mathrm{x}}_b \times \hat{\mathrm{y}}_b = \hat{\mathrm{z}}_b'/>)이{" "}
                     <InlineMath math='\det R = +1'/>을 고른다. 따라서 다음과 같이 정의한다:
@@ -102,7 +102,7 @@ const Chapter3 = () => {
                     the group of rotation matrices, is the set of all <InlineMath math='3 \times 3'/> real
                     matrices <InlineMath math='R'/> satisfying
                 </p>}
-                ko={<p><strong>정의</strong> : 특수 직교군 <InlineMath math='SO(3)'/>, 곧 회전 행렬의 군은
+                ko={<p><strong>정의</strong> : special orthogonal group <InlineMath math='SO(3)'/>, 곧 회전 행렬의 group은
                     다음을 만족하는 모든 <InlineMath math='3 \times 3'/> 실수 행렬 <InlineMath math='R'/>의
                     집합이다
                 </p>}
@@ -118,8 +118,8 @@ const Chapter3 = () => {
                     lengths: <InlineMath math='\|Rx\|^2 = x^TR^TRx = \|x\|^2'/>.
                 </p>}
                 ko={<p>
-                    <strong>군의 성질</strong>은 모두 한 줄로 확인할 수 있다. <InlineMath math='R^TR = I'/>에서 역행렬은{" "}
-                    <InlineMath math='R^{-1} = R^T \in SO(3)'/>이다. 회전 행렬끼리 곱한 결과도 군에
+                    <strong>Group의 성질</strong>은 모두 한 줄로 확인할 수 있다. <InlineMath math='R^TR = I'/>에서 역행렬은{" "}
+                    <InlineMath math='R^{-1} = R^T \in SO(3)'/>이다. 회전 행렬끼리 곱한 결과도 group에
                     속한다(<InlineMath math='(R_1R_2)^T R_1 R_2 = R_2^T R_2 = I'/>,{" "}
                     <InlineMath math='\det R_1 R_2 = 1'/>). 곱셈에는 결합 법칙이 성립하지만 <em>교환 법칙은 성립하지 않는다</em>{" "}
                     (<InlineMath math='SO(2)'/>는 예외). 그리고 회전은 길이를 보존한다:{" "}
@@ -137,9 +137,9 @@ const Chapter3 = () => {
                 </p>}
                 ko={<p>
                     <InlineMath math='(P, p)'/>처럼 회전 행렬의 <strong>용도도 세 가지</strong>다. 방향을
-                    표현하고(<InlineMath math='R_{sb}'/>), <strong>아래첨자 소거 규칙</strong>{" "}
-                    <InlineMath math='R_{ab}R_{bc} = R_{ac},\; R_{ab}\,p_b = p_a'/>에 따라 기준 프레임을 바꾸고,
-                    벡터나 프레임을 회전시킨다. 연산자로 볼 때{" "}
+                    표현하고(<InlineMath math='R_{sb}'/>), <strong>subscript cancellation rule</strong>{" "}
+                    <InlineMath math='R_{ab}R_{bc} = R_{ac},\; R_{ab}\,p_b = p_a'/>에 따라 reference frame을 바꾸고,
+                    벡터나 frame을 회전시킨다. 연산자로 볼 때{" "}
                     <InlineMath math='R = \operatorname{Rot}(\hat\omega, \theta)'/>는 축{" "}
                     <InlineMath math='\hat\omega'/> 둘레로 <InlineMath math='\theta'/>만큼 돌린다. 예를 들면
                 </p>}
@@ -157,10 +157,10 @@ const Chapter3 = () => {
                     the <strong>body frame</strong>. Sweep θ below and compare the two results:
                 </p>}
                 ko={<p>
-                    이때 축을 어느 프레임에서 읽는지는 곱하는 순서에 달려 있다. 앞에 곱한 <InlineMath math='RR_{sb}'/>는{" "}
-                    <InlineMath math='\hat\omega'/>를 <strong>고정 프레임</strong>에서 읽어{" "}
+                    이때 축을 어느 frame에서 읽는지는 곱하는 순서에 달려 있다. 앞에 곱한 <InlineMath math='RR_{sb}'/>는{" "}
+                    <InlineMath math='\hat\omega'/>를 <strong>fixed frame</strong>에서 읽어{" "}
                     <InlineMath math='\{b\}'/>를 돌린다. 뒤에 곱한 <InlineMath math='R_{sb}R'/>은 같은 수치의
-                    축을 <strong>물체 프레임</strong>에서 읽어 돌린다. 아래에서 θ를 바꿔 가며 두 결과를 비교해 보자:
+                    축을 <strong>body frame</strong>에서 읽어 돌린다. 아래에서 θ를 바꾸면 두 결과를 비교할 수 있다:
                 </p>}
             />
             <FixedVsBodyRotation/>
@@ -168,7 +168,7 @@ const Chapter3 = () => {
                 en={<p><strong>Skew-symmetric matrices</strong> : for{" "}
                     <InlineMath math='x = (x_1, x_2, x_3)'/> define
                 </p>}
-                ko={<p><strong>반대칭 행렬</strong> : <InlineMath math='x = (x_1, x_2, x_3)'/>에 대해 다음과
+                ko={<p><strong>Skew-symmetric 행렬</strong> : <InlineMath math='x = (x_1, x_2, x_3)'/>에 대해 다음과
                     같이 정의한다
                 </p>}
             />
@@ -224,7 +224,7 @@ const Chapter3 = () => {
                 ko={<p>
                     <InlineMath math='\omega = \hat\omega\dot\theta'/>로 쓰고,{" "}
                     <InlineMath math='\dot{\hat{x}} = \omega \times \hat{x}'/>를 <InlineMath math='R'/>의 세
-                    열 <InlineMath math='r_i'/> (<InlineMath math='\{s\}'/>로 표현한 물체 축들)에 적용하자. 세
+                    열 <InlineMath math='r_i'/> (<InlineMath math='\{s\}'/>로 표현한 물체 축들)에 적용한다. 세
                     열의 방정식을 모으면 행렬 방정식 하나가 되고, 괄호 표기를 쓰면 외적이 행렬 곱으로 바뀐다:
                 </p>}
             />
@@ -246,7 +246,7 @@ const Chapter3 = () => {
                     <InlineMath math='R[\omega]R^T = [R\omega]'/>:
                 </p>}
                 ko={<p>
-                    물체 프레임에서 표현하려면 <InlineMath math='R'/>을 <InlineMath math='R_{sb}'/>로 쓰고 아래첨자를
+                    body frame에서 표현하려면 <InlineMath math='R'/>을 <InlineMath math='R_{sb}'/>로 쓰고 아래첨자를
                     소거한다. 그러면 <InlineMath math='\omega_b = R_{sb}^{-1}\omega_s = R^T\omega_s'/>가 되고,{" "}
                     <InlineMath math='R[\omega]R^T = [R\omega]'/>를 적용하면 다음을 얻는다:
                 </p>}
@@ -266,8 +266,8 @@ const Chapter3 = () => {
                 ko={<p>
                     <InlineMath math='\dot RR^{-1} = [\omega_s]'/>와{" "}
                     <InlineMath math='R^{-1}\dot R = [\omega_b]'/>는 서로 대칭이다. <InlineMath math='\omega_b'/>를
-                    움직이는 프레임에 대한 상대 각속도로 오해하기 쉽다. 실제로는 같은 각속도{" "}
-                    <InlineMath math='\mathrm{w}'/>를, 그 순간 물체 프레임과 겹쳐 있는 정지 프레임에서 표현한
+                    움직이는 frame에 대한 상대 각속도로 오해하기 쉽다. 실제로는 같은 각속도{" "}
+                    <InlineMath math='\mathrm{w}'/>를, 그 순간 body frame과 겹쳐 있는 정지 frame에서 표현한
                     값이다.
                 </p>}
             />
@@ -299,7 +299,7 @@ const Chapter3 = () => {
                     <InlineMath math='x(t) = e^{at}x_0'/>; for the matrix version we <em>define</em>
                 </p>}
                 ko={<p>
-                    이름에 "exponential"이 붙은 이유를 보자. 벡터 <InlineMath math='p'/>를 <InlineMath math='\hat\omega'/> 둘레로
+                    이름에 "exponential"이 붙은 이유는 다음과 같다. 벡터 <InlineMath math='p'/>를 <InlineMath math='\hat\omega'/> 둘레로
                     1 rad/s로 돌리면 끝점이 원을 그리고, 그 속도는{" "}
                     <InlineMath math='\dot p = \hat\omega \times p = [\hat\omega]\,p'/>이다. 이것은 <em>선형</em>{" "}
                     미분방정식이다. 스칼라 방정식 <InlineMath math='\dot x = ax'/>의 해가{" "}
@@ -338,7 +338,7 @@ const Chapter3 = () => {
                 ko={<p>
                     괄호 안의 두 급수는 각각 <InlineMath math='\sin\theta'/>와{" "}
                     <InlineMath math='1 - \cos\theta'/>다. 따라서 무한 급수가{" "}
-                    <strong>Rodrigues 공식</strong>으로 정리된다:
+                    <strong>Rodrigues' formula</strong>로 정리된다:
                 </p>}
             />
             <BlockMath math='R = e^{[\hat{\omega}]\theta} = I + \sin\theta\,[\hat\omega] + (1 - \cos\theta)\,[\hat\omega]^2 \in SO(3)'/>
@@ -350,8 +350,8 @@ const Chapter3 = () => {
                 </p>}
                 ko={<p>
                     슬라이더로 고정축 <InlineMath math='\hat{\omega}'/>(주황) 둘레의 각{" "}
-                    <InlineMath math='\theta'/>를 바꿔 보자. Rodrigues 공식으로 실시간 계산한{" "}
-                    <InlineMath math='R'/>의 아홉 성분이 프레임과 함께 변한다.
+                    <InlineMath math='\theta'/>를 바꿀 수 있다. Rodrigues' formula로 실시간 계산한{" "}
+                    <InlineMath math='R'/>의 아홉 성분이 frame과 함께 변한다.
                 </p>}
             />
             <ExponentialRotation/>
@@ -367,7 +367,7 @@ const Chapter3 = () => {
                 </p>}
                 ko={<p>
                     <strong>Matrix logarithm</strong>은 그 역문제로, <InlineMath math='R'/>이 주어졌을 때{" "}
-                    <InlineMath math='\hat\omega\theta'/>를 구한다. Rodrigues 공식에서 그 전치를 빼면{" "}
+                    <InlineMath math='\hat\omega\theta'/>를 구한다. Rodrigues' formula에서 그 전치를 빼면{" "}
                     <InlineMath math='I'/>와 <InlineMath math='[\hat\omega]^2'/> 항은 대칭이라 소거되고{" "}
                     <InlineMath math='R - R^T = 2\sin\theta\,[\hat\omega]'/>만 남는다. trace를 취하면{" "}
                     <InlineMath math='\operatorname{tr} R = 1 + 2\cos\theta'/>다. 여기서{" "}
@@ -415,12 +415,12 @@ const Chapter3 = () => {
                     <InlineMath math='R'/> itself.
                 </p>}
                 ko={<p>
-                    로그의 결과는 항상 <InlineMath math='\|\hat\omega\theta\| \le \pi'/>이므로{" "}
+                    Matrix logarithm의 결과는 항상 <InlineMath math='\|\hat\omega\theta\| \le \pi'/>이므로{" "}
                     <InlineMath math='SO(3)'/>를 <strong>반지름 <InlineMath math='\pi'/>인 속이 찬 공</strong>으로
                     그릴 수 있다. 공 안의 점 <InlineMath math='r'/>은 축 <InlineMath math='r/\|r\|'/> 둘레로{" "}
                     <InlineMath math='\|r\|'/>만큼 도는 회전이다. 표면에서 서로 마주 보는 두 점은 <em>같은</em> 회전을 나타내며, 위에서
-                    본 <InlineMath math='\theta = \pi'/>의 모호성에 해당한다. 오일러 각을 포함해 파라미터 세 개로 된 표현에는
-                    항상 이런 특이점이 있다. 그래서 여기서는 <InlineMath math='R'/> 자체로 계산한다.
+                    본 <InlineMath math='\theta = \pi'/>의 모호성에 해당한다. Euler angle을 포함해 파라미터 세 개로 된 표현에는
+                    항상 이런 singularity가 있다. 그래서 여기서는 <InlineMath math='R'/> 자체로 계산한다.
                 </p>}
             />
 
@@ -431,8 +431,8 @@ const Chapter3 = () => {
                         math='\mathbb{R}^3'/>, is the set of all <InlineMath math='4 \times 4'/> real matrices <InlineMath
                         math='T'/> of the form
                 </p>}
-                ko={<p><strong>정의</strong> : 특수 유클리드군 <InlineMath math='SE(3)'/>는 <InlineMath
-                        math='\mathbb{R}^3'/> 에서의 Rigid-Body Motion 또는 Homogeneous Transformation 행렬의 군이라고도 하며, 다음 형태의 모든{" "}
+                ko={<p><strong>정의</strong> : special Euclidean group <InlineMath math='SE(3)'/>는 <InlineMath
+                        math='\mathbb{R}^3'/> 에서의 Rigid-Body Motion 또는 Homogeneous Transformation 행렬의 group이라고도 하며, 다음 형태의 모든{" "}
                     <InlineMath math='4 \times 4'/> 실수 행렬 <InlineMath
                         math='T'/>의 집합이다
                 </p>}
@@ -445,7 +445,7 @@ const Chapter3 = () => {
                     and a single <InlineMath math='T'/> captures both. Drag to orbit.
                 </p>}
                 ko={<p>
-                    아래 그림의 물체 프레임은 강체처럼 움직인다. 매 순간 위치{" "}
+                    아래 그림의 body frame은 강체처럼 움직인다. 매 순간 위치{" "}
                     <InlineMath math='p'/>(원점에서 나온 보라색 벡터)와 방향 <InlineMath math='R'/>이 있고,
                     행렬 <InlineMath math='T'/> 하나가 둘을 모두 담는다. 드래그하면 시점이 돌아간다.
                 </p>}
@@ -461,7 +461,7 @@ const Chapter3 = () => {
                 ko={<p>
                     마지막 행이 있으면 행렬 곱 한 번으로 회전과 병진을 함께 적용할 수 있다. 점에 1을 덧붙여{" "}
                     <InlineMath math='\tilde{x} = (x, 1)'/>로 만들면{" "}
-                    <InlineMath math='T\tilde{x} = (Rx + p,\, 1)'/>이 된다. 이런 <strong>동차 좌표</strong>를 쓰면 합성과 역변환도
+                    <InlineMath math='T\tilde{x} = (Rx + p,\, 1)'/>이 된다. 이런 <strong>homogeneous coordinates</strong>를 쓰면 합성과 역변환도
                     행렬 연산으로 처리할 수 있다:
                 </p>}
             />
@@ -477,10 +477,10 @@ const Chapter3 = () => {
                 </p>}
                 ko={<p>
                     <InlineMath math='T'/>는 거리와 각을 보존한다. "강체"라는 말의 뜻이 그것이다.{" "}
-                    <InlineMath math='R'/>과 마찬가지로 <strong>세 가지 용도</strong>(표현, 프레임 변경, 이동)가
+                    <InlineMath math='R'/>과 마찬가지로 <strong>세 가지 용도</strong>(표현, frame 변경, 이동)가
                     있다. 이동 연산자{" "}
                     <InlineMath math='T = \operatorname{Trans}(p)\operatorname{Rot}(\hat\omega, \theta)'/>로
-                    쓸 때도 곱하는 순서에 따라 기준이 되는 프레임이 달라진다:
+                    쓸 때도 곱하는 순서에 따라 기준이 되는 frame이 달라진다:
                 </p>}
             />
             <div className="overflow-x-auto">
@@ -497,7 +497,7 @@ T_{sb}T\;(\text{body frame})'/>
                     the object relative to the hand, chain the transforms and cancel subscripts:
                 </p>}
                 ko={<p>
-                    여러 프레임을 이어 붙이면 실제 문제를 풀 수 있다. 카메라 <InlineMath math='\{d\}'/>가 이동 베이스{" "}
+                    여러 frame을 이어 붙이면 실제 문제를 풀 수 있다. 카메라 <InlineMath math='\{d\}'/>가 mobile base{" "}
                     <InlineMath math='\{b\}'/>와 물체 <InlineMath math='\{e\}'/>를 보고{" "}
                     (<InlineMath math='T_{db}, T_{de}'/>), 손의 자세 <InlineMath math='T_{bc}'/>는 관절각으로 구한다.
                     카메라 자세 <InlineMath math='T_{ad}'/>는 이미 안다. 손에 대한 물체의 자세는 변환을 차례로 곱하고
@@ -517,7 +517,7 @@ T_{sb}T\;(\text{body frame})'/>
                 </p>}
                 ko={<p>
                     회전에서는 <InlineMath math='R^{-1}\dot R'/>이 각속도였다.{" "}
-                    <InlineMath math='T^{-1}\dot T'/>는 무엇일까? 블록끼리 곱해 보자:
+                    <InlineMath math='T^{-1}\dot T'/>는 무엇일까? 블록끼리 곱하면 다음과 같다:
                 </p>}
             />
             <div className="overflow-x-auto">
@@ -536,7 +536,7 @@ T_{sb}T\;(\text{body frame})'/>
                     twist</strong>. The other order gives the <strong>spatial twist</strong>:
                 </p>}
                 ko={<p>
-                    왼쪽 위 블록은 앞에서 본 물체 각속도이고, <InlineMath math='v_b = R^T\dot p'/>는 프레임
+                    왼쪽 위 블록은 앞에서 본 물체 각속도이고, <InlineMath math='v_b = R^T\dot p'/>는 frame
                     원점의 속도를 <InlineMath math='\{b\}'/>로 표현한 것이다. 둘을 쌓은{" "}
                     <InlineMath math='\mathcal{V}_b = (\omega_b, v_b) \in \mathbb{R}^6'/>이{" "}
                     <strong>body twist</strong>다. 곱 순서를 바꾸면 <strong>spatial twist</strong>가 나온다:
@@ -558,7 +558,7 @@ T_{sb}T\;(\text{body frame})'/>
                 </p>}
                 ko={<p>
                     <InlineMath math='v_s'/>는 <InlineMath math='\dot p'/>가{" "}
-                    <em>아니라는</em> 점에 주의하자. 움직이는 물체를 공간 전체를 채울 만큼 키웠다고 상상하면,{" "}
+                    <em>아니라는</em> 점에 주의한다. 움직이는 물체를 공간 전체를 채울 만큼 키웠다고 상상하면,{" "}
                     <InlineMath math='v_s'/>는 <em>지금 <InlineMath math='\{s\}'/> 원점을 지나고 있는 물체
                     점</em>의 속도다. 아래 평면 데모에서 확인할 수 있다. <InlineMath math='\omega \ne 0'/>인 평면 twist는 어떤 중심{" "}
                     <InlineMath math='q'/> 둘레의 순간 회전이고, <InlineMath math='v_s'/>는 원점의 빨간
@@ -577,7 +577,7 @@ T_{sb}T\;(\text{body frame})'/>
                     두 표현 사이에는 conjugation 관계{" "}
                     <InlineMath math='[\mathcal{V}_s] = T[\mathcal{V}_b]T^{-1}'/>가 성립한다. 블록을 전개하고{" "}
                     <InlineMath math='R[\omega]R^T = [R\omega]'/>를 쓰면 결과가{" "}
-                    <InlineMath math='6\times 6'/> 행렬 하나로 정리된다. 이것이 <strong>adjoint 표현</strong>이다:
+                    <InlineMath math='6\times 6'/> 행렬 하나로 정리된다. 이것이 <strong>adjoint representation</strong>이다:
                 </p>}
             />
             <div className="overflow-x-auto">
@@ -596,10 +596,10 @@ T_{sb}T\;(\text{body frame})'/>
                 </p>}
                 ko={<p>
                     <strong>Screw.</strong> <InlineMath math='\omega = \hat\omega\dot\theta'/>처럼 모든
-                    twist는 <strong>screw 축</strong>에 속력을 곱한 것으로 쓸 수 있다:{" "}
-                    <InlineMath math='\mathcal{V} = \mathcal{S}\dot\theta'/>. 기하적으로 screw 축은{" "}
+                    twist는 <strong>screw axis</strong>에 속력을 곱한 것으로 쓸 수 있다:{" "}
+                    <InlineMath math='\mathcal{V} = \mathcal{S}\dot\theta'/>. 기하적으로 screw axis는{" "}
                     <InlineMath math='\{q, \hat s, h\}'/>로 나타낸다. 점 <InlineMath math='q'/>를 지나고 방향이{" "}
-                    <InlineMath math='\hat s'/>인 직선에 피치 <InlineMath math='h'/>(라디안당 전진량)를 더한 것이다. 이 축 둘레를 속력{" "}
+                    <InlineMath math='\hat s'/>인 직선에 pitch <InlineMath math='h'/>(라디안당 전진량)를 더한 것이다. 이 축 둘레를 속력{" "}
                     <InlineMath math='\dot\theta'/>로 돌 때의 twist는 다음과 같다
                 </p>}
             />
@@ -621,7 +621,7 @@ T_{sb}T\;(\text{body frame})'/>
                     <InlineMath math='h = \infty'/>가 되어 불편하다. 그래서 <InlineMath math='\mathcal{S} = (\omega, v)'/>를{" "}
                     <em>정규화된 twist</em>로 정의한다. <InlineMath math='\omega \ne 0'/>이면{" "}
                     <InlineMath math='\|\omega\| = 1'/>로, <InlineMath math='\omega = 0'/>이면{" "}
-                    <InlineMath math='\|v\| = 1'/>로 맞춘다. 아래에서 일정한 twist로 움직이는 물체는 screw 축을 감아 도는
+                    <InlineMath math='\|v\| = 1'/>로 맞춘다. 아래에서 일정한 twist로 움직이는 물체는 screw axis를 감아 도는
                     나선을 그린다:
                 </p>}
             />
@@ -639,10 +639,10 @@ T_{sb}T\;(\text{body frame})'/>
                 </p>}
                 ko={<p>
                     <strong>Rigid-Body Motion의 Exponential Coordinates.</strong>{" "}
-                    <strong>Chasles–Mozzi 정리</strong>에 따르면 모든 강체 이동은 고정된 screw 축 하나를 따르는
+                    <strong>Chasles–Mozzi theorem</strong>에 따르면 모든 강체 이동은 고정된 screw axis 하나를 따르는
                     screw motion이다. 그래서 회전에서 <InlineMath math='\hat\omega\theta'/>가 하던
                     역할을 <InlineMath math='\mathcal{S}\theta \in \mathbb{R}^6'/>이 맡는다.{" "}
-                    <InlineMath math='e^{[\mathcal{S}]\theta}'/>를 급수로 펼치면 회전 블록은 Rodrigues 공식이
+                    <InlineMath math='e^{[\mathcal{S}]\theta}'/>를 급수로 펼치면 회전 블록은 Rodrigues' formula가
                     되고 병진 블록은 <InlineMath math='G(\theta)v'/>가 된다. 여기서도{" "}
                     <InlineMath math='[\omega]^3 = -[\omega]'/>을 써서 급수를 유한한 식으로 정리한다:
                 </p>}
@@ -664,7 +664,7 @@ T_{sb}T\;(\text{body frame})'/>
                 ko={<p>
                     (<InlineMath math='\omega = 0'/>이면 순수 병진 <InlineMath math='T = (I, v\theta)'/>가
                     된다.) Matrix logarithm은 이 과정을 거꾸로 한다. 먼저 <InlineMath math='R'/>의{" "}
-                    <InlineMath math='SO(3)'/> 로그에서 <InlineMath math='\omega, \theta'/>를 얻는다.{" "}
+                    <InlineMath math='SO(3)'/> logarithm에서 <InlineMath math='\omega, \theta'/>를 얻는다.{" "}
                     <InlineMath math='R = I'/>면 순수 병진이므로{" "}
                     <InlineMath math='v = p/\|p\|,\ \theta = \|p\|'/>다. 그다음{" "}
                     <InlineMath math='v = G^{-1}(\theta)\,p'/>를 구한다:
@@ -686,12 +686,12 @@ T_{sb}T\;(\text{body frame})'/>
                     change in heading and the change in position.
                 </p>}
                 ko={<p>
-                    평면에서 예를 들어 보자. 위치 <InlineMath math='(1, 2)'/>, 방향 30°인 <InlineMath math='\{b\}'/>와
+                    평면의 예는 다음과 같다. 위치 <InlineMath math='(1, 2)'/>, 방향 30°인 <InlineMath math='\{b\}'/>와
                     위치 <InlineMath math='(2, 1)'/>, 방향 60°인 <InlineMath math='\{c\}'/>는{" "}
                     <InlineMath math='\theta = 30^\circ'/>,{" "}
                     <InlineMath math='\mathcal{S} = (0, 0, 1,\; 3.37, -3.37, 0)'/>인 screw motion{" "}
                     <InlineMath math='T_{sc} = e^{[\mathcal{S}]\theta}\,T_{sb}'/>로 이어진다. 점{" "}
-                    <InlineMath math='q = (3.37, 3.37)'/>을 지나는 축 둘레의 순수 회전(피치 0)이며, 이 회전 하나로
+                    <InlineMath math='q = (3.37, 3.37)'/>을 지나는 축 둘레의 순수 회전(pitch 0)이며, 이 회전 하나로
                     방향과 위치가 함께 바뀐다.
                 </p>}
             />
@@ -699,8 +699,8 @@ T_{sb}T\;(\text{body frame})'/>
             <T en={<h2>Wrenches</h2>} ko={<h2>Wrench</h2>}/>
             <T
                 en={<p>
-                    Push the handle of a wrench (spanner), and the bolt at the pivot feels both your push and a twist.
-                    The farther from the bolt you push with the same force, the stronger the twist. So a
+                    Push the handle of a wrench (spanner), and both a force and a moment act on the bolt at the pivot.
+                    The farther from the bolt you push with the same force, the larger the moment. So a
                     force <InlineMath math='f'/> alone does not describe its effect on a
                     rigid body; <em>where</em> it acts also matters. Instead of carrying the application
                     point around, we record its turning effect about the frame origin, the{" "}
@@ -712,16 +712,16 @@ T_{sb}T\;(\text{body frame})'/>
                     <InlineMath math='d'/> the distance from the origin to that line. Try it:
                 </p>}
                 ko={<p>
-                    스패너 손잡이를 밀면 볼트에는 미는 힘과 비틀림이 함께 걸린다. 같은 힘이라도
-                    볼트에서 먼 곳을 밀수록 비틀림이 세진다. 즉 힘 <InlineMath math='f'/>만으로는
+                    스패너 손잡이를 밀면 볼트에는 미는 힘과 모멘트가 함께 걸린다. 같은 힘이라도
+                    볼트에서 먼 곳을 밀수록 모멘트가 커진다. 즉 힘 <InlineMath math='f'/>만으로는
                     강체에 미치는 효과를 다 나타낼 수 없고, <em>어디에</em> 작용하는지도 알아야 한다. 이때 작용점을 직접
                     적는 대신 원점에 대한 회전 효과인 <strong>모멘트</strong>{" "}
                     <InlineMath math='m = r \times f'/>를 쓴다. 모멘트와 힘을 묶은 것이 <strong>wrench</strong>{" "}
                     <InlineMath math='\mathcal{F} = (m, f) \in \mathbb{R}^6'/>이다. 강체에 미치는 효과는 이 둘로 모두
-                    나타난다. 작용점을 힘의 <em>작용선</em>을 따라 옮겨도{" "}
+                    나타난다. 작용점을 힘의 <em>line of action</em>을 따라 옮겨도{" "}
                     <InlineMath math='f'/>와 <InlineMath math='m'/>은 변하지 않는다. 크기는{" "}
-                    <InlineMath math='|m| = |f| \cdot d'/>이고, <InlineMath math='d'/>는 원점에서 작용선까지의
-                    거리다. 직접 해 보자:
+                    <InlineMath math='|m| = |f| \cdot d'/>이고, <InlineMath math='d'/>는 원점에서 line of action까지의
+                    거리다. 아래 그림에서 확인할 수 있다:
                 </p>}
             />
             <WrenchIntuition/>
@@ -732,8 +732,8 @@ T_{sb}T\;(\text{body frame})'/>
                     turning a screwdriver between your fingertips.
                 </p>}
                 ko={<p>
-                    같은 프레임에서 표현한 wrench끼리는 그대로 더할 수 있다. <InlineMath math='f = 0'/>인 wrench는{" "}
-                    <em>순수 모멘트</em>다. 손끝으로 드라이버를 돌릴 때처럼 알짜힘 없이 비틀기만 한다.
+                    같은 frame에서 표현한 wrench끼리는 그대로 더할 수 있다. <InlineMath math='f = 0'/>인 wrench는{" "}
+                    <em>pure moment</em>다. 손끝으로 드라이버를 돌릴 때처럼 알짜힘 없이 모멘트만 작용한다.
                 </p>}
             />
             <T
@@ -744,8 +744,8 @@ T_{sb}T\;(\text{body frame})'/>
                     <InlineMath math='\mathcal{V}_a = [\mathrm{Ad}_{T_{ab}}]\mathcal{V}_b'/>:
                 </p>}
                 ko={<p>
-                    wrench의 프레임을 바꾸는 식은 <strong>일률(power)이 프레임과
-                    무관하다</strong>는 사실에서 나온다. 좌표를 바꾼다고 에너지가 생기지는 않기 때문이다. 일률은{" "}
+                    wrench의 frame을 바꾸는 식은 <strong>power가 frame과
+                    무관하다</strong>는 사실에서 나온다. 좌표를 바꾼다고 에너지가 생기지는 않기 때문이다. power는{" "}
                     <InlineMath math='\mathcal{V}^T\mathcal{F}'/>이므로,{" "}
                     <InlineMath math='\mathcal{V}_a = [\mathrm{Ad}_{T_{ab}}]\mathcal{V}_b'/>를 대입하면:
                 </p>}
@@ -770,15 +770,15 @@ T_{sb}T\;(\text{body frame})'/>
                     each moved into the sensor frame by <InlineMath math='[\mathrm{Ad}]^T'/>:
                 </p>}
                 ko={<p>
-                    아래첨자의 방향에 주의하자. twist를 <InlineMath math='\{b\}'/>에서{" "}
+                    아래첨자의 방향에 주의한다. twist를 <InlineMath math='\{b\}'/>에서{" "}
                     <InlineMath math='\{a\}'/>로 보내는 adjoint의 <em>전치</em>가 wrench는 반대 방향으로
-                    보낸다. 아령을 가슴에 붙여 들 때와 팔을 쭉 뻗어 들
-                    때를 비교해 보자. 아령의 무게는 같은데(같은 <InlineMath math='f'/>) 팔을 뻗으면 어깨가 훨씬 힘들다.{" "}
-                    <em>모멘트</em>가 거리에 따라 커지기 때문이다. 로봇 손목의 힘–토크 센서에서도 같은 일이
-                    일어난다. 아래에서는 센서 <InlineMath math='\{f\}'/>가 손과 사과를 들고 있다.{" "}
+                    보낸다. 아령을 가슴에 붙여 들 때와 팔을 쭉
+                    뻗어 들 때를 비교하면, 아령의 무게는 같은데(같은 <InlineMath math='f'/>) 팔을 뻗으면 어깨가 훨씬 힘들다.{" "}
+                    <em>모멘트</em>가 거리에 따라 커지기 때문이다. 로봇 손목의 force–torque
+                    sensor에서도 마찬가지다. 아래에서는 센서 <InlineMath math='\{f\}'/>가 손과 사과를 들고 있다.{" "}
                     <InlineMath math='L_2'/>를 늘리면 힘 막대는 그대로이고 모멘트 막대만
                     커진다. 센서가 읽는 값은 각 중력 wrench를 <InlineMath math='[\mathrm{Ad}]^T'/>로 센서
-                    프레임에 옮겨 더한 것이다:
+                    frame에 옮겨 더한 것이다:
                 </p>}
             />
             <WrenchBalance/>

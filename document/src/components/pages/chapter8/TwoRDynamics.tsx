@@ -8,12 +8,12 @@ import {useCanvasColors} from "../../../libs/useTheme";
 import {useTr} from "../../../libs/i18n";
 import {coriolis2R, gravity2R, massMatrix2R, TWO_R} from "./twoRModel";
 
-// 2R 팔의 순방향 동역학 실시간 시뮬레이터(이 장의 대표 그림). 책의 점질량 모델을 그대로 쓴다:
+// 2R 팔의 forward dynamics 실시간 시뮬레이터(이 장의 대표 그림). 책의 점질량 모델을 그대로 쓴다:
 // τ = M(θ)θ̈ + c(θ,θ̇) + g(θ) 를 θ̈ = M⁻¹(τ − c − g) 로 풀어 준-암시적(symplectic) Euler 로 적분한다.
-// τ=0·중력 on 이면 double pendulum — 에너지는 보존되지만 카오스적이라 초기조건에 민감하다.
+// τ=0·중력 on 이면 double pendulum — 에너지는 보존되지만 chaotic이라 초기조건에 민감하다.
 const {l1: L1, l2: L2, m1: M1, m2: M2, g: G} = TWO_R;
 const RESOLUTION = 0.02;
-// 물리를 프레임률과 분리한다: 고정 서브스텝으로 적분하고 프레임 dt 를 클램프해 spiral-of-death 를 막는다.
+// 물리를 frame rate와 분리한다: 고정 서브스텝으로 적분하고 프레임 dt 를 클램프해 spiral-of-death 를 막는다.
 const SUB_DT = 0.004;
 const MAX_FRAME_DT = 0.05;
 const MAX_SUBSTEPS = 400;
@@ -21,7 +21,7 @@ const TRAIL_MAX = 90;
 // 초기 자세: 수직에서 약간 벗어나 있어 중력만으로도 흔들리기 시작한다.
 const INIT_THETA: [number, number] = [Math.PI / 2 + 0.4, 0.3];
 
-// 중력항: 중력이 꺼져 있으면 0. (동역학 항 자체는 공용 twoRModel 의 것을 쓴다.)
+// 중력항: 중력이 꺼져 있으면 0. (dynamics 항 자체는 공용 twoRModel 의 것을 쓴다.)
 const gravityVec = (t1: number, t2: number, on: boolean): [number, number] =>
     on ? gravity2R(t1, t2) : [0, 0];
 
@@ -93,7 +93,7 @@ const TwoRScene = ({width, height}: SceneProps) => {
         const th = thetaRef.current;
         const dq = dotRef.current;
         const {tau: uTau, gravity: gOn, gravComp: comp} = ctrlRef.current;
-        // 중력 보상: τ = g(θ) 를 더하면 중력이 상쇄되어 팔이 무중력처럼 뜬다.
+        // gravity compensation: τ = g(θ) 를 더하면 중력이 상쇄되어 팔이 무중력처럼 뜬다.
         let t1 = uTau[0], t2 = uTau[1];
         if (gOn && comp) {
             const [g1, g2] = gravityVec(th[0], th[1], true);
@@ -171,7 +171,7 @@ const TwoRScene = ({width, height}: SceneProps) => {
     });
     const massRadius = (m: number) => 5 + Math.sqrt(m) * 5;
     const totalE = energy(render.theta, render.dot, gravity);
-    // 현재 순간의 관절가속도: 관성 결합을 수치로 보여준다 (τ₂=0 인데 θ̈₂≠0 등).
+    // 현재 순간의 관절가속도: inertial coupling을 수치로 보여준다 (τ₂=0 인데 θ̈₂≠0 등).
     const [aNow1, aNow2] = (() => {
         let t1 = tau[0], t2 = tau[1];
         if (gravity && gravComp) {
@@ -217,11 +217,11 @@ const TwoRScene = ({width, height}: SceneProps) => {
                 <div className="flex items-center justify-center gap-1.5 flex-wrap">
                     <button type="button" onClick={() => preset([0, 0], true, false)}
                             className="px-2 py-0.5 rounded border border-border hover:bg-surface">
-                        {t("① drop it (double pendulum)", "① 놓아 보기 (이중 진자)")}
+                        {t("① release from rest (double pendulum)", "① 정지 상태에서 놓기 (double pendulum)")}
                     </button>
                     <button type="button" onClick={() => preset([0, 0], true, true)}
                             className="px-2 py-0.5 rounded border border-border hover:bg-surface">
-                        {t("② gravity comp. (floats)", "② 중력 보상 (뜬다)")}
+                        {t("② gravity compensation", "② gravity compensation")}
                     </button>
                     <button type="button" onClick={() => preset([5, 0], true, true)}
                             className="px-2 py-0.5 rounded border border-border hover:bg-surface">
@@ -248,7 +248,7 @@ const TwoRScene = ({width, height}: SceneProps) => {
                         <input type="checkbox" checked={gravComp} disabled={!gravity}
                                onChange={(e) => setGravComp(e.target.checked)}
                                className="accent-[var(--accent)]"/>
-                        <span>{t("grav. comp.", "중력 보상")}</span>
+                        <span>{t("grav. comp.", "gravity compensation")}</span>
                     </label>
                 </div>
                 {[0, 1].map((i) => (
@@ -277,7 +277,7 @@ const TwoRScene = ({width, height}: SceneProps) => {
                 {tau[0] !== 0 && tau[1] === 0 && Math.abs(aNow2) > 0.05 && (
                     <div className="text-center font-semibold" style={{color: "var(--accent)"}}>
                         {t("coupling: τ₂ = 0, yet θ̈₂ ≠ 0 (because of the off-diagonal M₁₂)",
-                            "결합: τ₂ = 0인데 θ̈₂ ≠ 0 (비대각 항 M₁₂ 때문)")}
+                            "coupling: τ₂ = 0인데 θ̈₂ ≠ 0 (off-diagonal 항 M₁₂ 때문)")}
                     </div>
                 )}
             </div>
@@ -288,7 +288,7 @@ const TwoRScene = ({width, height}: SceneProps) => {
 const TwoRDynamics = () => {
     const t = useTr();
     return <CanvasFigure
-        label={t("forward dynamics · a 2R arm as a double pendulum", "Forward Dynamics · 이중 진자처럼 움직이는 2R 팔")}
+        label={t("forward dynamics · a 2R arm as a double pendulum", "Forward Dynamics · double pendulum으로 움직이는 2R 팔")}
         tight
         bodyClassName="w-fit"
         className="w-full"

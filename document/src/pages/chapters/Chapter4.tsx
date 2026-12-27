@@ -5,7 +5,7 @@ import UrdfRobot from "../../components/pages/chapter4/UrdfRobot";
 import Ur5Urdf from "../../components/pages/chapter4/Ur5Urdf";
 import {T} from "../../libs/i18n";
 
-// 책 예제의 screw 축 표들. KaTeX 인라인로 렌더하기엔 표가 잦아 공용 표 컴포넌트로 정리한다.
+// 책 예제의 screw axis 표들. KaTeX 인라인로 렌더하기엔 표가 잦아 공용 표 컴포넌트로 정리한다.
 const ScrewTable = ({rows, axis}: {rows: Array<[string, string, string]>; axis?: string}) => (
     <div className="overflow-x-auto">
         <table className="table-center text-sm">
@@ -40,7 +40,7 @@ const Chapter4 = () => {
                     joint values.
                 </p>}
                 ko={<p><strong>정의</strong> : 로봇의 Forward Kinematics는 관절 좌표{" "}
-                    <InlineMath math='\theta'/> 로부터 end-effector 프레임의 위치와 방향을 계산하는 것이다. Open Chain에서는
+                    <InlineMath math='\theta'/> 로부터 end-effector frame의 위치와 방향을 계산하는 것이다. Open Chain에서는
                     end-effector 자세가 관절 값에 의해 유일하게 결정된다.
                 </p>}
             />
@@ -67,7 +67,7 @@ const Chapter4 = () => {
                     orientation <InlineMath math='\phi'/> are computed from the joint values by forward kinematics.
                 </p>}
                 ko={<p>
-                    관절 슬라이더 세 개를 움직여 보자. Forward Kinematics는 이렇게 관절 값에서 end-effector 위치{" "}
+                    아래 그림의 슬라이더 세 개로 관절 값을 바꿀 수 있다. Forward Kinematics는 관절 값에서 end-effector 위치{" "}
                     <InlineMath math='(x, y)'/>와 방향 <InlineMath math='\phi'/>를 계산한다.
                 </p>}
             />
@@ -79,7 +79,7 @@ const Chapter4 = () => {
                 </p>}
                 ko={<p>
                     공간 체인에서는 삼각법만으로 풀기가 금방 복잡해지므로 체계적인 방법이 필요하다. 각 링크에
-                    프레임을 붙이고 이웃한 프레임 사이의 변환을 차례로 곱한다:
+                    frame을 붙이고 이웃한 frame 사이의 변환을 차례로 곱한다:
                 </p>}
             />
             <div className="overflow-x-auto">
@@ -98,10 +98,10 @@ const Chapter4 = () => {
                 ko={<p>
                     각 <InlineMath math='T_{i-1,i}'/>는 <InlineMath math='\theta_i'/> 에만 의존하고,{" "}
                     <InlineMath math='T_{34}'/>는 상수다. 이 방식은{" "}
-                    <strong>Denavit–Hartenberg</strong> 표현의 바탕이다. 다만 링크 프레임 <InlineMath math='n'/>개를
+                    <strong>Denavit–Hartenberg</strong> 표현의 바탕이다. 다만 링크 frame <InlineMath math='n'/>개를
                     까다로운 규칙에 맞춰 배치해야 한다.{" "}
-                    <strong>Product of Exponentials(PoE)</strong> 공식은 <em>링크 프레임 없이</em> 같은 결과를
-                    얻는다. 베이스 프레임과 end-effector 프레임, 그리고 관절마다 screw 축 하나만 있으면 된다.
+                    <strong>Product of Exponentials(PoE)</strong> 공식은 <em>링크 frame 없이</em> 같은 결과를
+                    얻는다. base frame과 end-effector frame, 그리고 관절마다 screw axis 하나만 있으면 된다.
                 </p>}
             />
 
@@ -115,11 +115,11 @@ const Chapter4 = () => {
                     joint 3: the end-effector undergoes the screw motion of joint 3's axis,
                 </p>}
                 ko={<p>
-                    PoE 공식에서는 각 관절이 그 바깥쪽의 모든 링크를 <strong>screw 운동</strong>시킨다고
-                    본다. 3R 평면 팔로 공식을 만들어 보자. 홈 자세(모든{" "}
+                    PoE 공식에서는 각 관절이 그 바깥쪽의 모든 링크를 <strong>screw motion</strong>으로
+                    움직인다고 본다. 3R 평면 팔로 공식을 유도한다. home position(모든{" "}
                     <InlineMath math='\theta_i = 0'/>)에서의 end-effector configuration을{" "}
-                    <InlineMath math='M \in SE(3)'/>이라 하자. 관절 1, 2를 0에 고정하고 관절 3만 움직이면
-                    end-effector는 관절 3의 축을 따라 screw 운동을 한다:
+                    <InlineMath math='M \in SE(3)'/>이라 한다. 관절 1, 2를 0에 고정하고 관절 3만 움직이면
+                    end-effector는 관절 3의 축을 따라 screw motion을 한다:
                 </p>}
             />
             <div className="overflow-x-auto">
@@ -133,14 +133,14 @@ const Chapter4 = () => {
                     Chapter 3. Now let joint 2 vary too. It moves links 2 and 3 as one rigid body, so{" "}
                     <InlineMath math='T_{04} = e^{[\mathcal{S}_2]\theta_2}e^{[\mathcal{S}_3]\theta_3}M'/>.
                     Finally joint 1 moves the whole arm. By induction, for any open
-                    chain of <InlineMath math='n'/> one-DOF joints,
+                    chain of <InlineMath math='n'/> one-DoF joints,
                 </p>}
                 ko={<p>
                     여기서 <InlineMath math='v_3 = -\omega_3 \times q_3'/>이고{" "}
                     <InlineMath math='q_3 = (L_1{+}L_2, 0, 0)'/>처럼 축 위의 점을 아무거나 고르면 된다. 3장에서
-                    twist를 구한 방법과 같다. 이제 관절 2도 움직이자. 관절 2는 링크 2와 3을 한 덩어리의 강체로 움직이므로{" "}
+                    twist를 구한 방법과 같다. 다음으로 관절 2도 움직인다. 관절 2는 링크 2와 3을 한 덩어리의 강체로 움직이므로{" "}
                     <InlineMath math='T_{04} = e^{[\mathcal{S}_2]\theta_2}e^{[\mathcal{S}_3]\theta_3}M'/>이다.
-                    마지막으로 관절 1은 팔 전체를 돌린다. 같은 과정을 되풀이하면 1자유도 관절{" "}
+                    마지막으로 관절 1은 팔 전체를 돌린다. 같은 과정을 되풀이하면 1-DoF 관절{" "}
                     <InlineMath math='n'/>개로 된 모든 open chain에 대해 다음 식을 얻는다
                 </p>}
             />
@@ -155,9 +155,9 @@ const Chapter4 = () => {
                     the formula:
                 </p>}
                 ko={<p>
-                    이것이 PoE 공식의 <strong>Space Form</strong>이다. 모든 screw 축은 고정 베이스 프레임으로 표현하며,
-                    홈 자세에서 한 번만 읽으면 된다. 슬라이더로 목표각을 정하고 <strong>▶</strong>를
-                    눌러 보자. 팔이 <InlineMath math='M'/>에서 출발하고, 곱의 인자가 가장 먼 관절부터 하나씩
+                    이것이 PoE 공식의 <strong>Space Form</strong>이다. 모든 screw axis는 fixed base frame으로 표현하며,
+                    home position에서 한 번만 읽으면 된다. 슬라이더로 목표각을 정하고
+                    <strong>▶</strong>를 누르면 팔이 <InlineMath math='M'/>에서 출발하고, 곱의 인자가 가장 먼 관절부터 하나씩
                     (3 → 2 → 1) 적용된다. ⊙는 지금 움직이는 축을 나타내고, 수식에서도
                     해당 인자가 강조된다:
                 </p>}
@@ -180,8 +180,8 @@ const Chapter4 = () => {
                     <li>(c) the joint values <InlineMath math='\theta_1, \dots, \theta_n'/>.</li>
                 </ul>}
                 ko={<ul className="list-disc pl-6 space-y-1">
-                    <li>(a) end-effector의 홈 configuration <InlineMath math='M \in SE(3)'/>;</li>
-                    <li>(b) 베이스 프레임에서의 screw 축 <InlineMath math='\mathcal{S}_1, \dots, \mathcal{S}_n'/>;
+                    <li>(a) end-effector의 home configuration <InlineMath math='M \in SE(3)'/>;</li>
+                    <li>(b) base frame에서의 screw axis <InlineMath math='\mathcal{S}_1, \dots, \mathcal{S}_n'/>;
                     </li>
                     <li>(c) 관절 값 <InlineMath math='\theta_1, \dots, \theta_n'/>.</li>
                 </ul>}
@@ -199,7 +199,7 @@ const Chapter4 = () => {
                     <InlineMath math='v_i = -\omega_i \times q_i'/>이고, <InlineMath math='q_i'/>는 축 위의 임의의
                     점이다. <strong>Prismatic</strong> Joint에 대해서는 <InlineMath math='\omega_i = 0'/>이고{" "}
                     <InlineMath math='v_i'/>는 병진의 단위 방향이다. 예컨대 위의 3R 평면 팔은 모든 축이{" "}
-                    <InlineMath math='\omega_i = (0,0,1)'/>이고 screw 축은 다음과 같다:
+                    <InlineMath math='\omega_i = (0,0,1)'/>이고 screw axis는 다음과 같다:
                 </p>}
             />
             <ScrewTable axis="planar3r" rows={[
@@ -216,7 +216,7 @@ const Chapter4 = () => {
                     <InlineMath math='q_3 = (0, 0, -L_2)'/>:
                 </p>}
                 ko={<p>
-                    공간에서 움직이는 3R 체인도 보자. 첫 축은 수직이고{" "}
+                    공간에서 움직이는 3R 체인은 다음과 같다. 첫 축은 수직이고{" "}
                     (<InlineMath math='\omega_1 = (0,0,1)'/>, 원점 통과), 둘째 축이{" "}
                     <InlineMath math='-\hat{\mathrm{y}}'/> 방향으로 <InlineMath math='q_2 = (L_1, 0, 0)'/>를
                     지나고, 셋째 축이 <InlineMath math='\hat{\mathrm{x}}'/> 방향으로{" "}
@@ -236,10 +236,10 @@ const Chapter4 = () => {
                     factors are <InlineMath math='e^0 = I'/> and only two exponentials are left:
                 </p>}
                 ko={<p>
-                    실제 로봇에도 같은 방법을 쓴다. Universal Robots의 <strong>UR5</strong>를 영 자세에 두면
-                    screw 축 여섯 개와 <InlineMath math='M'/>을 팔의 치수에서 읽을 수 있다.{" "}
+                    실제 로봇에도 같은 방법을 쓴다. Universal Robots의 <strong>UR5</strong>를 zero position에 두면
+                    screw axis 여섯 개와 <InlineMath math='M'/>을 팔의 치수에서 읽을 수 있다.{" "}
                     <InlineMath math='\theta_2 = -\pi/2,\ \theta_5 = \pi/2'/>로 두고 나머지를 0으로 하면, 다른 인자는 모두{" "}
-                    <InlineMath math='e^0 = I'/>가 되어 지수 두 개만 남는다:
+                    <InlineMath math='e^0 = I'/>가 되어 exponential 두 개만 남는다:
                 </p>}
             />
             <div className="overflow-x-auto">
@@ -257,7 +257,7 @@ const Chapter4 = () => {
                 ko={<p>
                     길이 단위는 미터다. PoE는 최소 표현이 아니다. 축을 나타내는 데 수가{" "}
                     <InlineMath math='6n'/>개 필요해 D–H의 <InlineMath math='3n'/>개보다 많다. 대신
-                    프레임 배치 규칙을 외울 필요가 없고, 여기서 구한 screw 축을 5장의 Velocity Kinematics에서도 그대로
+                    frame 배치 규칙을 외울 필요가 없고, 여기서 구한 screw axis를 5장의 Velocity Kinematics에서도 그대로
                     쓴다.
                 </p>}
             />
@@ -272,7 +272,7 @@ const Chapter4 = () => {
                 ko={<p>
                     행렬 항등식 하나 <InlineMath math='e^{M^{-1}PM} = M^{-1}e^{P}M'/>를{" "}
                     <InlineMath math='e^{P}M = M e^{M^{-1}PM}'/>로 고쳐 쓰고 반복해서 적용하면, <InlineMath math='M'/>을 곱의
-                    오른쪽 끝에서 왼쪽 끝으로 지수를 하나씩 넘겨 옮길 수 있다:
+                    오른쪽 끝에서 왼쪽 끝으로 exponential을 하나씩 넘겨 옮길 수 있다:
                 </p>}
             />
             <div className="overflow-x-auto">
@@ -297,27 +297,27 @@ T(\theta) &= e^{[\mathcal{S}_1]\theta_1} \cdots e^{[\mathcal{S}_{n-1}]\theta_{n-
                     position.
                 </p>}
                 ko={<p>
-                    이것이 <strong>Body Form</strong>이다. 같은 관절 축을 홈 자세의 end-effector 프레임에서
+                    이것이 <strong>Body Form</strong>이다. 같은 관절 축을 home position의 end-effector frame에서
                     표현한 것이다. 두 형식은 관절을 적용하는 순서가 다르며, 위 그림의 토글로 비교할 수 있다. Space Form에서는{" "}
-                    <InlineMath math='M'/>이 가장 먼 관절부터 안쪽으로 변환되며, 공간 프레임 축{" "}
+                    <InlineMath math='M'/>이 가장 먼 관절부터 안쪽으로 변환되며, space frame 축{" "}
                     <InlineMath math='\mathcal{S}_i'/>는 자신보다 <em>먼</em> 관절의 영향을 받지 않는다. Body
-                    Form에서는 가장 가까운 관절부터 바깥쪽으로 변환되며, 물체 프레임 축{" "}
+                    Form에서는 가장 가까운 관절부터 바깥쪽으로 변환되며, body frame 축{" "}
                     <InlineMath math='\mathcal{B}_i'/>는 자신보다 <em>가까운</em> 관절의 영향을 받지 않는다. 어느
-                    쪽이든 축은 영 자세에서 한 번만 읽으면 된다.
+                    쪽이든 축은 zero position에서 한 번만 읽으면 된다.
                 </p>}
             />
             <T
                 en={<p>
                     The body form is convenient for arms described from the tool side. Barrett's <strong>WAM</strong>{" "}
                     7R arm is one example. It is <em>redundant</em>: seven joints for a six-dimensional task space leave a
-                    one-dimensional self-motion that can be used for obstacle avoidance. Its body-frame
+                    one-dimensional internal motion that can be used for obstacle avoidance. Its body-frame
                     table is simple. Among joints 2, 4, and 6, the closer an axis is to <InlineMath math='\{b\}'/>, the smaller its{" "}
                     <InlineMath math='v_i'/>:
                 </p>}
                 ko={<p>
                     Body Form은 툴 쪽을 기준으로 팔을 기술할 때 편리하다. Barrett의 <strong>WAM</strong> 7R 팔을
-                    예로 들어 보자. 6차원 task 공간에 관절이 일곱 개인 <em>redundant</em> 팔이라, 장애물 회피에 쓸 수 있는
-                    1차원 self-motion이 남는다. 이 팔의 body 프레임 표는 간단하다. 관절 2, 4, 6을 보면{" "}
+                    예로 든다. 6차원 task space에 관절이 일곱 개인 <em>redundant</em> 팔이라, 장애물 회피에 쓸 수 있는
+                    1차원 internal motion이 남는다. 이 팔의 body frame 표는 간단하다. 관절 2, 4, 6을 보면{" "}
                     <InlineMath math='\{b\}'/>에 가까운 축일수록 <InlineMath math='v_i'/>가 작다:
                 </p>}
             />
@@ -342,7 +342,7 @@ T(\theta) &= e^{[\mathcal{S}_1]\theta_1} \cdots e^{[\mathcal{S}_{n-1}]\theta_{n-
                 ko={<p>
                     <strong>URDF</strong>는 로봇을 XML로 기술하는 파일 형식으로, 로봇 분야에서 널리 쓰인다.
                     로봇의 <strong>링크</strong>(각각 질량·관성·visual/collision 형상을 가진다)와 이들을 잇는{" "}
-                    <strong>관절</strong>을 나열하며, 각 관절은 타입(revolute, prismatic, …), 축, 부모·자식 링크,
+                    <strong>관절</strong>을 나열하며, 각 관절은 타입(revolute, prismatic, …), 축, parent·child 링크,
                     그리고 이들 사이의 변환을 담는다.
                 </p>}
             />
@@ -357,9 +357,9 @@ T(\theta) &= e^{[\mathcal{S}_1]\theta_1} \cdots e^{[\mathcal{S}_{n-1}]\theta_{n-
                 </p>}
                 ko={<p>
                     URDF로는 링크와 관절이 <strong>트리</strong>를 이루는 로봇을 기술할 수 있다. 링크가 노드, 관절이
-                    간선이다. 직렬 팔과 로봇 손은 표현할 수 있지만 Stewart–Gough 플랫폼 같은 닫힌 루프는 표현할 수 없다. 프레임
+                    edge다. serial 팔과 로봇 손은 표현할 수 있지만 Stewart–Gough 플랫폼 같은 closed loop는 표현할 수 없다. frame
                     방향은 roll–pitch–yaw 각으로 쓴다. Forward Kinematics에 필요한 관절 축과
-                    홈 configuration <InlineMath math='M'/>, 8장의 Dynamics에서 쓸 관성 데이터가 모두 이 파일에
+                    home configuration <InlineMath math='M'/>, 8장의 Dynamics에서 쓸 관성 데이터가 모두 이 파일에
                     들어 있다.
                 </p>}
             />
@@ -372,7 +372,7 @@ T(\theta) &= e^{[\mathcal{S}_1]\theta_1} \cdots e^{[\mathcal{S}_{n-1}]\theta_{n-
                 </p>}
                 ko={<p>
                     아래 로봇이 그런 트리다. 밝은 회색 튜브가 <strong>링크</strong>이고, 파란 링을 두른
-                    어두운 하우징이 세 개의 <strong>revolute 관절</strong>(베이스 yaw, 어깨·팔꿈치 pitch)이다. 각
+                    어두운 하우징이 세 개의 <strong>revolute 관절</strong>(base yaw, 어깨·팔꿈치 pitch)이다. 각
                     관절은 자신에게 딸린 서브트리 전체를 회전시킨다. 함께 실은 URDF도 같은
                     부모-자식 구조를 기술한다.
                 </p>}
@@ -389,7 +389,7 @@ T(\theta) &= e^{[\mathcal{S}_1]\theta_1} \cdots e^{[\mathcal{S}_{n-1}]\theta_{n-
                 </p>}
                 ko={<p>
                     다음은 상용 로봇 <strong>UR5</strong>의 URDF다.{" "}
-                    <code>joint1</code> … <code>joint6</code>에서 <code>origin</code>은 부모 링크 프레임에서 관절 프레임까지의
+                    <code>joint1</code> … <code>joint6</code>에서 <code>origin</code>은 부모 링크 frame에서 관절 frame까지의
                     고정 오프셋이고, <code>axis</code>는 관절의
                     회전 방향이다. 이 값들로 <InlineMath math='M'/>과 <InlineMath math='\mathcal{S}_i'/>를 계산할 수 있다.{" "}
                     <code>link</code> 항목에는 8장에서 쓸 질량과 관성이 들어 있다:

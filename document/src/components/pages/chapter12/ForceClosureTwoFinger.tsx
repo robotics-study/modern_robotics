@@ -6,7 +6,7 @@ import {useTr} from "../../../libs/i18n";
 import {Wrench3, contactWrench, positiveSpanTest} from "./graspUtils";
 
 // 두 손가락으로 삼각형을 집어 드는 실험 (책 그림 12.22). 빗변의 안쪽 normal 은 살짝
-// 아래를 향하므로, 위로 드는 힘은 오로지 마찰이 만들어야 한다. friction cone 의 반각이
+// 아래를 향하므로, 위로 드는 힘은 오로지 마찰이 만들어야 한다. friction cone 의 half-angle이
 // 빗변 기울기 30° 를 넘어야, 즉 μ ≥ tan30° ≈ 0.577 이어야 cone 이 위쪽을 덮고 삼각형이
 // 잡힌다. 그 아래에서는 쥐는 힘을 아무리 키워도 힘의 방향 자체가 안 나오기 때문에
 // 삼각형이 미끄러져 빠진다. 이것이 force closure 다: 접촉이 "어떤 방향의 wrench 든"
@@ -198,8 +198,8 @@ const ForceClosureScene = ({panel = 340}: SceneProps) => {
                     </span>}
                 {" · "}
                 {sight
-                    ? t("the contacts see each other through both cones", "두 접촉을 잇는 선이 양쪽 cone 안에 있다")
-                    : t("line of sight outside a cone", "두 접촉을 잇는 선이 cone을 벗어났다")}
+                    ? t("the line between the contacts lies inside both cones", "두 접촉을 잇는 선이 양쪽 cone 안에 있다")
+                    : t("the line between the contacts leaves a cone", "두 접촉을 잇는 선이 cone을 벗어났다")}
             </div>
         </div>
     );

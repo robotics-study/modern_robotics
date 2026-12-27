@@ -1,8 +1,8 @@
-// Chapter 8 의 그림들과 Chapter 9 의 시간 최적 time scaling 이 같은 팔을 쓰도록 팔 파라미터와
-// 점질량 2R 동역학 항들을 한 곳에서 정의한다 — 한쪽 상수만 바뀌면 그림마다 서로 다른 팔이 되기 때문이다.
+// Chapter 8 의 그림들과 Chapter 9 의 time-optimal time scaling 이 같은 팔을 쓰도록 팔 파라미터와
+// 점질량 2R dynamics 항들을 한 곳에서 정의한다 — 한쪽 상수만 바뀌면 그림마다 서로 다른 팔이 되기 때문이다.
 export const TWO_R = {l1: 1.4, l2: 1.1, m1: 1, m2: 1, g: 9.81} as const;
 
-// 점질량 2R 팔의 대칭 질량행렬 [M11, M12, M22]. M12 는 두 관절을 결합한다(관성 커플링).
+// 점질량 2R 팔의 대칭 mass matrix [M11, M12, M22]. M12 는 두 관절 사이의 inertial coupling이다.
 export const massMatrix2R = (t2: number): [number, number, number] => {
     const {l1, l2, m1, m2} = TWO_R;
     const c2 = Math.cos(t2);

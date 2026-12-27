@@ -6,8 +6,8 @@ import AxisTriad from "../../3d/AxisTriad";
 import {HOUSING_DARK, LINK_GRAY, Metal, RING_ORANGE, TOOL_RED} from "../../3d/CobotParts";
 import {useTr} from "../../../libs/i18n";
 
-// Stewart–Gough 플랫폼 (6×SPS) 구조 모식도. 여섯 개의 prismatic 다리(구동)가 고정 플랫폼과
-// 가동 플랫폼을 잇고, 다리 양 끝은 spherical 관절(수동)이다. 플랫폼 자세 (R, p) 가 정해지면
+// Stewart–Gough 플랫폼 (6×SPS) 구조 모식도. 여섯 개의 prismatic 다리(구동)가 fixed platform과
+// moving platform을 잇고, 다리 양 끝은 spherical 관절(passive)이다. 플랫폼 자세 (R, p) 가 정해지면
 // 다리 길이 sᵢ = ‖p + R bᵢ − aᵢ‖ 는 대입만으로 나온다: inverse kinematics 가 자명하다는 것을
 // 자세를 흔들면서 실시간 sᵢ 읽기로 체험하게 한다.
 const BASE_R = 2.2;
@@ -92,7 +92,7 @@ const SGScene = ({canvasClassName}: SceneProps) => {
         };
     }, [playing]);
 
-    // 6자유도를 전부 조금씩 흔드는 자세: 위치 p + 회전 (yaw, pitch, roll).
+    // 6-DoF를 전부 조금씩 흔드는 자세: 위치 p + 회전 (yaw, pitch, roll).
     // 진폭은 다리 길이가 [2.25, 3.55] (2단 스트로크 범위 안)에 머물도록 시뮬레이션으로 맞춘 값이다.
     const p = new Vector3(0.25 * Math.sin(0.7 * time), HOME_H + 0.22 * Math.sin(1.1 * time),
         0.25 * Math.sin(0.5 * time + 1.2));
@@ -110,12 +110,12 @@ const SGScene = ({canvasClassName}: SceneProps) => {
                 initialView={{radius: 11, at: {x: 7, y: 6, z: 8}, to: {x: 0, y: 1.8, z: 0}}}
                 ground={{opacity: 0.45}}
             >
-                {/* 고정 플랫폼 */}
+                {/* fixed platform */}
                 <cylinder name="sg-base" diameter={BASE_R * 2 + 0.5} height={0.28} tessellation={48}
                           position={new Vector3(0, 0.14, 0)}>
                     <Metal name="sg-base" color={HOUSING_DARK}/>
                 </cylinder>
-                {/* 가동 플랫폼 + body frame 삼축 + 중심점 */}
+                {/* moving platform + body frame 삼축 + 중심점 */}
                 <transformNode name="sg-plat-root" position={p} rotationQuaternion={q}>
                     <cylinder name="sg-plat" diameter={PLAT_R * 2 + 0.4} height={0.2} tessellation={48}>
                         <Metal name="sg-plat" color={LINK_GRAY}/>
@@ -155,7 +155,7 @@ const SGScene = ({canvasClassName}: SceneProps) => {
             </div>
             <div className="text-xs text-muted text-center">
                 {t("actuated: the 6 prismatic legs · passive: the spherical joints (orange) at both ends",
-                    "구동: prismatic 다리 6개 · 수동: 다리 양 끝의 spherical 관절 (주황)")}
+                    "구동: prismatic 다리 6개 · passive: 다리 양 끝의 spherical 관절 (주황)")}
             </div>
         </div>
     );

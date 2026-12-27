@@ -7,7 +7,7 @@ import {useRef} from "react";
 import {useScene} from "react-babylonjs";
 
 // SE(3) 원소 T = (R, p): body frame {b} 가 방향 R 로 돌면서 위치 p 로 이동하는 강체 운동.
-// 프레임이 매 프레임 (R,p) 를 지나가고, 원점→p 이동벡터가 이를 따라간다.
+// body frame 이 매 프레임 (R,p) 를 지나가고, 원점→p 이동벡터가 이를 따라간다.
 const P_COLOR = new Color3(0.6, 0.55, 0.95);
 const TOTAL_FRAMES = 300;
 
@@ -21,7 +21,7 @@ const MovingFrame = () => {
     const labelRef = useRef<Mesh | null>(null);
 
     return <>
-        {/* body frame 원점 표식 (프레임과 함께 움직인다) */}
+        {/* body frame 원점 표식 (frame 과 함께 움직인다) */}
         <sphere name="p-marker" diameter={0.55} onCreated={(mesh: Mesh) => {
             const mat = new StandardMaterial("p-marker-mat", mesh.getScene());
             mat.diffuseColor = P_COLOR;
@@ -53,7 +53,7 @@ const MovingFrame = () => {
             node.animations = [positionAnim, rotationAnim];
             scene.beginAnimation(node, 0, TOTAL_FRAMES, true);
 
-            // 원점→p 이동벡터. updatable 로 만들어 매 프레임 끝점을 프레임 위치에 맞춘다.
+            // 원점→p 이동벡터. updatable 로 만들어 매 프레임 끝점을 body frame 위치에 맞춘다.
             let line: LinesMesh = MeshBuilder.CreateLines(
                 "p-vector", {points: [Vector3.Zero(), node.position], updatable: true}, scene);
             line.color = P_COLOR;

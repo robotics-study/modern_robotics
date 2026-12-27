@@ -23,14 +23,14 @@ const Chapter7 = () => {
                     the fixed base, so its moving parts are light and it can move very fast.
                 </p>}
                 ko={<p>
-                    4–6장에서는 <strong>Open Chain</strong>을 다뤘다. 베이스에서 end-effector까지 링크가
+                    4–6장에서는 <strong>Open Chain</strong>을 다뤘다. base에서 end-effector까지 링크가
                     한 줄로 이어진 구조다. <strong>Closed Chain</strong>에는 하나 이상의 <strong>루프</strong>가
                     있어서, 한 링크까지 가는 경로가 둘 이상이다. 대표적인 Closed Chain은{" "}
-                    <strong>Parallel Mechanism</strong>이다. <strong>고정 플랫폼</strong>과 <strong>가동 플랫폼</strong>을
+                    <strong>Parallel Mechanism</strong>이다. <strong>fixed platform</strong>과 <strong>moving platform</strong>을
                     여러 개의 <strong>다리(leg)</strong>로 이은 것이며, 각 다리는 보통 짧은 Open Chain이다. 잘 알려진 예가 두 가지
                     있다. <strong>Stewart–Gough 플랫폼</strong>은 비행 시뮬레이터에 쓰인다. 여섯 다리에
-                    걸리는 힘을 재면 외부 하중을 알 수 있어 6축 힘–토크 센서로도 쓴다. <strong>Delta 로봇</strong>은
-                    모터 세 개가 모두 고정 베이스에 있어 움직이는 부분이 가볍고 매우 빠르게 움직일 수 있다.
+                    걸리는 힘을 재면 외부 하중을 알 수 있어 6축 force–torque sensor로도 쓴다. <strong>Delta 로봇</strong>은
+                    모터 세 개가 모두 fixed base에 있어 움직이는 부분이 가볍고 매우 빠르게 움직일 수 있다.
                 </p>}
             />
             <T
@@ -47,12 +47,12 @@ const Chapter7 = () => {
                 </p>}
                 ko={<p>
                     Closed Chain이 Open Chain보다 어려운 이유는 두 가지다. 첫째, <strong>관절 중 일부만
-                    구동</strong>되고 나머지는 수동이다. 둘째, 관절 변수들이 서로 독립이 아니다. 모든 다리가 같은
-                    강체 플랫폼에 붙어 있어야 하므로 <strong>루프 닫힘 제약</strong>을 만족해야 한다. 두 kinematics 문제의
-                    난이도도 직렬 팔과 반대다. Open Chain에서는 Forward Kinematics가 직접 계산이고 Inverse Kinematics가
-                    어려운 다중해 문제였다. Parallel Mechanism에서는 <strong>Inverse Kinematics가 대개 쉽고</strong>{" "}
-                    (구동기 값이 플랫폼 자세에서 곧바로 나온다) <strong>Forward Kinematics가 어렵다</strong>. 선택한
-                    구동기 값이 기하학적으로 실현 불가능할 수도 있고, 하나의 구동기 값에 플랫폼 자세가 여러 개 대응할 수도
+                    구동</strong>되고 나머지는 passive다. 둘째, 관절 변수들이 서로 독립이 아니다. 모든 다리가 같은
+                    강체 플랫폼에 붙어 있어야 하므로 <strong>loop-closure constraint</strong>를 만족해야 한다. 두 kinematics 문제의
+                    난이도도 serial 팔과 반대다. Open Chain에서는 Forward Kinematics가 직접 계산이고 Inverse Kinematics가
+                    해가 여러 개인 어려운 문제였다. Parallel Mechanism에서는 <strong>Inverse Kinematics가 대개 쉽고</strong>{" "}
+                    (actuator 값이 플랫폼 자세에서 곧바로 나온다) <strong>Forward Kinematics가 어렵다</strong>. 선택한
+                    actuator 값이 기하학적으로 실현 불가능할 수도 있고, 하나의 actuator 값에 플랫폼 자세가 여러 개 대응할 수도
                     있다.
                 </p>}
             />
@@ -60,16 +60,16 @@ const Chapter7 = () => {
                 en={<p>
                     Degrees of freedom are counted as in Chapter 2, with <strong>Grübler's formula</strong>. For a mechanism
                     of <InlineMath math='N'/> links (including ground) connected by <InlineMath math='J'/> joints in an{" "}
-                    <InlineMath math='m'/>-dof space (<InlineMath math='m=3'/> planar, <InlineMath math='m=6'/> spatial),
+                    <InlineMath math='m'/>-DoF space (<InlineMath math='m=3'/> planar, <InlineMath math='m=6'/> spatial),
                 </p>}
                 ko={<p>
-                    자유도는 2장에서처럼 <strong>Grübler 공식</strong>으로 센다.{" "}
-                    <InlineMath math='m'/>-자유도 공간(<InlineMath math='m=3'/> 평면, <InlineMath math='m=6'/> 공간)에서{" "}
+                    DoF는 2장에서처럼 <strong>Grübler's formula</strong>로 센다.{" "}
+                    <InlineMath math='m'/>-DoF 공간(<InlineMath math='m=3'/> 평면, <InlineMath math='m=6'/> 공간)에서{" "}
                     <InlineMath math='N'/>개의 링크(지면 포함)가 <InlineMath math='J'/>개의 관절로 연결된 메커니즘의
-                    자유도는 다음과 같다
+                    DoF는 다음과 같다
                 </p>}
             />
-            <BlockMath math={`\\mathrm{dof} = m(N - 1 - J) + \\sum_{i=1}^{J} f_i`}/>
+            <BlockMath math={`\\mathrm{DoF} = m(N - 1 - J) + \\sum_{i=1}^{J} f_i`}/>
             <T
                 en={<p>
                     where <InlineMath math='f_i'/> is the number of freedoms at joint <InlineMath math='i'/>. The{" "}
@@ -84,15 +84,15 @@ const Chapter7 = () => {
                     joining the two moving tips:
                 </p>}
                 ko={<p>
-                    여기서 <InlineMath math='f_i'/>는 관절 <InlineMath math='i'/>의 자유도 수다. 아래의{" "}
+                    여기서 <InlineMath math='f_i'/>는 관절 <InlineMath math='i'/>의 DoF 수다. 아래의{" "}
                     <strong>Four-Bar Linkage</strong>는 가장 단순한 Closed Chain이다. 네 개의 링크(하나는 지면)와 네 개의
-                    revolute 관절이 하나의 루프를 이룬다. Grübler 공식은{" "}
-                    <InlineMath math='3(4 - 1 - 4) + 4 = 1'/>이므로 configuration 공간은{" "}
-                    <strong>1차원</strong>이다. 입력 크랭크의 각을 정하면 루프 닫힘 조건 때문에 가능한 자세는 많아야 두 개다.
-                    출력각은 네 단계를 거쳐 닫힌 형태로 구할 수 있다. 입력 크랭크 <InlineMath math='L_1'/>을 원점에 각{" "}
-                    <InlineMath math='\theta'/>로, 지면 링크 <InlineMath math='L_4'/>를 x축을 따라, 출력 로커{" "}
-                    <InlineMath math='L_3'/>을 반대쪽 지면 피벗에 각 <InlineMath math='\phi'/>로 두고, 커플러{" "}
-                    <InlineMath math='L_2'/>가 움직이는 두 끝점을 잇는다고 하자:
+                    revolute 관절이 하나의 루프를 이룬다. Grübler's formula는{" "}
+                    <InlineMath math='3(4 - 1 - 4) + 4 = 1'/>이므로 configuration space는{" "}
+                    <strong>1차원</strong>이다. 입력 crank의 각을 정하면 loop-closure 조건 때문에 가능한 자세는 많아야 두 개다.
+                    출력각은 네 단계를 거쳐 closed form으로 구할 수 있다. 입력 crank <InlineMath math='L_1'/>을 원점에 각{" "}
+                    <InlineMath math='\theta'/>로, 지면 링크 <InlineMath math='L_4'/>를 x축을 따라, 출력 rocker{" "}
+                    <InlineMath math='L_3'/>을 반대쪽 지면 피벗에 각 <InlineMath math='\phi'/>로 두고, coupler{" "}
+                    <InlineMath math='L_2'/>가 움직이는 두 끝점을 잇는다고 한다:
                 </p>}
             />
             <ol className="list-decimal pl-6 space-y-1">
@@ -101,7 +101,7 @@ const Chapter7 = () => {
                         en={<span>Loop closure requires the coupler to connect the two moving tips, whose positions are{" "}
                             <InlineMath math='A = (L_1\cos\theta,\, L_1\sin\theta)'/> and{" "}
                             <InlineMath math='B = (L_4 + L_3\cos\phi,\, L_3\sin\phi)'/>:</span>}
-                        ko={<span>루프가 닫히려면 커플러가 움직이는 두 끝점{" "}
+                        ko={<span>루프가 닫히려면 coupler가 움직이는 두 끝점{" "}
                             <InlineMath math='A = (L_1\cos\theta,\, L_1\sin\theta)'/>,{" "}
                             <InlineMath math='B = (L_4 + L_3\cos\phi,\, L_3\sin\phi)'/>을 이어야 한다:</span>}
                     />
@@ -141,11 +141,11 @@ const Chapter7 = () => {
                             <InlineMath math='r = \sqrt{\alpha^2+\beta^2}'/> and{" "}
                             <InlineMath math='\delta = \operatorname{atan2}(\beta, \alpha)'/>, the cosine difference
                             identity gives:</span>}
-                        ko={<span>코사인과 사인의 가중합은 위상이 이동한 코사인 하나로 쓸 수 있다.{" "}
+                        ko={<span>코사인과 사인의 가중합은 phase가 이동한 코사인 하나로 쓸 수 있다.{" "}
                             <InlineMath math='r = \sqrt{\alpha^2+\beta^2}'/>,{" "}
                             <InlineMath math='\delta = \operatorname{atan2}(\beta, \alpha)'/>로{" "}
                             <InlineMath math='\alpha = r\cos\delta'/>, <InlineMath math='\beta = r\sin\delta'/>라 쓰면
-                            코사인의 차 공식에서:</span>}
+                            코사인의 덧셈 정리에서:</span>}
                     />
                     <BlockMath math={`\\alpha\\cos\\phi + \\beta\\sin\\phi = r\\cos(\\phi - \\delta) = \\gamma
 \\;\\;\\Longrightarrow\\;\\; \\cos(\\phi - \\delta) = \\frac{\\gamma}{\\sqrt{\\alpha^2+\\beta^2}}`}/>
@@ -153,7 +153,7 @@ const Chapter7 = () => {
                 <li>
                     <T
                         en={<span>Invert the cosine. It is an even function, so there are two solutions:</span>}
-                        ko={<span>역코사인을 취한다. 코사인은 짝함수이므로 해가 두 개다:</span>}
+                        ko={<span>arccosine을 취한다. 코사인은 짝함수이므로 해가 두 개다:</span>}
                     />
                     <BlockMath math={`\\phi = \\operatorname{atan2}(\\beta, \\alpha) \\pm \\cos^{-1}\\!\\Big(\\frac{\\gamma}{\\sqrt{\\alpha^2+\\beta^2}}\\Big)`}/>
                 </li>
@@ -161,16 +161,16 @@ const Chapter7 = () => {
             <T
                 en={<p>
                     The <InlineMath math='\pm'/> selects one of the{" "}
-                    <strong>two assembly branches</strong>. No solution exists when{" "}
+                    <strong>two branches</strong>. No solution exists when{" "}
                     <InlineMath math='\gamma^2 > \alpha^2 + \beta^2'/> (the loop cannot close at that crank angle). Sweep
                     the driving angle below and press the branch button. In the C-space panel, the mechanism follows
                     the curve of the selected branch.
                 </p>}
                 ko={<p>
-                    <InlineMath math='\pm'/>는 <strong>두 조립 가지(assembly branch)</strong>{" "}
-                    중 하나를 고른다. <InlineMath math='\gamma^2 > \alpha^2 + \beta^2'/>이면 그 크랭크 각에서는
-                    루프가 닫히지 않으므로 해가 없다. 아래에서 구동각을 바꾸고 branch 버튼을 눌러 보자. C-space 패널에서 메커니즘은
-                    선택한 가지의 곡선을 따라간다.
+                    <InlineMath math='\pm'/>는 <strong>두 branch</strong>{" "}
+                    중 하나를 고른다. <InlineMath math='\gamma^2 > \alpha^2 + \beta^2'/>이면 그 crank 각에서는
+                    루프가 닫히지 않으므로 해가 없다. 아래에서 구동각을 바꾸고 branch 버튼으로 해를 선택할 수 있다. C-space 패널에서 메커니즘은
+                    선택한 branch의 곡선을 따라간다.
                 </p>}
             />
             <FourBarLinkage/>
@@ -185,9 +185,9 @@ const Chapter7 = () => {
                     The notation is as follows:
                 </p>}
                 ko={<p>
-                    평면 <strong>3&times;RPR</strong> 메커니즘을 예로 보자. 가동 플랫폼을 세 다리가 받치고, 각
-                    다리는 수동 <strong>R</strong>evolute 베이스 관절, 구동 <strong>P</strong>rismatic 다리, 수동{" "}
-                    <strong>R</strong>evolute 플랫폼 관절로 이뤄진다. 자유도는 3이고, 플랫폼의 평면 자세{" "}
+                    평면 <strong>3&times;RPR</strong> 메커니즘을 예로 든다. moving platform을 세 다리가 받치고, 각
+                    다리는 passive <strong>R</strong>evolute base 관절, 구동 <strong>P</strong>rismatic 다리, passive{" "}
+                    <strong>R</strong>evolute 플랫폼 관절로 이뤄진다. DoF는 3이고, 플랫폼의 평면 자세{" "}
                     <InlineMath math='(p_x, p_y, \phi)'/>의 변수 개수와 같다. 기호는 다음과 같다:
                 </p>}
             />
@@ -204,14 +204,14 @@ const Chapter7 = () => {
                         joint; its length is the leg extension <InlineMath math='s_i'/></li>
                 </ul>}
                 ko={<ul className="list-disc pl-6 space-y-1">
-                    <li><InlineMath math='p'/>: 고정 좌표계 <InlineMath math='\{s\}'/> 원점에서 플랫폼 좌표계{" "}
+                    <li><InlineMath math='p'/>: fixed frame <InlineMath math='\{s\}'/> 원점에서 플랫폼 frame{" "}
                         <InlineMath math='\{b\}'/> 원점까지의 벡터, <InlineMath math='\phi'/>:{" "}
                         <InlineMath math='\hat x_s'/>에서 <InlineMath math='\hat x_b'/>까지 잰 각</li>
-                    <li><InlineMath math='a_i'/>: 베이스 관절 <InlineMath math='i'/>의 위치 (상수,{" "}
+                    <li><InlineMath math='a_i'/>: base 관절 <InlineMath math='i'/>의 위치 (상수,{" "}
                         <InlineMath math='\{s\}'/> 좌표)</li>
                     <li><InlineMath math='b_i'/>: 플랫폼 부착점 <InlineMath math='i'/> (상수,{" "}
                         <InlineMath math='\{b\}'/> 좌표)</li>
-                    <li><InlineMath math='d_i'/>: 다리 <InlineMath math='i'/>를 따라 베이스 관절에서 플랫폼 관절로 가는
+                    <li><InlineMath math='d_i'/>: 다리 <InlineMath math='i'/>를 따라 base 관절에서 플랫폼 관절로 가는
                         벡터. 그 길이가 다리 길이 <InlineMath math='s_i'/>다</li>
                 </ul>}
             />
@@ -222,7 +222,7 @@ const Chapter7 = () => {
                     <InlineMath math='\{s\}'/> coordinates with <InlineMath math='R(\phi)'/> gives
                 </p>}
                 ko={<p>
-                    다리 <InlineMath math='i'/>를 따라 베이스에서 플랫폼으로 가든 플랫폼 자세를 거쳐 가든 같은 점에
+                    다리 <InlineMath math='i'/>를 따라 base에서 플랫폼으로 가든 플랫폼 자세를 거쳐 가든 같은 점에
                     도착해야 한다. <InlineMath math='R(\phi)'/>로 <InlineMath math='b_i'/>를{" "}
                     <InlineMath math='\{s\}'/> 좌표로 바꾸면 다음 식을 얻는다:
                 </p>}
@@ -247,7 +247,7 @@ const Chapter7 = () => {
                 </p>}
                 ko={<p>
                     <strong>따라서 Inverse Kinematics는 직접 계산할 수 있다</strong>. 자세를 대입하면 세 다리 길이가
-                    나오며, 반복 계산도 다중해도 없다. 아래의 자세 슬라이더를 끌면{" "}
+                    나오며, 반복 계산도 해가 여러 개인 경우도 없다. 아래의 자세 슬라이더를 끌면{" "}
                     <InlineMath math='s_1, s_2, s_3'/>가 바로 갱신된다.
                 </p>}
             />
@@ -308,7 +308,7 @@ const Chapter7 = () => {
                             half-angle substitution turns them into rational functions of{" "}
                             <InlineMath math='t'/>.</span>}
                         ko={<span>그 2&times;2 선형계를 푼다. <InlineMath math='p_x'/>와{" "}
-                            <InlineMath math='p_y'/>는 <InlineMath math='\cos\phi'/>와 <InlineMath math='\sin\phi'/>의 유리식이 되고, 반각 치환을 하면{" "}
+                            <InlineMath math='p_y'/>는 <InlineMath math='\cos\phi'/>와 <InlineMath math='\sin\phi'/>의 유리식이 되고, half-angle 치환을 하면{" "}
                             <InlineMath math='t'/>의 유리식이 된다.</span>}
                     />
                 </li>
@@ -346,7 +346,7 @@ const Chapter7 = () => {
                     rotation. The inverse kinematics is again a direct evaluation:
                 </p>}
                 ko={<p>
-                    공간에서 이에 해당하는 것이 <strong>6&times;SPS Stewart–Gough 플랫폼</strong>이다. 고정 플랫폼과 가동 플랫폼 사이를{" "}
+                    공간에서 이에 해당하는 것이 <strong>6&times;SPS Stewart–Gough 플랫폼</strong>이다. fixed platform과 moving platform 사이를{" "}
                     <strong>S</strong>pherical&ndash;<strong>P</strong>rismatic&ndash;<strong>S</strong>pherical 체인인
                     구동 다리 여섯 개가 잇는다. 같은 벡터 관계에서 <InlineMath math='d_i = p + R b_i - a_i'/>가 나오고,
                     여기서 <InlineMath math='R \in SO(3)'/>은 3차원 회전이다. Inverse Kinematics는 이번에도
@@ -371,7 +371,7 @@ const Chapter7 = () => {
                     여섯 개에 <InlineMath math='R^{\mathsf T}R = I'/>에 들어 있는 독립 제약 여섯 개(대칭 3&times;3 행렬
                     방정식이라 독립 성분이 6개다)를 더하면{" "}
                     <strong>미지수 12개에 방정식 12개</strong>다 (<InlineMath math='p'/>가 3개,{" "}
-                    <InlineMath math='R'/>이 9개). 일반적인 닫힌 해는 알려져 있지 않고, 일반 6&ndash;6 플랫폼은{" "}
+                    <InlineMath math='R'/>이 9개). 일반적인 closed-form 해는 알려져 있지 않고, 일반 6&ndash;6 플랫폼은{" "}
                     <strong>최대 40개의 Forward Kinematics 해</strong>를 가질 수 있다.
                 </p>}
             />
@@ -386,11 +386,11 @@ const Chapter7 = () => {
                     <InlineMath math='T_{sb}'/> gives
                 </p>}
                 ko={<p>
-                    이용할 만한 특수한 구조가 없는 <strong>일반 Parallel Mechanism</strong>을 보자. 두 플랫폼을 세 개의 Open
+                    이용할 만한 특수한 구조가 없는 <strong>일반 Parallel Mechanism</strong>에서는 두 플랫폼을 세 개의 Open
                     Chain 다리가 잇고, 각 다리의 Forward Kinematics가 <InlineMath math='T_1(\theta)'/>,{" "}
                     <InlineMath math='T_2(\phi)'/>, <InlineMath math='T_3(\psi)'/>{" "}
                     (<InlineMath math='\theta \in \mathbb{R}^m'/>, <InlineMath math='\phi \in \mathbb{R}^n'/>,{" "}
-                    <InlineMath math='\psi \in \mathbb{R}^p'/>)라고 하자. 어느 다리로 가도 같은 플랫폼 frame{" "}
+                    <InlineMath math='\psi \in \mathbb{R}^p'/>)라고 한다. 어느 다리로 가도 같은 플랫폼 frame{" "}
                     <InlineMath math='T_{sb}'/>에 도착해야 하므로, <InlineMath math='T_{sb}'/>를 소거하면:
                 </p>}
             />
@@ -406,8 +406,8 @@ const Chapter7 = () => {
                 ko={<p>
                     각 행렬 방정식은 스칼라 방정식 12개처럼 보이지만 (회전 성분 9개, 위치 성분 3개){" "}
                     <strong>독립인 것은 6개</strong>뿐이다. <InlineMath math='R^{\mathsf T}R = I'/>때문에 회전 성분 9개 중
-                    독립인 것은 3개다. 따라서 루프 방정식 두 개는 관절 변수{" "}
-                    <InlineMath math='m+n+p'/>개에 독립 제약 <InlineMath math='12'/>개를 걸고, 자유도는 다음과 같다
+                    독립인 것은 3개다. 따라서 loop-closure equation 두 개는 관절 변수{" "}
+                    <InlineMath math='m+n+p'/>개에 독립 제약 <InlineMath math='12'/>개를 걸고, DoF는 다음과 같다
                 </p>}
             />
             <BlockMath math={`d = m + n + p - 12`}/>
@@ -421,8 +421,8 @@ const Chapter7 = () => {
                     Stewart&ndash;Gough platform.
                 </p>}
                 ko={<p>
-                    Forward Kinematics에서는 구동 관절 값 <InlineMath math='d'/>개가 주어졌을 때 루프
-                    방정식을 풀어 나머지 수동 관절을 구하고, 아무 다리나 하나 골라 Forward Kinematics를 계산한다. Inverse
+                    Forward Kinematics에서는 구동 관절 값 <InlineMath math='d'/>개가 주어졌을 때 loop-closure
+                    equation을 풀어 나머지 passive 관절을 구하고, 아무 다리나 하나 골라 Forward Kinematics를 계산한다. Inverse
                     Kinematics에서는 <InlineMath math='T_1 = T_2 = T_3 = T_{sb}'/>로 놓고 모든 관절 변수를 푼다. 두
                     문제 모두 일반적으로 해가 여러 개다. 실제로는 Stewart&ndash;Gough 플랫폼의 직선 다리처럼
                     메커니즘 고유의 구조를 이용해 푼다.
@@ -439,9 +439,9 @@ const Chapter7 = () => {
                     <InlineMath math='q_a = (\theta_1, \phi_1, \psi_1)'/>. The derivation has four steps:
                 </p>}
                 ko={<p>
-                    Closed Chain의 속도 kinematics는 루프 제약을 만족해야 한다. 속도 명령은 <strong>구동</strong> 관절만 받고,{" "}
-                    <strong>수동</strong> 관절의 속도는 제약에서 정해진다. 다리가 셋이고 다리마다 관절이 다섯인 경우를
-                    보자. <InlineMath math='d = 5+5+5-12 = 3'/>이고, 구동 관절은{" "}
+                    Closed Chain의 속도 kinematics는 loop-closure constraint를 만족해야 한다. 속도 명령은 <strong>구동</strong> 관절만 받고,{" "}
+                    <strong>passive</strong> 관절의 속도는 제약에서 정해진다. 다리가 셋이고 다리마다 관절이 다섯인
+                    경우를 예로 든다. <InlineMath math='d = 5+5+5-12 = 3'/>이고, 구동 관절은{" "}
                     <InlineMath math='q_a = (\theta_1, \phi_1, \psi_1)'/>이다. 유도는 네 단계다:
                 </p>}
             />
@@ -451,7 +451,7 @@ const Chapter7 = () => {
                         en={<span>Differentiate the loop equations in time. Since{" "}
                             <InlineMath math='\dot T_i T_i^{-1} = [\mathcal{V}_i]'/> is each leg's spatial twist and the frames are equal,
                             the twists must be equal too. In terms of each leg's Jacobian:</span>}
-                        ko={<span>루프 방정식을 시간 미분한다. <InlineMath math='\dot T_i T_i^{-1} = [\mathcal{V}_i]'/>가
+                        ko={<span>loop-closure equation을 시간 미분한다. <InlineMath math='\dot T_i T_i^{-1} = [\mathcal{V}_i]'/>가
                             각 다리의 spatial twist이므로, frame이 같으면 twist도 같아야 하고, 이를 각 다리의 Jacobian으로
                             쓰면:</span>}
                     />
@@ -461,7 +461,7 @@ const Chapter7 = () => {
                     <T
                         en={<span>Stack the two equations into one homogeneous linear system in all 15 joint
                             rates:</span>}
-                        ko={<span>두 식을 관절 속도 15개 전체에 대한 하나의 동차 선형계로 쌓는다:</span>}
+                        ko={<span>두 식을 관절 속도 15개 전체에 대한 하나의 homogeneous linear system으로 쌓는다:</span>}
                     />
                     <div className="overflow-x-auto">
                         <BlockMath math={`\\begin{bmatrix} J_1(\\theta) & -J_2(\\phi) & 0 \\\\ 0 & -J_2(\\phi) & J_3(\\psi) \\end{bmatrix}
@@ -474,9 +474,9 @@ const Chapter7 = () => {
                             passive <InlineMath math='q_p \in \mathbb{R}^{12}'/> parts.{" "}
                             <InlineMath math='H = [\,H_a \; H_p\,]'/> is the{" "}
                             <strong>constraint Jacobian</strong>, which has no open-chain counterpart:</span>}
-                        ko={<span>열을 구동 <InlineMath math='q_a \in \mathbb{R}^3'/>과 수동{" "}
+                        ko={<span>열을 구동 <InlineMath math='q_a \in \mathbb{R}^3'/>과 passive{" "}
                             <InlineMath math='q_p \in \mathbb{R}^{12}'/> 부분으로 재배열한다.{" "}
-                            <InlineMath math='H = [\,H_a \; H_p\,]'/>가 <strong>제약 Jacobian</strong>이고, Open Chain에는
+                            <InlineMath math='H = [\,H_a \; H_p\,]'/>가 <strong>constraint Jacobian</strong>이고, Open Chain에는
                             없는 개념이다:</span>}
                     />
                     <BlockMath math={`H_a(q)\\,\\dot q_a + H_p(q)\\,\\dot q_p = 0, \\qquad H_a \\in \\mathbb{R}^{12\\times 3},\\; H_p \\in \\mathbb{R}^{12\\times 12}`}/>
@@ -485,7 +485,7 @@ const Chapter7 = () => {
                     <T
                         en={<span>Wherever <InlineMath math='H_p'/> is invertible, the passive rates are uniquely
                             determined by the actuated ones:</span>}
-                        ko={<span><InlineMath math='H_p'/>가 가역인 곳에서는 수동 속도가 구동 속도로 유일하게
+                        ko={<span><InlineMath math='H_p'/>가 invertible인 곳에서는 passive 관절 속도가 구동 관절 속도로 유일하게
                             결정된다:</span>}
                     />
                     <BlockMath math={`\\dot q_p = -H_p^{-1}(q)\\,H_a(q)\\,\\dot q_a`}/>
@@ -506,7 +506,7 @@ const Chapter7 = () => {
                     플랫폼 twist는 아무 다리나 하나 골라 계산하면 된다. 다리 1을 쓰면{" "}
                     <InlineMath math='\mathcal{V}_s = J_1(\theta)\dot\theta'/>이고, 4단계의 결과로 모든{" "}
                     <InlineMath math='\dot\theta_i'/>를 행벡터와 <InlineMath math='\dot q_a'/>의 곱으로 쓸 수 있다.
-                    구동 관절은 <InlineMath math='\dot\theta_1 = e_1^{\mathsf T}\dot q_a'/>, 수동 관절은{" "}
+                    구동 관절은 <InlineMath math='\dot\theta_1 = e_1^{\mathsf T}\dot q_a'/>, passive 관절은{" "}
                     <InlineMath math='\dot\theta_i = g_i^{\mathsf T}\dot q_a'/>다. 여기서{" "}
                     <InlineMath math='g_i^{\mathsf T}'/>는 <InlineMath math='-H_p^{-1}H_a'/>의 해당 행이다. 이 행들을
                     쌓으면 구동 관절에 대한 Forward Kinematics Jacobian이 된다:
@@ -522,7 +522,7 @@ const Chapter7 = () => {
                     <strong>static analysis</strong> gives the inverse Jacobian directly, in three steps:
                 </p>}
                 ko={<p>
-                    Stewart&ndash;Gough 플랫폼에는 더 간단한 방법이 있다. <strong>정역학</strong>을 이용하면 세 단계로 inverse
+                    Stewart&ndash;Gough 플랫폼에는 더 간단한 방법이 있다. <strong>statics</strong>를 이용하면 세 단계로 inverse
                     Jacobian을 바로 구할 수 있다:
                 </p>}
             />
@@ -546,8 +546,8 @@ const Chapter7 = () => {
                         origin can be computed at <em>either</em> end of the leg. The base end is more convenient
                         because the base joint position <InlineMath math='q_i'/> is constant:{" "}
                             <InlineMath math='m_i = q_i \times f_i'/>.</span>}
-                        ko={<span>힘의 작용선이 다리 그 자체이므로, 고정 원점에 대한 모멘트는 다리의 <em>어느</em> 끝에서
-                            계산해도 같다. 베이스 쪽 관절 위치 <InlineMath math='q_i'/>가 상수라서 그쪽이 편하다:{" "}
+                        ko={<span>힘의 line of action이 다리 그 자체이므로, 고정 원점에 대한 모멘트는 다리의 <em>어느</em> 끝에서
+                            계산해도 같다. base 쪽 관절 위치 <InlineMath math='q_i'/>가 상수라서 그쪽이 편하다:{" "}
                             <InlineMath math='m_i = q_i \times f_i'/>.</span>}
                     />
                 </li>
@@ -589,9 +589,9 @@ J_s^{-1} = \\begin{bmatrix} (-\\hat n_1 \\times q_1)^{\\mathsf T} & \\hat n_1^{\
                     <InlineMath math='H_p \in \mathbb{R}^{p \times p}'/>.
                 </p>}
                 ko={<p>
-                    Closed Chain의 singularity는 세 종류로 나눌 수 있다. 미분 루프 제약을{" "}
-                    <InlineMath math='H(q)\dot q = [\,H_a \; H_p\,](\dot q_a, \dot q_p) = 0'/>로 쓰자. 구동 관절{" "}
-                    <InlineMath math='a'/>개, 수동 관절 <InlineMath math='p'/>개이면{" "}
+                    Closed Chain의 singularity는 세 종류로 나눌 수 있다. 미분 loop-closure constraint를{" "}
+                    <InlineMath math='H(q)\dot q = [\,H_a \; H_p\,](\dot q_a, \dot q_p) = 0'/>로 쓴다. 구동 관절{" "}
+                    <InlineMath math='a'/>개, passive 관절 <InlineMath math='p'/>개이면{" "}
                     <InlineMath math='H \in \mathbb{R}^{p \times (a+p)}'/>,{" "}
                     <InlineMath math='H_p \in \mathbb{R}^{p \times p}'/>다.
                 </p>}
@@ -624,20 +624,20 @@ J_s^{-1} = \\begin{bmatrix} (-\\hat n_1 \\times q_1)^{\\mathsf T} & \\hat n_1^{\
                 ko={<ul className="list-disc pl-6 space-y-1">
                     <li>
                         <strong>Configuration-space singularity</strong> (<InlineMath math='\operatorname{rank} H < p'/>):
-                        자기 교차나 분기점처럼 제약 곡면이 매끄럽지 않은 점이다. 기하 구조로만
+                        자기 교차나 bifurcation point처럼 제약 곡면이 매끄럽지 않은 점이다. 기하 구조로만
                         정해지며 <strong>어느 관절을 구동하는지와 무관하다</strong>. 이런 점은 어느 관절을 구동하든
                         actuator singularity이기도 하다.
                     </li>
                     <li>
-                        <strong>Actuator singularity</strong> (<InlineMath math='\operatorname{rank} H_p < p'/>): 수동
+                        <strong>Actuator singularity</strong> (<InlineMath math='\operatorname{rank} H_p < p'/>): passive
                         관절의 움직임이 구동 관절만으로 정해지지 않는 configuration이다. <em>nondegenerate</em>{" "}
-                        actuator singularity에서는 구동기를 서로 독립적으로 움직일 수 없다. 서로 벌리면 메커니즘이 부서질 수 있고,
-                        모으면 어느 쪽으로 꺾일지 예측할 수 없다. <em>degenerate</em> actuator singularity에서는 구동기를 전부 잠가도 내부 링크가
-                        움직일 수 있다. 어느 관절을 구동하는지에 따라 달라지므로, 구동기를 다른 관절로
+                        actuator singularity에서는 actuator를 서로 독립적으로 움직일 수 없다. 서로 벌리면 메커니즘이 부서질 수 있고,
+                        모으면 어느 쪽으로 꺾일지 예측할 수 없다. <em>degenerate</em> actuator singularity에서는 actuator를 전부 잠가도 내부 링크가
+                        움직일 수 있다. 어느 관절을 구동하는지에 따라 달라지므로, actuator를 다른 관절로
                         옮기면 없앨 수 있는 경우가 많다.
                     </li>
                     <li>
-                        <strong>End-effector singularity</strong>: Open Chain에서처럼 가동 플랫폼이 어떤 방향으로
+                        <strong>End-effector singularity</strong>: Open Chain에서처럼 moving platform이 어떤 방향으로
                         순간적으로 움직이지 못한다. actuator singularity가 아닌 곳에서{" "}
                         <InlineMath math='f(q_a) = T_{sb}'/>의 Jacobian rank를 검사하면 된다. 어느 관절을 구동하는지와는 무관하고{" "}
                         <strong>end-effector frame의 위치</strong>에 따라 달라진다.
@@ -650,8 +650,8 @@ J_s^{-1} = \\begin{bmatrix} (-\\hat n_1 \\times q_1)^{\\mathsf T} & \\hat n_1^{\
                     <InlineMath math='\theta_5'/> eliminated in advance, is two equations in four unknowns:
                 </p>}
                 ko={<p>
-                    Actuator singularity의 예로 <strong>5절 링크</strong>를 보자. <InlineMath math='\theta_5'/>를 미리
-                    소거하면 루프 닫힘 조건은 미지수 4개에 대한 방정식 2개다:
+                    Actuator singularity의 예로 <strong>five-bar linkage</strong>를 든다. <InlineMath math='\theta_5'/>를 미리
+                    소거하면 loop-closure 조건은 미지수 4개에 대한 방정식 2개다:
                 </p>}
             />
             <div className="overflow-x-auto">
@@ -676,7 +676,7 @@ L_1\\sin\\theta_1 + L_2\\sin(\\theta_1{+}\\theta_2) + L_3\\sin(\\theta_1{+}\\the
                     <InlineMath math='\mathbb{R}^4'/> 안의 2차원 곡면이고,{" "}
                     <InlineMath math='\operatorname{rank}(\partial f/\partial\theta) < 2'/>인 점이 configuration-space
                     singularity다. 이제 지면의 두 관절을 구동해서 두
-                    수동 coupler가 일직선이 될 때까지 크랭크를 돌려 보자. 이 자세가 actuator singularity다. 가운데 관절이 있을 수 있는
+                    passive coupler가 일직선이 될 때까지 crank를 돌린 자세가 actuator singularity다. 가운데 관절이 있을 수 있는
                     위치 둘이 하나로 합쳐지고, 위로 꺾일지 아래로 꺾일지 정해지지 않는다.
                 </p>}
             />
@@ -691,9 +691,9 @@ L_1\\sin\\theta_1 + L_2\\sin(\\theta_1{+}\\theta_2) + L_3\\sin(\\theta_1{+}\\the
                     links at that instant, as with a straightened 2R arm.
                 </p>}
                 ko={<p>
-                    두 coupler의 길이가 같고 구동 크랭크가 둘을 완전히 겹치게
-                    접으면 <em>degenerate</em> singularity가 된다. 구동기 둘을 다 잠가도 겹쳐진 두 coupler가
-                    자유롭게 흔들린다. 5절 링크에 end-effector frame을 붙이면 end-effector singularity도 생긴다. 지면
+                    두 coupler의 길이가 같고 구동 crank가 둘을 완전히 겹치게
+                    접으면 <em>degenerate</em> singularity가 된다. actuator 둘을 다 잠가도 겹쳐진 두 coupler가
+                    자유롭게 흔들린다. five-bar linkage에 end-effector frame을 붙이면 end-effector singularity도 생긴다. 지면
                     피벗에서 end-effector까지의 2링크 체인이 일직선으로 펴지는 순간, end-effector는 그 링크
                     방향으로 움직일 수 없다. 곧게 편 2R 팔과 같은 상황이다.
                 </p>}
@@ -701,17 +701,17 @@ L_1\\sin\\theta_1 + L_2\\sin(\\theta_1{+}\\theta_2) + L_3\\sin(\\theta_1{+}\\the
             <T
                 en={<p>
                     The four-bar figure at the top of this chapter shows configuration-space singularities. In its C-space panel the two
-                    curves are the two assembly branches, and the marked points where they meet are the{" "}
+                    curves are the two branches, and the marked points where they meet are the{" "}
                     <strong>configuration-space singularities</strong>. At these bifurcation points all four links are
                     collinear, the two circle intersections merge, and the mechanism can switch branches. They are
                     determined by the loop-closure equations, so they do not depend on which joint we
                     choose to drive.
                 </p>}
                 ko={<p>
-                    이 챕터 맨 위의 Four-Bar Linkage 그림에서는 configuration-space singularity를 볼 수 있다. C-space 패널의 두 곡선이 두 조립
-                    가지이고, 두 곡선이 만나는 곳에 표시된 점이 <strong>configuration-space singularity</strong>다.
-                    이 분기점에서는 네 링크가 모두 일직선이 되고, 두 원의 교점이 합쳐지며, 메커니즘이 다른 가지로 넘어갈 수 있다.
-                    분기점은 루프 닫힘 방정식으로 정해지므로 어느 관절을 구동하든 달라지지 않는다.
+                    이 챕터 맨 위의 Four-Bar Linkage 그림에서는 configuration-space singularity를 볼 수 있다. C-space 패널의 두 곡선이
+                    두 branch이고, 두 곡선이 만나는 곳에 표시된 점이 <strong>configuration-space singularity</strong>다.
+                    이 bifurcation point에서는 네 링크가 모두 일직선이 되고, 두 원의 교점이 합쳐지며, 메커니즘이 다른 branch로 넘어갈 수 있다.
+                    bifurcation point는 loop-closure equation으로 정해지므로 어느 관절을 구동하든 달라지지 않는다.
                 </p>}
             />
         </>

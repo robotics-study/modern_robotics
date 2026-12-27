@@ -8,8 +8,8 @@ import {ik2R, IkSolution, planarFk} from "../../../libs/planarArm";
 import {useCanvasColors} from "../../../libs/useTheme";
 import {useTr} from "../../../libs/i18n";
 
-// 2R 위치 역기구학: 목표점(주황)을 드래그하면 그 점에 도달하는 두 해(righty·lefty)를 실시간으로 그린다.
-// 작업공간(annulus) 밖으로 끌면 해가 없어지고 목표점이 회색으로 바뀐다.
+// 2R 위치 inverse kinematics: 목표점(주황)을 드래그하면 그 점에 도달하는 두 해(righty·lefty)를 실시간으로 그린다.
+// workspace(annulus) 밖으로 끌면 해가 없어지고 목표점이 회색으로 바뀐다.
 const L1 = 2.2, L2 = 1.3;
 const RESOLUTION = 0.033;
 const LEFTY_COLOR = "#f2a63a";
@@ -41,7 +41,7 @@ const IkScene = ({width, height}: SceneProps) => {
     const center = globalToMap(width, height, 0, 0, res);
     const scale = 1 / res;
 
-    // 각 호를 월드 좌표로 샘플해 폴리라인으로 그린다 (화면 y 반전에 따른 방향 혼동 방지).
+    // 각 호를 월드 좌표로 sample해 폴리라인으로 그린다 (화면 y 반전에 따른 방향 혼동 방지).
     const arcPts = (cx: number, cy: number, radius: number, a0: number, a1: number) => {
         const pts: number[] = [];
         for (let i = 0; i <= 16; i++) {
@@ -89,7 +89,7 @@ const IkScene = ({width, height}: SceneProps) => {
                 resolution={res}
                 className="bg-surface border border-border rounded-lg"
             >
-                {/* 작업공간 annulus: 안쪽 |L1−L2|, 바깥 L1+L2 */}
+                {/* workspace annulus: 안쪽 |L1−L2|, 바깥 L1+L2 */}
                 <Ring x={center.x} y={center.y} innerRadius={Math.abs(L1 - L2) * scale}
                       outerRadius={(L1 + L2) * scale} fill={colors.accent} opacity={0.08}/>
                 <Circle x={center.x} y={center.y} radius={(L1 + L2) * scale} stroke={colors.border} strokeWidth={1}/>
@@ -147,15 +147,15 @@ const IkScene = ({width, height}: SceneProps) => {
             <div className="w-full text-xs text-muted text-center">
                 {sol.reachable && sol.righty && sol.lefty ? (
                     <span>
-                        <span className="text-[var(--accent)] font-semibold">{t("righty", "오른손잡이(righty)")}</span>{" "}
+                        <span className="text-[var(--accent)] font-semibold">{t("righty", "righty")}</span>{" "}
                         θ = ({(sol.righty.theta1 * 180 / Math.PI).toFixed(0)}°,{" "}
                         {(sol.righty.theta2 * 180 / Math.PI).toFixed(0)}°) ·{" "}
-                        <span style={{color: LEFTY_COLOR}} className="font-semibold">{t("lefty", "왼손잡이(lefty)")}</span>{" "}
+                        <span style={{color: LEFTY_COLOR}} className="font-semibold">{t("lefty", "lefty")}</span>{" "}
                         θ = ({(sol.lefty.theta1 * 180 / Math.PI).toFixed(0)}°,{" "}
                         {(sol.lefty.theta2 * 180 / Math.PI).toFixed(0)}°)
                     </span>
                 ) : (
-                    <span>{t("outside the workspace: no solution. Drag the target back into the annulus.", "작업 공간 밖: 해가 없다. 목표점을 환형 영역 안으로 다시 끌어 놓자.")}</span>
+                    <span>{t("outside the workspace: no solution. Drag the target back into the annulus.", "workspace 밖: 해가 없다. 목표점을 환형 영역 안으로 다시 옮기면 해가 생긴다.")}</span>
                 )}
             </div>
         </div>
@@ -165,7 +165,7 @@ const IkScene = ({width, height}: SceneProps) => {
 const AnalyticIK2R = () => {
     const t = useTr();
     return <CanvasFigure
-        label={t("analytic IK · drag the target for lefty / righty solutions", "해석적 Inverse Kinematics · 목표점을 드래그해 왼손잡이 / 오른손잡이 해를 확인")}
+        label={t("analytic IK · drag the target for lefty / righty solutions", "Analytic Inverse Kinematics · 목표점을 드래그하면 lefty / righty 해가 표시된다")}
         tight
         bodyClassName="w-fit"
         className="w-full"

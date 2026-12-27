@@ -6,9 +6,9 @@ export type Wrench3 = [number, number, number];
 export const contactWrench = (px: number, py: number, fx: number, fy: number): Wrench3 =>
     [px * fy - py * fx, fx, fy];
 
-// pos({Fi}) = R³ 인지(= form/force closure)를 방향 샘플링으로 판정한다.
+// pos({Fi}) = R³ 인지(= form/force closure)를 방향 sampling으로 판정한다.
 // closure 가 아니면 모든 Fi 와 둔각 이하(FᵀV ≤ 0)를 이루는 twist 방향이 존재하고,
-// 그 방향이 "빠져나가는 운동"이다. 골든 스파이럴로 단위구를 촘촘히 훑는다.
+// 그 방향이 "빠져나가는 운동"이다. golden spiral 로 단위구를 촘촘히 sampling한다.
 // charLen 은 모멘트(mz)와 힘(f)의 단위를 맞추는 특성 길이.
 export const positiveSpanTest = (
     wrenches: Wrench3[],

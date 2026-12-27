@@ -15,7 +15,7 @@ const AXIS_YELLOW = new Color3(0.95, 0.75, 0.15);
 const cssColor = (c: Color3) =>
     `rgb(${Math.round(c.r * 255)}, ${Math.round(c.g * 255)}, ${Math.round(c.b * 255)})`;
 
-// RViz2 의 rotate 링: 사선 줄무늬 패턴이 든 hoop 밴드 (캡 없는 원통 옆면). 축 둘레를 도는 자유도 표시.
+// RViz2 의 rotate 링: 사선 줄무늬 패턴이 든 hoop 밴드 (캡 없는 원통 옆면). 축 둘레를 도는 DoF 표시.
 const StripedRing = ({name, color, ringR, band = 0.26}: {
     name: string; color: Color3; ringR: number; band?: number;
 }) => {
@@ -105,7 +105,7 @@ const PrismaticAxis = ({name, length = 2.6}: {name: string; length?: number}) =>
     </>
 );
 
-// 손목 축 하나: 노란 축봉이 wrist center 를 관통하고, 도는 축 색의 줄무늬 링을 두른다.
+// 손목 축 하나: 노란 축봉이 wrist center 를 penetration하고, 도는 축 색의 줄무늬 링을 두른다.
 const WristAxis = ({name, ringColor, ringR, rotation}: {
     name: string; ringColor: Color3; ringR: number; rotation: Vector3;
 }) => (
@@ -132,7 +132,7 @@ const Wrist = () => (
     </>
 );
 
-// 공통 하체: 받침대 + J1(수직 요, 축 표시) + 어깨 J2(피치, 축 표시).
+// 공통 하체: 받침대 + J1(수직 요, 축 표시) + 어깨 J2(pitch, 축 표시).
 const LowerBody = ({name, children}: {name: string; children?: ReactNode}) => (
     <>
         <cylinder name={`${name}-pedestal`} diameter={2.1} height={0.4} tessellation={32}
@@ -231,7 +231,7 @@ const ArmScene = ({canvasClassName, kind}: SceneProps) => {
                 {" · "}
                 <span className="font-semibold">
                     {t("striped ring: rotation, colored like the triad axis it turns about (double arrow = sliding)",
-                        "줄무늬 링: 회전 (색은 회전축에 해당하는 RGB 축의 색 · 양방향 화살표는 직선 이동)")}
+                        "줄무늬 링: 회전 (색은 회전축에 해당하는 RGB 축의 색 · 양방향 화살표는 병진)")}
                 </span>
                 {" · "}
                 <span style={{color: "#d9453a"}} className="font-semibold">● wrist center</span>

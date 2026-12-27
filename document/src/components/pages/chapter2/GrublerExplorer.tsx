@@ -7,9 +7,9 @@ import {useLang, useTr} from "../../../libs/i18n";
 import {circleCircleIntersect} from "../../../libs/planarArm";
 import {CanvasColors, useCanvasColors} from "../../../libs/useTheme";
 
-// Grübler 공식을 책 예제 2.3~2.8 의 메커니즘들에 대입해 보는 갤러리. 각 스키매틱은
-// 정확히 자기 자유도 개수만큼의 독립 입력(사인 파형)으로 움직인다 — 구동 관절은 accent,
-// loop closure 로 끌려오는 수동 관절은 주황으로 Ch.1 의 범례와 통일한다.
+// Grübler's formula를 책 예제 2.3~2.8 의 메커니즘들에 대입해 보는 갤러리. 각 스키매틱은
+// 정확히 자기 DoF 개수만큼의 독립 입력(사인 파형)으로 움직인다 — 구동 관절은 accent,
+// loop closure 로 끌려오는 passive 관절은 주황으로 Ch.1 의 범례와 통일한다.
 const W = 340, H = 210;
 const PASSIVE_COLOR = "#f2a63a";
 
@@ -24,63 +24,63 @@ interface Mech {
 const MECHS: Mech[] = [
     {
         key: "fourbar",
-        name: {en: "four-bar", ko: "4절 링크"},
+        name: {en: "four-bar", ko: "four-bar linkage"},
         counts: {
             en: "m = 3 (planar), N = 4 (3 links + ground), J = 4 revolute joints (fᵢ = 1) → 1 input drives all",
-            ko: "m = 3 (평면), N = 4 (링크 3 + 그라운드), J = 4 revolute 관절 (fᵢ = 1) → 입력 1개면 전부 움직인다",
+            ko: "m = 3 (평면), N = 4 (링크 3 + 지면), J = 4 revolute 관절 (fᵢ = 1) → 입력 1개면 전부 움직인다",
         },
-        formula: String.raw`\mathrm{dof} = 3(4-1-4) + 4 = 1`,
+        formula: String.raw`\mathrm{DoF} = 3(4-1-4) + 4 = 1`,
     },
     {
         key: "slidercrank",
-        name: {en: "slider–crank", ko: "슬라이더–크랭크"},
+        name: {en: "slider–crank", ko: "slider–crank"},
         counts: {
             en: "m = 3, N = 4, J = 4 (3 revolute + 1 prismatic, all fᵢ = 1) → 1 input",
             ko: "m = 3, N = 4, J = 4 (revolute 3 + prismatic 1, 모두 fᵢ = 1) → 입력 1개",
         },
-        formula: String.raw`\mathrm{dof} = 3(4-1-4) + 4 = 1`,
+        formula: String.raw`\mathrm{DoF} = 3(4-1-4) + 4 = 1`,
     },
     {
         key: "krchain",
-        name: {en: "3R serial chain", ko: "3R 직렬 체인"},
+        name: {en: "3R serial chain", ko: "3R serial chain"},
         counts: {
             en: "m = 3, N = k+1 = 4, J = k = 3 revolute joints → all 3 joints move independently",
             ko: "m = 3, N = k+1 = 4, J = k = 3 revolute 관절 → 관절 3개가 제각기 독립으로 움직인다",
         },
-        formula: String.raw`\mathrm{dof} = 3(4-1-3) + 3 = 3`,
+        formula: String.raw`\mathrm{DoF} = 3(4-1-3) + 3 = 3`,
     },
     {
         key: "fivebar",
-        name: {en: "five-bar", ko: "5절 링크"},
+        name: {en: "five-bar", ko: "five-bar linkage"},
         counts: {
             en: "m = 3, N = 5 (4 links + ground), J = 5 revolute joints → 2 independent crank inputs",
-            ko: "m = 3, N = 5 (링크 4 + 그라운드), J = 5 revolute 관절 → 독립 크랭크 입력 2개",
+            ko: "m = 3, N = 5 (링크 4 + 지면), J = 5 revolute 관절 → 독립 crank 입력 2개",
         },
-        formula: String.raw`\mathrm{dof} = 3(5-1-5) + 5 = 2`,
+        formula: String.raw`\mathrm{DoF} = 3(5-1-5) + 5 = 2`,
     },
     {
         key: "parallelogram",
-        name: {en: "parallelogram", ko: "평행사변형 링크"},
+        name: {en: "parallelogram", ko: "parallelogram linkage"},
         counts: {
-            en: "m = 3, N = 5, J = 6 revolute joints. It still moves with 1 DOF.",
-            ko: "m = 3, N = 5, J = 6 revolute 관절. 그런데도 자유도 1로 움직인다.",
+            en: "m = 3, N = 5, J = 6 revolute joints. It still moves with 1 DoF.",
+            ko: "m = 3, N = 5, J = 6 revolute 관절. 그런데도 DoF 1로 움직인다.",
         },
-        formula: String.raw`\mathrm{dof} = 3(5-1-6) + 6 = 0 \;\;(\text{actual: } 1)`,
+        formula: String.raw`\mathrm{DoF} = 3(5-1-6) + 6 = 0 \;\;(\text{actual: } 1)`,
         note: {
             en: "The middle link duplicates a constraint, so the joint constraints are not independent and " +
-                "Grübler gives only a lower bound. Remove any one parallel link (N = 4, J = 4) → 1 DOF.",
-            ko: "가운데 링크는 이미 있는 제약을 반복한다. 그래서 관절 제약들이 독립이 아니고, Grübler 공식은 하한만 " +
-            "준다. 평행 링크 하나를 지우고(N = 4, J = 4) 다시 세면 자유도 1이 나온다.",
+                "Grübler gives only a lower bound. Remove any one parallel link (N = 4, J = 4) → 1 DoF.",
+            ko: "가운데 링크는 이미 있는 제약을 반복한다. 그래서 관절 제약들이 독립이 아니고, Grübler's formula는 lower bound만 " +
+            "준다. 평행한 링크 하나를 지우고(N = 4, J = 4) 다시 세면 DoF 1이 나온다.",
         },
     },
     {
         key: "stewart",
         name: {en: "Stewart–Gough", ko: "Stewart–Gough"},
         counts: {
-            en: "m = 6 (spatial), N = 14, J = 18: six U (fᵢ=2) + six P (fᵢ=1) + six S (fᵢ=3) → the platform moves with full 6 DOF (3 shown in this side view)",
-            ko: "m = 6 (공간), N = 14, J = 18: U 6개 (fᵢ=2) + P 6개 (fᵢ=1) + S 6개 (fᵢ=3) → 플랫폼이 6자유도로 움직인다 (이 측면도에는 3개만 보인다)",
+            en: "m = 6 (spatial), N = 14, J = 18: six U (fᵢ=2) + six P (fᵢ=1) + six S (fᵢ=3) → the platform moves with full 6 DoF (3 shown in this side view)",
+            ko: "m = 6 (공간), N = 14, J = 18: U 6개 (fᵢ=2) + P 6개 (fᵢ=1) + S 6개 (fᵢ=3) → 플랫폼이 6-DoF로 움직인다 (이 측면도에는 3개만 보인다)",
         },
-        formula: String.raw`\mathrm{dof} = 6(14-1-18) + 6(1) + 6(2) + 6(3) = 6`,
+        formula: String.raw`\mathrm{DoF} = 6(14-1-18) + 6(1) + 6(2) + 6(3) = 6`,
     },
 ];
 
@@ -99,13 +99,13 @@ const joint = (key: string, p: P, colors: CanvasColors, kind: "fixed" | "actuate
 // 픽셀 좌표는 y 아래 방향이므로 각도는 (cos, -sin) 으로 편다.
 const polar = (o: P, r: number, th: number): P => ({x: o.x + r * Math.cos(th), y: o.y - r * Math.sin(th)});
 
-// 각 메커니즘의 시각 t 에서의 스키매틱. 입력(사인 파형) 수 == 자유도 수.
+// 각 메커니즘의 시각 t 에서의 스키매틱. 입력(사인 파형) 수 == DoF 수.
 const Schematic = ({mech, t}: {mech: string; t: number}) => {
     const colors = useCanvasColors();
     const g = colors.muted;
     switch (mech) {
         case "fourbar": {
-            // 크랭크-로커 (Grashof): 크랭크 하나(입력 1)가 완전 회전, 커플러·로커는 종속.
+            // crank-rocker (Grashof): crank 하나(입력 1)가 완전 회전, coupler·rocker는 종속.
             const P0: P = {x: 105, y: 170}, P3: P = {x: 245, y: 170};
             const A = polar(P0, 45, 1.1 * t);
             const hit = circleCircleIntersect(A, 140, P3, 95, -1);
@@ -135,7 +135,7 @@ const Schematic = ({mech, t}: {mech: string; t: number}) => {
             </>;
         }
         case "krchain": {
-            // 3개의 독립 사인 입력 — 자유도 3.
+            // 3개의 독립 사인 입력 — DoF 3.
             const base: P = {x: 100, y: 185};
             const th1 = 1.2 + 0.5 * Math.sin(0.9 * t);
             const th2 = -0.5 + 0.6 * Math.sin(1.4 * t + 1);
@@ -153,7 +153,7 @@ const Schematic = ({mech, t}: {mech: string; t: number}) => {
             </>;
         }
         case "fivebar": {
-            // 두 크랭크가 독립 입력(자유도 2), 꼭짓점 B 는 loop closure 로 종속.
+            // 두 crank가 독립 입력(DoF 2), 꼭짓점 B 는 loop closure 로 종속.
             const P0: P = {x: 125, y: 180}, P4: P = {x: 225, y: 180};
             const th1 = 1.9 + 0.55 * Math.sin(0.9 * t);
             const th2 = 1.25 + 0.55 * Math.sin(1.4 * t + 1.3);
@@ -173,7 +173,7 @@ const Schematic = ({mech, t}: {mech: string; t: number}) => {
             </>;
         }
         case "parallelogram": {
-            // 실제 자유도 1: 각 ψ 하나가 평행 링크 셋을 함께 움직인다 (Grübler 는 0 이라 답한다).
+            // 실제 DoF 1: 각 ψ 하나가 평행 링크 셋을 함께 움직인다 (Grübler 는 0 이라 답한다).
             const psi = 1.15 + 0.35 * Math.sin(1.1 * t);
             const bases: P[] = [{x: 80, y: 175}, {x: 175, y: 175}, {x: 270, y: 175}];
             const tops = bases.map((b) => polar(b, 115, psi));
@@ -188,7 +188,7 @@ const Schematic = ({mech, t}: {mech: string; t: number}) => {
             </>;
         }
         case "stewart": {
-            // 측면도라 6자유도 중 3개(가로 sway·세로 heave·기울기 roll)만 보인다.
+            // 측면도라 6-DoF 중 3개(가로 sway·세로 heave·기울기 roll)만 보인다.
             // 다리(UPS)는 프리즘 관절이라 길이가 늘어나는 것으로 구동을 표현한다.
             const dx = 14 * Math.sin(0.8 * t);
             const dy = 10 * Math.sin(1.3 * t + 1);
@@ -298,8 +298,8 @@ const GrublerExplorer = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "Grübler's formula, worked out · each mechanism needs as many inputs as it has DOF",
-            "Grübler 공식 대입 연습 · 각 메커니즘을 움직이는 데 필요한 입력 수는 자유도와 같다",
+            "Grübler's formula, worked out · each mechanism needs as many inputs as it has DoF",
+            "Grübler's formula 대입 연습 · 각 메커니즘을 움직이는 데 필요한 입력 수는 DoF와 같다",
         )}
         tight
         bodyClassName="w-fit"

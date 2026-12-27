@@ -1,7 +1,7 @@
 import {BlockMath, InlineMath} from "../../components/math/Tex";
 import CorLabeler from "../../components/pages/chapter12/CorLabeler";
 import ForceClosureTwoFinger from "../../components/pages/chapter12/ForceClosureTwoFinger";
-import FormClosureLab from "../../components/pages/chapter12/FormClosureLab";
+import FormClosure from "../../components/pages/chapter12/FormClosure";
 import FrictionConeIncline from "../../components/pages/chapter12/FrictionConeIncline";
 import MeterStickTrick from "../../components/pages/chapter12/MeterStickTrick";
 import SpanExplorer from "../../components/pages/chapter12/SpanExplorer";
@@ -39,7 +39,7 @@ const Chapter12 = () => {
                 ko={<ul className="list-disc pl-6 space-y-1">
                     <li><strong>Contact kinematics</strong>: 강체들이 서로 뚫고 들어가지 않으면서 어떻게 움직일 수
                         있는지, 그리고 각 접촉이 구르는지(R), 미끄러지는지(S), 떨어지는지(B)를 다룬다.</li>
-                    <li><strong>접촉력 모델</strong>: 접촉이 어떤 수직력과 마찰력을 전달할 수 있는지를 나타낸다.</li>
+                    <li><strong>접촉력 모델</strong>: 접촉이 어떤 normal force와 마찰력을 전달할 수 있는지를 나타낸다.</li>
                     <li><strong>강체 dynamics</strong> (8장): 위의 두 가지를 물체의 운동과 연결한다.</li>
                 </ul>}
             />
@@ -49,7 +49,7 @@ const Chapter12 = () => {
                     <InlineMath math='A = \{a_1, \ldots, a_j\} \subset \mathbb{R}^n'/>:
                 </p>}
                 ko={<p>
-                    시작하기 전에, 이 챕터 전체에서 쓰이는 선형대수 정의를 정리해 두자. 벡터 집합{" "}
+                    시작하기 전에, 이 챕터 전체에서 쓰이는 선형대수 정의를 정리한다. 벡터 집합{" "}
                     <InlineMath math='A = \{a_1, \ldots, a_j\} \subset \mathbb{R}^n'/>에 대해:
                 </p>}
             />
@@ -80,7 +80,7 @@ const Chapter12 = () => {
                     <InlineMath math='n'/>개뿐이면 모든{" "}
                     <InlineMath math='i'/>에 대해 <InlineMath math='a_i^{\mathrm T} c \le 0'/>인 방향{" "}
                     <InlineMath math='c'/>를 항상 찾을 수 있다. 그러면 계수가 0 이상인 조합으로는{" "}
-                    <InlineMath math='c'/> 방향을 만들 수 없다. 반면 직교 기저{" "}
+                    <InlineMath math='c'/> 방향을 만들 수 없다. 반면 orthogonal basis{" "}
                     <InlineMath math='a_1, \ldots, a_n'/>에 <InlineMath math='a_{n+1} = -\sum a_i'/>를 하나 더하면
                     모든 방향을 만들 수 있다. 이 사실에서 grasp에 필요한 최소 접촉 개수가 나온다.
                 </p>}
@@ -102,11 +102,11 @@ const Chapter12 = () => {
                 </p>}
                 ko={<p>
                     두 강체의 configuration을 <InlineMath math='q_1, q_2'/>라 하고{" "}
-                    <InlineMath math='q = (q_1, q_2)'/>로 묶은 뒤, <strong>거리 함수</strong>{" "}
-                    <InlineMath math='d(q)'/>를 정의하자. 떨어져 있으면 양수, 닿으면 0, 뚫고 들어가면 음수다.{" "}
+                    <InlineMath math='q = (q_1, q_2)'/>로 묶은 뒤, <strong>distance function</strong>{" "}
+                    <InlineMath math='d(q)'/>를 정의한다. 떨어져 있으면 양수, 닿으면 0, 뚫고 들어가면 음수다.{" "}
                     <InlineMath math='d > 0'/>인 동안은 자유롭게 움직인다. <InlineMath math='d = 0'/>이 되면
                     접촉이 어떻게 될지는 시간 미분으로 판단한다. <InlineMath math='\dot d > 0'/>이면 떨어지는 중,{" "}
-                    <InlineMath math='\dot d < 0'/>이면 관통(불가능), <InlineMath math='\dot d = 0'/>이면{" "}
+                    <InlineMath math='\dot d < 0'/>이면 penetration(불가능), <InlineMath math='\dot d = 0'/>이면{" "}
                     <InlineMath math='\ddot d'/>를 보고, 그다음도 마찬가지다. 모든 미분이 0일 때만 접촉이
                     유지된다.
                 </p>}
@@ -124,11 +124,11 @@ const Chapter12 = () => {
                 ko={<p>
                     미분하면 <InlineMath math='\dot d = \frac{\partial d}{\partial q}\dot q'/>,{" "}
                     <InlineMath math='\ddot d = \dot q^{\mathrm T}\frac{\partial^2 d}{\partial q^2}\dot q + \frac{\partial d}{\partial q}\ddot q'/>다.
-                    기울기 <InlineMath math='\partial d/\partial q'/>가 <strong>접촉 normal</strong> 정보이고, 2차
-                    미분은 접촉점에서 두 몸의 <strong>곡률</strong> 정보다. 이 챕터에서는 normal만 안다고
-                    가정하므로 <InlineMath math='\dot d'/>까지만 분석한다. 그래서 <strong>1차(first-order)
-                    분석</strong>이라 부른다. 이제 <InlineMath math='\dot d \ge 0'/>을 계산에 쓸 수 있는 식으로
-                    바꿔 보자:
+                    기울기 <InlineMath math='\partial d/\partial q'/>가 <strong>contact normal</strong> 정보이고, 2차
+                    미분은 접촉점에서 두 물체의 <strong>curvature</strong> 정보다. 이 챕터에서는 normal만 안다고
+                    가정하므로 <InlineMath math='\dot d'/>까지만 분석한다. 그래서 <strong>first-order
+                    analysis</strong>이라 부른다. 이제 <InlineMath math='\dot d \ge 0'/>을 계산에 쓸 수 있는
+                    식으로 바꾼다:
                 </p>}
             />
             <T
@@ -156,8 +156,8 @@ const Chapter12 = () => {
                         forces in later sections.</li>
                 </ol>}
                 ko={<ol className="list-decimal pl-6 space-y-2">
-                    <li><InlineMath math='\hat n \in \mathbb{R}^3'/>을 단위 접촉 normal로 잡되 <em>몸 A 안쪽으로</em>{" "}
-                        향하게 하고, 각 몸의 접촉점을 <InlineMath math='p_A, p_B'/>라 하자 (지금은 같은 점이지만
+                    <li><InlineMath math='\hat n \in \mathbb{R}^3'/>을 단위 contact normal로 잡되 <em>물체 A 안쪽으로</em>{" "}
+                        향하게 하고, 각 물체의 접촉점을 <InlineMath math='p_A, p_B'/>라 한다 (지금은 같은 점이지만
                         속도는 다를 수 있다). 뚫고 들어가지 않는다는 것은 normal 방향 상대 속도가 0 이상이라는
                         뜻이다:
                         <div className="overflow-x-auto">
@@ -166,12 +166,12 @@ const Chapter12 = () => {
                     <li>점의 속도를 twist <InlineMath math='\mathcal{V}_A = (\omega_A, v_A)'/>,{" "}
                         <InlineMath math='\mathcal{V}_B'/>로 쓴다 (이 챕터의 twist·wrench는 전부 space frame
                         기준이다): <InlineMath math='\dot p_A = v_A + \omega_A \times p_A'/>, B도 마찬가지.</li>
-                    <li>Normal을 <strong>단위 수직력의 wrench</strong>{" "}
+                    <li>Normal을 <strong>단위 normal force의 wrench</strong>{" "}
                         <InlineMath math='F = ([p_A]\hat n,\; \hat n) = (m, f)'/>로 나타낸다. 2단계를 1단계에
                         대입해 정리하면 <InlineMath math='F'/>와 상대 twist의 내적이 된다:
                         <div className="overflow-x-auto">
                             <BlockMath math={`F^{\\mathrm T}(\\mathcal{V}_A - \\mathcal{V}_B) \\ge 0
-                            \\qquad \\text{(관통 금지)}`}/>
+                            \\qquad \\text{(penetration 금지)}`}/>
                         </div>
                         Kinematics만 다루므로 힘은 아직 나오지 않았다. 다만 wrench 표기{" "}
                         <InlineMath math='F'/>를 미리 도입해 두면 뒤에서 접촉력을 다룰 때 같은 식을 그대로 쓸 수 있다.</li>
@@ -194,11 +194,11 @@ const Chapter12 = () => {
                     등호가 성립할 때가 접촉이 유지되는 경우다.{" "}
                     <InlineMath math='F^{\mathrm T}(\mathcal{V}_A - \mathcal{V}_B) = 0'/>인 twist를{" "}
                     <strong>roll–slide 운동</strong>이라 하고, 접촉점이 같이 움직이는지로 다시 나눈다.{" "}
-                    <InlineMath math='\dot p_A = \dot p_B'/>면 <strong>구름</strong> (라벨{" "}
+                    <InlineMath math='\dot p_A = \dot p_B'/>면 <strong>rolling</strong> (라벨{" "}
                     <InlineMath math='\mathsf{R}'/>, 서로 안 움직이는 sticking 포함), 아니면{" "}
-                    <strong>미끄러짐</strong> (라벨 <InlineMath math='\mathsf{S}'/>), 부등호가 엄격하면{" "}
-                    <strong>떨어짐</strong> (라벨 <InlineMath math='\mathsf{B}'/>)이다. 접촉이{" "}
-                    <InlineMath math='n'/>개면 라벨을 이어 붙인 것이 시스템의 <strong>접촉 모드</strong>가 된다.
+                    <strong>sliding</strong> (라벨 <InlineMath math='\mathsf{S}'/>), 부등호가 엄격하면{" "}
+                    <strong>breaking free</strong> (라벨 <InlineMath math='\mathsf{B}'/>)이다. 접촉이{" "}
+                    <InlineMath math='n'/>개면 라벨을 이어 붙인 것이 시스템의 <strong>contact mode</strong>가 된다.
                     후보는 최대 <InlineMath math='3^n'/>개지만 전부 기하적으로 가능한 것은 아니다.
                 </p>}
             />
@@ -219,15 +219,15 @@ const Chapter12 = () => {
                     becomes a general polytope.
                 </p>}
                 ko={<p>
-                    구체적인 예제로 확인하자. 두 몸이 <InlineMath math='p_A = (1, 2, 0)'/>에서 닿아 있고 normal은 A 안쪽으로 <InlineMath math='\hat n = (0, 1, 0)'/>이다.{" "}
+                    구체적인 예제는 다음과 같다. 두 물체가 <InlineMath math='p_A = (1, 2, 0)'/>에서 닿아 있고 normal은 A 안쪽으로 <InlineMath math='\hat n = (0, 1, 0)'/>이다.{" "}
                     <InlineMath math='p_A \times \hat n = (2\cdot 0 - 0\cdot 1,\; 0\cdot 0 - 1\cdot 0,\; 1\cdot 1 - 2\cdot 0) = (0, 0, 1)'/>이므로{" "}
                     <InlineMath math='F = (0, 0, 1, 0, 1, 0)'/>이고, 제약은{" "}
                     <InlineMath math='\omega_{Az} - \omega_{Bz} + v_{Ay} - v_{By} \ge 0'/>이 된다. 12차원 twist
                     공간을 반으로 나누는 부등식이다. B가 고정이고 A가 평면에서만 움직이면{" "}
                     <InlineMath math='\omega_{Az} + v_{Ay} \ge 0'/>으로 줄어서 그림으로 그릴 수 있다. 고정된
-                    접촉 하나가 동차 반공간 <InlineMath math='F_i^{\mathrm T}\mathcal{V}_A \ge 0'/> 하나를
+                    접촉 하나가 homogeneous half-space <InlineMath math='F_i^{\mathrm T}\mathcal{V}_A \ge 0'/> 하나를
                     만든다. 이들의 교집합이 원점을 꼭짓점으로 하는 <strong>polyhedral convex cone</strong>이며, 허용되는
-                    twist의 집합이다. 움직이는 물체가 제약을 만들면 반공간의 경계가 원점에서 벗어나고, 허용 집합은 일반적인
+                    twist의 집합이다. 움직이는 물체가 제약을 만들면 half-space의 경계가 원점에서 벗어나고, 허용 집합은 일반적인
                     polytope가 된다.
                 </p>}
             />
@@ -243,16 +243,16 @@ const Chapter12 = () => {
                     about the contact normal, modeling a deformable fingertip's contact patch.
                 </p>}
                 ko={<p>
-                    면 위의 점 접촉이 아닌 다른 접촉도 결국 점 접촉 여러 개로 환원된다. 볼록 꼭짓점이 오목
-                    꼭짓점에 닿으면 인접한 면마다 점 접촉 하나씩, 선 접촉은 양 끝점 둘, 면 접촉은 접촉 영역의
-                    꼭짓점들로 대신한다. 힘을 명시적으로 다루지 않고 마찰을 흉내 내는 kinematic 모델도 세 가지
-                    있다. <strong>마찰 없는 점 접촉</strong>은 관통 금지만 강제하고, <strong>마찰 있는 점
-                    접촉</strong>은 거기에 구름(no slip)까지, <strong>soft contact</strong>는 접촉 normal 축
-                    둘레의 스핀까지 금지한다. 말랑한 손끝의 접촉면을 흉내 내는 것이다.
+                    면 위의 점 접촉이 아닌 다른 접촉도 결국 점 접촉 여러 개로 환원된다. convex vertex가 concave
+                    vertex에 닿으면 인접한 면마다 점 접촉 하나씩, 선 접촉은 양 끝점 둘, 면 접촉은 접촉 영역의
+                    꼭짓점들로 대신한다. 힘을 명시적으로 다루지 않고 마찰을 모델링하는 kinematic 모델도 세 가지
+                    있다. <strong>frictionless point contact</strong>는 penetration 금지만 강제하고, <strong>point
+                    contact with friction</strong>은 거기에 rolling 조건(no slip)까지, <strong>soft contact</strong>는 contact normal 축
+                    둘레의 스핀까지 금지한다. 변형되는 손끝의 접촉면을 나타낸다.
                 </p>}
             />
 
-            <T en={<h2>Planar Twists as Rotation Centers</h2>} ko={<h2>평면 twist와 CoR</h2>}/>
+            <T en={<h2>Planar Twists as Rotation Centers</h2>} ko={<h2>평면 Twist와 CoR</h2>}/>
             <T
                 en={<p>
                     Planar problems can be solved graphically. A planar twist{" "}
@@ -265,7 +265,7 @@ const Chapter12 = () => {
                 ko={<p>
                     평면 문제는 그림으로 풀 수 있다. 평면 twist{" "}
                     <InlineMath math='\mathcal{V} = (\omega_z, v_x, v_y)'/>는 속도의 크기를 무시하면 한 점을 중심으로
-                    한 순수 회전이다. 그 점이 <strong>회전 중심(CoR)</strong>이다. 속도가 0인 점{" "}
+                    한 순수 회전이다. 그 점이 <strong>center of rotation(CoR)</strong>이다. 속도가 0인 점{" "}
                     <InlineMath math='c'/>를 구하면 된다. 점 <InlineMath math='c'/>의 속도는{" "}
                     <InlineMath math='(v_x - \omega_z c_y,\; v_y + \omega_z c_x)'/>이고, 두 성분을 0으로 놓으면 다음을 얻는다.
                 </p>}
@@ -289,10 +289,10 @@ const Chapter12 = () => {
                 ko={<p>
                     (<InlineMath math='\omega_z = 0'/>이면 평행이동이고, CoR이 무한대에 있는 경우다.) 속도
                     크기를 무시하면 twist 하나가 '+'(반시계), '−'(시계), 또는 평행이동 방향 하나로 표시된 CoR이
-                    된다. 이렇게 하면 3차원이라 그리기 어려운 동차 twist cone이{" "}
-                    <strong>평면 위에서 부호가 붙은 CoR들의 볼록 영역</strong>으로 바뀐다. 접촉 라벨도 함께 옮겨진다.
+                    된다. 이렇게 하면 3차원이라 그리기 어려운 homogeneous twist cone이{" "}
+                    <strong>평면 위에서 부호가 붙은 CoR들의 convex region</strong>으로 바뀐다. contact label도 함께 옮겨진다.
                     고정 접촉 하나에 대해 normal 선 위의 CoR은 '±', 안쪽 normal의 왼쪽은 '+', 오른쪽은 '−'이고,
-                    각 CoR에는 그 회전이 만들어 내는 접촉 라벨 <InlineMath math='\mathsf{B}'/>,{" "}
+                    각 CoR에는 그 회전이 만들어 내는 contact label <InlineMath math='\mathsf{B}'/>,{" "}
                     <InlineMath math='\mathsf{S_l}'/>, <InlineMath math='\mathsf{S_r}'/> (왼쪽/오른쪽으로
                     미끄러짐), <InlineMath math='\mathsf{R}'/>이 붙는다. 접촉이 여러 개면 라벨이 서로 모순되지 않는
                     영역만 남긴다.
@@ -304,16 +304,16 @@ const Chapter12 = () => {
                     One caution applies to the whole chapter: first-order analysis ignores curvature.
                     Some motions it calls roll–slide are actually blocked (or freed) once second-order geometry is
                     considered; a body first-order analysis says can rotate may in fact be immobilized by curved
-                    contacts. Breaking and penetrating verdicts remain valid at any order. Only a roll–slide verdict can be
+                    contacts. A breaking or penetrating classification remains valid at any order. Only a roll–slide classification can be
                     changed by higher-order analysis. So if first-order analysis shows form closure, the body is in form
                     closure.
                 </p>}
                 ko={<p>
-                    챕터 전체에 적용되는 주의사항이 하나 있다. 1차 분석은 곡률을 반영하지 못한다. 1차 분석이
-                    roll–slide로 판정한 운동이 곡률까지 고려하면 사실은 불가능하기도 하고, 1차 분석으로는 회전이
-                    가능해 보이는 몸이 실제로는 곡면 접촉 때문에 고정되어 있기도 하다. 떨어짐(B)과
-                    관통 판정은 어떤 차수의 분석에서도 뒤집히지 않는다. Roll–slide 판정만 고차 분석에서 바뀔 수
-                    있다. 따라서 1차 분석으로 form closure라는 결론이 나면 고차 분석에서도 바뀌지 않는다.
+                    챕터 전체에 적용되는 주의사항이 하나 있다. first-order analysis는 curvature를 반영하지 못한다. first-order analysis가
+                    roll–slide로 판정한 운동이 curvature까지 고려하면 사실은 불가능하기도 하고, first-order analysis로는 회전이
+                    가능해 보이는 물체가 실제로는 곡면 접촉 때문에 고정되어 있기도 하다. breaking free(B)와
+                    penetration 판정은 어떤 차수의 분석에서도 뒤집히지 않는다. Roll–slide 판정만 higher-order analysis에서 바뀔 수
+                    있다. 따라서 first-order analysis로 form closure라는 결론이 나면 higher-order analysis에서도 바뀌지 않는다.
                 </p>}
             />
 
@@ -327,7 +327,7 @@ const Chapter12 = () => {
                 ko={<p>
                     고정된 접촉들이 물체의 모든 운동을 기하만으로 막으면 그 물체는 <strong>form closure</strong> 상태다. 이때
                     허용 twist cone은 점 <InlineMath math='\mathcal{V} = 0'/> 하나뿐이다. Wrench로 표현하면, 접촉 wrench들이
-                    wrench 공간 전체를 positively span해야 한다:
+                    wrench space 전체를 positively span해야 한다:
                 </p>}
             />
             <div className="overflow-x-auto">
@@ -344,9 +344,9 @@ const Chapter12 = () => {
                     surfaces of revolution.
                 </p>}
                 ko={<p>
-                    앞에서 정리한 사실 2가 여기서 쓰인다. <InlineMath math='\mathbb{R}^n'/>을 positively span하려면 최소 <InlineMath math='n+1'/>개가 필요하므로, <strong>1차 form closure에는 평면 몸이면
-                    접촉 4개, 공간 몸이면 7개가 최소</strong>다. 접촉을 아무리 늘려도 form closure가 불가능한
-                    몸도 있다. 원판은 몇 개의 접촉으로 잡아도 중심 둘레로 돌 수 있다. 이런 물체를{" "}
+                    앞에서 정리한 사실 2가 여기서 쓰인다. <InlineMath math='\mathbb{R}^n'/>을 positively span하려면 최소 <InlineMath math='n+1'/>개가 필요하므로, <strong>1차 form closure에는 평면 물체면
+                    접촉 4개, 공간 물체면 7개가 최소</strong>다. 접촉을 아무리 늘려도 form closure가 불가능한
+                    물체도 있다. 원판은 몇 개의 접촉으로 잡아도 중심 둘레로 돌 수 있다. 이런 물체를{" "}
                     <em>exceptional</em>하다고 하며, 구나 원기둥처럼 표면이 회전면인 물체가 모두 여기에 속한다.
                 </p>}
             />
@@ -400,14 +400,14 @@ const Chapter12 = () => {
                 </p>}
                 ko={<p>
                     따라서 form closure다. 오른쪽 손가락을 구멍의 오른쪽 아래 구석으로 옮기면 LP의 해가
-                    존재하지 않고, 실제로 몸이 아래로 미끄러질 수 있다. Form closure인 두 grasp의 품질은
+                    존재하지 않고, 실제로 물체가 아래로 미끄러질 수 있다. Form closure인 두 grasp의 품질은
                     다음처럼 비교한다. 접촉력마다 상한 <InlineMath math='f_i \le f_{i,\max}'/>을 두면 접촉들이
-                    만들 수 있는 합성 wrench가 볼록 집합을 이루는데, 원점을 중심으로 이 집합 안에 들어가는 가장
+                    만들 수 있는 합성 wrench가 convex set을 이루는데, 원점을 중심으로 이 집합 안에 들어가는 가장
                     큰 공의 반지름을 품질 점수로 삼는다 (모멘트는 특성 길이 <InlineMath math='r'/>로 나눠 힘
-                    단위로 맞춘다). 공이 클수록 어느 방향의 외란이든 그 크기까지는 확실히 버틸 수 있다.
+                    단위로 맞춘다). 공이 클수록 어느 방향의 disturbance든 그 크기까지는 확실히 버틸 수 있다.
                 </p>}
             />
-            <FormClosureLab/>
+            <FormClosure/>
 
             <T en={<h2>Friction and Wrench Cones</h2>} ko={<h2>마찰과 Wrench Cone</h2>}/>
             <T
@@ -418,8 +418,8 @@ const Chapter12 = () => {
                     opposite the slip. For a normal along <InlineMath math='\hat z'/>, the transmissible forces
                 </p>}
                 ko={<p>
-                    <strong>Coulomb 마찰</strong> 모델에서 접선력은{" "}
-                    <InlineMath math='f_t \le \mu f_n'/>을 만족하고, 마찰 계수 <InlineMath math='\mu'/>는 보통
+                    <strong>Coulomb 마찰</strong> 모델에서 tangential force는{" "}
+                    <InlineMath math='f_t \le \mu f_n'/>을 만족하고, friction coefficient <InlineMath math='\mu'/>는 보통
                     0.1에서 1 사이다. 미끄러지는 동안에는 <InlineMath math='f_t = \mu f_n'/>이고 방향은 미끄러지는
                     방향의 반대다. Normal이 <InlineMath math='\hat z'/> 방향이면 전달 가능한 힘은 다음을 만족한다.
                 </p>}
@@ -437,8 +437,8 @@ const Chapter12 = () => {
                     grasp. Planar cones need no approximation: they are the positive span of their two edges.
                 </p>}
                 ko={<p>
-                    이 집합은 반각이 <InlineMath math='\alpha = \tan^{-1}\mu'/>인 <strong>friction cone</strong>이다.
-                    선형 계산에 넣으려면 원뿔을 다면체 뿔로 근사한다 (예:{" "}
+                    이 집합은 half-angle이 <InlineMath math='\alpha = \tan^{-1}\mu'/>인 <strong>friction cone</strong>이다.
+                    선형 계산에 넣으려면 cone을 polyhedral cone으로 근사한다 (예:{" "}
                     <InlineMath math='(\pm\mu, 0, 1)'/>, <InlineMath math='(0, \pm\mu, 1)'/> 네 모서리의 positive
                     span). 내접 근사는 마찰을 실제보다 작게 보므로, grasp를 보장해야 할 때 안전한 쪽이다. 평면
                     cone은 모서리 두 개의 positive span과 같으므로 근사할 필요가 없다.
@@ -464,11 +464,11 @@ const Chapter12 = () => {
                     <InlineMath math='F = ([p]f, f)'/>가 되므로 friction cone은 <strong>wrench cone</strong>이
                     되고, 접촉이 여럿이면 <strong>composite wrench cone</strong>{" "}
                     <InlineMath math='\mathrm{pos}(\{WC_i\})'/>, 즉 접촉들이 물체에 가할 수 있는 모든 wrench의 집합이
-                    된다. 평면 wrench는 그림으로 계산할 수 있다. 힘 성분이 있는 wrench는 작용선을 따라 놓인
-                    화살표 하나다 (작용선 위에서 화살표를 밀어도 같은 wrench다). 두 wrench의 합은 두 화살표를
-                    작용선의 교점까지 밀고 가서 벡터로 더하면 된다. Wrench의 <em>cone</em>은{" "}
-                    <strong>moment labeling</strong>으로 그린다. 모든 기저 wrench가 그 점에 대해 0 이상의
-                    모멘트를 만들면 '+', 0 이하면 '−', 작용선 위면 '±'로 표시하고, 부호가 엇갈리면 비워 둔다.
+                    된다. 평면 wrench는 그림으로 계산할 수 있다. 힘 성분이 있는 wrench는 line of action을 따라 놓인
+                    화살표 하나다 (line of action 위에서 화살표를 밀어도 같은 wrench다). 두 wrench의 합은 두 화살표를
+                    line of action의 교점까지 밀고 가서 벡터로 더하면 된다. Wrench의 <em>cone</em>은{" "}
+                    <strong>moment labeling</strong>으로 그린다. 모든 basis wrench가 그 점에 대해 0 이상의
+                    모멘트를 만들면 '+', 0 이하면 '−', line of action 위면 '±'로 표시하고, 부호가 엇갈리면 비워 둔다.
                     라벨이 일관되게 남은 영역이 cone을 나타낸다. Twist를 CoR로 그리는 방법과 dual 관계다.
                 </p>}
             />
@@ -486,7 +486,7 @@ const Chapter12 = () => {
                     cones</em>. In space, <strong>three</strong> frictional contacts can suffice, under the condition in this theorem:
                 </p>}
                 ko={<p>
-                    접촉들의 composite wrench cone이 wrench 공간 전체가 되면, 즉 어떤 외부 wrench든 접촉력으로
+                    접촉들의 composite wrench cone이 wrench space 전체가 되면, 즉 어떤 외부 wrench든 접촉력으로
                     상쇄할 수 있으면 <strong>force closure</strong>다. 판정에는 form closure의 LP를 그대로 쓰되{" "}
                     <InlineMath math='F'/>의 열에 friction cone의 <em>모서리들</em>을 넣는다 (평면은 접촉당 2개,
                     공간은 다면체 근사 후 3개 이상). <InlineMath math='\mu = 0'/>이면 force closure는 form
@@ -536,8 +536,8 @@ const Chapter12 = () => {
                     <li><InlineMath math='N'/> 쪽은 세 접촉력의 normal 성분에 대한 선형 방정식 3개다. 세 접촉이
                         한 직선 위에 있지 않으므로 항상 유일하게 풀리고, cone 제약과도 무관하다.</li>
                     <li><InlineMath math='S'/> 쪽은 <InlineMath math='S'/>가 평면 force closure라서 평면 cone
-                        안에서 풀리고, 같은 closure가 합이 0인 <strong>내부 조임힘</strong>{" "}
-                        <InlineMath math='\eta_i'/>도 준다. 이 조임힘을 넉넉히 더하면 각 접촉의 총 힘을 공간
+                        안에서 풀리고, 같은 closure가 합이 0인 <strong>internal force</strong>{" "}
+                        <InlineMath math='\eta_i'/>도 준다. 이 internal force를 넉넉히 더하면 각 접촉의 총 힘을 공간
                         friction cone 안으로 끌어들일 수 있다. 세게 쥘수록 접선 방향 성분이 상대적으로 작아지기
                         때문이다.</li>
                 </ol>}
@@ -558,13 +558,13 @@ const Chapter12 = () => {
                 </p>}
                 ko={<p>
                     두 가지를 주의해야 한다. 첫째, force closure는 cone들이 어떤 wrench든 만들{" "}
-                    <em>수 있다</em>는 뜻이지, 손의 구동기가 실제로 그 힘을 낸다는 보장은 아니다. Force closure로
-                    잡은 삼각형도 손가락이 충분히 조이지 못하면 떨어진다. 둘째, 마찰 계수는 측정할 때마다 값이
-                    달라지므로, grasp 품질로는 force closure가 유지되는 최소{" "}
+                    <em>수 있다</em>는 뜻이지, 손의 actuator가 실제로 그 힘을 낸다는 보장은 아니다. Force closure로
+                    잡은 삼각형도 손가락이 충분히 조이지 못하면 떨어진다. 둘째, friction coefficient는 측정할 때마다 값이
+                    달라지므로, grasp 품질의 척도로는 force closure가 유지되는 최소{" "}
                     <InlineMath math='\mu'/>를 쓰는 것이 합리적이다. 마지막으로 운동과 힘 사이의{" "}
-                    <strong>쌍대성</strong>이 성립한다. 어느 접촉에서든 운동 등식 제약의 개수와 wrench 자유도의
+                    <strong>duality</strong>가 성립한다. 어느 접촉에서든 motion equality constraint의 개수와 wrench freedom의
                     개수가 같다. <InlineMath math='\mathsf{B}'/>는 운동을 제약하지 않는 대신 힘도 전달하지 못한다.{" "}
-                    <InlineMath math='\mathsf{S}'/>는 운동 제약 1개에 힘 자유도 1개 (미끄러짐 반대쪽 cone
+                    <InlineMath math='\mathsf{S}'/>는 motion constraint 1개에 wrench freedom 1개 (미끄러짐 반대쪽 cone
                     모서리에서 크기만 자유롭다). <InlineMath math='\mathsf{R}'/>은 운동을 전부 제약하는 대신 cone
                     내부의 모든 힘이 허용된다.
                 </p>}
@@ -582,8 +582,8 @@ const Chapter12 = () => {
                     Manipulation에서 잡기는 한 가지 방법일 뿐이다. 유리잔이 놓인 쟁반 나르기, 냉장고를 한쪽
                     모서리로 세워 돌리기, 소파 밀기처럼 잡지 않고 다루는 작업도 많다. 목표는{" "}
                     <em>물체</em>가 원하는 대로 움직이도록 로봇의 운동이나 힘을 고르는 것이고, 그러려면 지금까지의
-                    접촉 kinematics와 마찰 모델을 강체 dynamics와 결합해야 한다. Twist가{" "}
-                    <InlineMath math='\mathcal{V}'/>, 공간 관성이 <InlineMath math='\mathcal{G}'/>인 강체 하나의 식은
+                    contact kinematics와 마찰 모델을 강체 dynamics와 결합해야 한다. Twist가{" "}
+                    <InlineMath math='\mathcal{V}'/>, spatial inertia가 <InlineMath math='\mathcal{G}'/>인 강체 하나의 식은
                     다음과 같다:
                 </p>}
             />
@@ -603,14 +603,14 @@ const Chapter12 = () => {
                     Four examples follow.
                 </p>}
                 ko={<p>
-                    푸는 방법은 <strong>접촉 모드별로 경우를 나누는 것</strong>이다. 가능한 라벨 조합(접촉마다
+                    푸는 방법은 <strong>contact mode별로 경우를 나누는 것</strong>이다. 가능한 라벨 조합(접촉마다
                     R/S/B)을 나열하고, 각 모드에 대해 cone 안의 접촉 wrench와 그 모드의 kinematic 제약에 맞는
                     가속도가 방정식을 만족할 수 있는지 확인한다. 강체와 Coulomb 마찰은 이상화된 모델이라, 가능한 모드가
                     여러 개인 <em>ambiguous</em> 문제나 하나도 없는 <em>inconsistent</em> 문제가 생길 수 있다. 그래도
                     실용적인 문제 대부분에서는 가능한 모드가 하나뿐이다.
-                    움직임이 충분히 느리면 관성항을 무시하고 준정적 균형{" "}
-                    <InlineMath math='F_{\mathrm{ext}} + \sum k_i F_i = 0'/>만 보면 된다. 대표적인 예제 네
-                    가지를 보자.
+                    움직임이 충분히 느리면 관성항을 무시하고 quasistatic balance{" "}
+                    <InlineMath math='F_{\mathrm{ext}} + \sum k_i F_i = 0'/>만 보면 된다. 대표적인 예제는
+                    다음 네 가지다.
                 </p>}
             />
             <T
@@ -632,7 +632,7 @@ const Chapter12 = () => {
                     <InlineMath math='\mu = 1'/>, 위 손가락은 마찰이 없다. 손가락이 가만히 있으면 블록을 못
                     잡는다. 중력과 균형을 이룰 wrench가 composite cone 밖에 있기 때문이며, moment label을 그려
                     보면 알 수 있다. 이제 두 손가락을 왼쪽으로 가속도 <InlineMath math='a_x'/>로 움직이고, 블록이 손가락과
-                    함께 움직이는 모드 RR을 가정하자. 손가락이 내야 할 wrench는{" "}
+                    함께 움직이는 모드 RR을 가정한다. 손가락이 내야 할 wrench는{" "}
                     <InlineMath math='(0, ma_x, 0) - (0, 0, -mg)'/>다. Cone 모서리의 wrench를{" "}
                     <InlineMath math='F_1, F_2, F_3'/>으로 두고{" "}
                     <InlineMath math='k_1F_1 + k_2F_2 + k_3F_3 + (0,0,-mg) = (0, ma_x, 0)'/>을 세우면 미지수가 3개, 방정식이
@@ -645,17 +645,17 @@ const Chapter12 = () => {
             <T
                 en={<p>
                     <strong>The meter-stick trick.</strong> Support a stick on two fingers and slide the right
-                    finger inward. Quasistatic analysis determines the contact mode: the normal forces satisfy a lever balance,
+                    finger inward. Quasistatic analysis determines the contact mode: the normal forces satisfy a moment balance,
                     so the finger farther from the center of mass carries less load. Its friction limit{" "}
                     <InlineMath math='\mu N'/> is smaller, so that finger slips while the more heavily loaded finger
                     sticks. The center of mass therefore always stays between the fingers, and they meet beneath it. If
                     the finger moves fast, the quasistatic assumption no longer holds and the stick can fall.
                 </p>}
                 ko={<p>
-                    <strong>자 마술.</strong> 자를 두 손가락에 얹고 오른손가락을 안쪽으로 민다. 어느 접촉이
-                    미끄러질지는 준정적 분석으로 알 수 있다. 수직력은 지렛대 균형을 따르므로 무게중심에서 먼
-                    손가락에 무게가 덜 실리고, 마찰 한계 <InlineMath math='\mu N'/>도 그만큼 작다. 그래서 그쪽이 미끄러지고, 무게가 더 실린 쪽은 미끄러지지 않는다. 결과적으로 무게중심은 항상 두 손가락
-                    사이에 있고, 두 손가락은 무게중심 밑에서 만난다. 손가락을 빨리 움직이면 준정적
+                    <strong>Meter-stick trick.</strong> 자를 두 손가락에 얹고 오른손가락을 안쪽으로 민다. 어느 접촉이
+                    미끄러질지는 quasistatic 분석으로 알 수 있다. normal force는 moment balance를 따르므로 center of mass에서 먼
+                    손가락에 무게가 덜 실리고, 마찰 한계 <InlineMath math='\mu N'/>도 그만큼 작다. 그래서 그쪽이 미끄러지고, 무게가 더 실린 쪽은 미끄러지지 않는다. 결과적으로 center of mass는 항상 두 손가락
+                    사이에 있고, 두 손가락은 center of mass 밑에서 만난다. 손가락을 빨리 움직이면 quasistatic
                     가정이 깨지고, 그때는 자가 떨어질 수 있다.
                 </p>}
             />
@@ -670,7 +670,7 @@ const Chapter12 = () => {
                     programming.
                 </p>}
                 ko={<p>
-                    <strong>조립체의 안정성.</strong> 돌 세 개짜리 아치는 서 있을 수 있을까? 움직일 수 있는 몸이
+                    <strong>조립체의 안정성.</strong> 돌 세 개로 된 아치가 서 있을 수 있는지 판정하는 문제다. 움직일 수 있는 물체가
                     여러 개면 그림 방법을 쓰기 어렵다. 대신 모든 접촉을 R로 두고 대수적으로 확인한다. 돌마다 wrench
                     균형식 3개씩, 맞닿은 돌 사이의 상호작용 wrench는 크기가 같고 방향이 반대라는 조건 아래, 16개
                     friction cone 모서리의 계수 <InlineMath math='k_i \ge 0'/>가 존재하는지 본다. 이는 linear
@@ -684,14 +684,14 @@ const Chapter12 = () => {
                     it: the peg <strong>jams</strong>. A wrench outside the cone keeps the insertion moving. And if
                     the two friction cones see each other (force closure), the contacts may resist{" "}
                     <em>any</em> wrench depending on the internal force: the peg is <strong>wedged</strong>. A good
-                    insertion strategy keeps the commanded wrench outside the jamming cone.
+                    insertion strategy keeps the commanded wrench outside the composite cone.
                 </p>}
                 ko={<p>
-                    <strong>Peg 삽입.</strong> 힘 제어되는 peg가 구멍과 두 점에서 닿아 있다. 명령한 wrench가
+                    <strong>Peg insertion.</strong> Force-controlled peg가 구멍과 두 점에서 닿아 있다. 명령한 wrench가
                     접촉들의 composite cone 안에 들어가면 구멍이 그 wrench를 상쇄해 peg가 그 자리에 낀다(
                     <strong>jamming</strong>). Cone 밖의 wrench를 명령하면 삽입이 계속 진행된다. 나아가 두
-                    friction cone이 서로 보이면 (force closure) 내부력에 따라 접촉이 <em>어떤</em> wrench든 버틸
-                    수 있는데, 이때 peg는 <strong>wedged</strong> 상태다. 삽입을 잘하려면 명령 wrench를 jamming cone 밖에
+                    접촉을 잇는 선분이 양쪽 friction cone 안에 있으면 (force closure) internal force에 따라 접촉이 <em>어떤</em> wrench든 버틸
+                    수 있는데, 이때 peg는 <strong>wedged</strong> 상태다. 삽입을 잘하려면 명령 wrench를 composite cone 밖에
                     두어야 한다.
                 </p>}
             />

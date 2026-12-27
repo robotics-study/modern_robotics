@@ -4,7 +4,7 @@ import CanvasFigure, {modalCanvasSize} from "../../CanvasFigure";
 import {useCanvasColors} from "../../../libs/useTheme";
 import {useTr} from "../../../libs/i18n";
 
-// impedance 제어가 "렌더링"하는 가상 역학 M ẍ + B ẋ + K x = f_ext 를 직접 만져 보는 1자유도
+// impedance control이 "렌더링"하는 가상 역학 M ẍ + B ẋ + K x = f_ext 를 직접 만져 보는 1-DoF
 // 샌드박스. 카트를 끌고 있는 동안 로봇이 되밀어야 할 힘 f = Kx + Bẋ 를 화살표로 보여주고,
 // 놓으면 선택한 M, B, K 대로 자유 응답이 이어진다. 파라미터를 바꾸면 같은 "놓기"가
 // 통통 튀기도, 젤리처럼 눌리기도, 무거운 문처럼 밀리다 서기도 한다.
@@ -24,10 +24,10 @@ interface Params {
 }
 
 const PRESETS: Array<{name: {en: string; ko: string}; m: number; b: number; k: number}> = [
-    {name: {en: "bouncy spring", ko: "통통 스프링"}, m: 1, b: 1, k: 100},
-    {name: {en: "jelly (overdamped)", ko: "젤리 (overdamped)"}, m: 2, b: 22, k: 30},
-    {name: {en: "heavy door (inertia)", ko: "무거운 문 (관성)"}, m: 10, b: 18, k: 8},
-    {name: {en: "stiff wall (the hard case)", ko: "뻣뻣한 벽 (어려운 경우)"}, m: 0.5, b: 1, k: 200},
+    {name: {en: "underdamped", ko: "underdamped"}, m: 1, b: 1, k: 100},
+    {name: {en: "overdamped", ko: "overdamped"}, m: 2, b: 22, k: 30},
+    {name: {en: "large virtual mass", ko: "큰 virtual mass"}, m: 10, b: 18, k: 8},
+    {name: {en: "stiff virtual wall", ko: "stiff한 virtual wall"}, m: 0.5, b: 1, k: 200},
 ];
 
 interface SceneProps {
@@ -133,13 +133,13 @@ const ImpedanceScene = ({panel = 340}: SceneProps) => {
                     if (!st.dragging) st.v += 3 / paramsRef.current.m;
                 }}
                         className="px-2.5 py-1 rounded-md text-xs font-semibold border border-border text-muted hover:text-[var(--text)] transition-colors">
-                    {t("poke it", "툭 치기")}
+                    {t("apply an impulse", "impulse 가하기")}
                 </button>
             </div>
             <Stage width={W} height={H}
                    className="bg-surface border border-border rounded-lg overflow-hidden">
                 <Layer>
-                    {/* 트랙과 평형점 */}
+                    {/* 트랙과 equilibrium point */}
                     <Line points={[16, cy + 22, W - 16, cy + 22]} stroke={colors.border} strokeWidth={2}/>
                     <Line points={[cx, cy - 26, cx, cy + 22]} stroke={colors.muted} strokeWidth={1}
                           dash={[4, 4]}/>
@@ -164,7 +164,7 @@ const ImpedanceScene = ({panel = 340}: SceneProps) => {
                             onDragMove={(e) => {
                                 const px = e.target.x();
                                 const nx = (px - cx) / scale;
-                                // 드래그 속도를 유한차분으로 추정해 놓는 순간의 초기 속도로 쓴다.
+                                // 드래그 속도를 finite difference로 추정해 놓는 순간의 초기 속도로 쓴다.
                                 if (s.lastPointerX !== null) s.v = (nx - s.x) / (1 / 60);
                                 s.lastPointerX = px;
                                 s.x = nx;
@@ -174,11 +174,11 @@ const ImpedanceScene = ({panel = 340}: SceneProps) => {
                                 s.x = (e.target.x() - cx) / scale;
                             }}/>
                     <Text x={6} y={6}
-                          text={t("drag the cart and let go, or press poke", "카트를 끌었다 놓거나, 툭 치기를 눌러 보라")}
+                          text={t("drag the cart and release it, or apply an impulse", "카트를 끌었다 놓거나 impulse를 가할 수 있다")}
                           fontSize={11} fill={colors.muted}/>
                     {s.dragging && (
                         <Text x={6} y={H - 20}
-                              text={`${t("force the robot renders", "로봇이 만들어 내는 힘")} f = ${fRender.toFixed(1)} N  (${t("spring", "스프링")} ${(-k * s.x).toFixed(1)} + ${t("damper", "댐퍼")} ${(-b * s.v).toFixed(1)})`}
+                              text={`${t("force the robot renders", "로봇이 render하는 힘")} f = ${fRender.toFixed(1)} N  (${t("spring", "스프링")} ${(-k * s.x).toFixed(1)} + ${t("damper", "댐퍼")} ${(-b * s.v).toFixed(1)})`}
                               fontSize={11} fill="#e0533d"/>
                     )}
                 </Layer>
@@ -202,10 +202,10 @@ const ImpedanceScene = ({panel = 340}: SceneProps) => {
                 {regime} · ζ = {zeta.toFixed(2)} · ωn = {Math.sqrt(k / m).toFixed(1)} rad/s
                 {" · "}
                 {zeta < 0.3
-                    ? t("feels bouncy: it rings after you let go", "통통 튀는 느낌: 놓은 뒤에도 한동안 진동한다")
+                    ? t("underdamped: it oscillates after release", "underdamped: 놓은 뒤에도 한동안 진동한다")
                     : zeta > 1
-                        ? t("feels thick: it oozes back with no bounce", "끈적한 느낌: 튀지 않고 스르륵 돌아온다")
-                        : t("light bounce, settles quickly", "살짝 튀고 금방 가라앉는다")}
+                        ? t("overdamped: it returns slowly without oscillation", "overdamped: 진동 없이 천천히 돌아온다")
+                        : t("small overshoot, settles quickly", "overshoot가 작고 빨리 settling한다")}
             </div>
         </div>
     );
@@ -215,8 +215,8 @@ const ImpedanceSandbox = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "impedance control makes the robot feel like a virtual mass-spring-damper: depending on M, B, K the same cart becomes a bouncy spring, jelly, or a heavy door",
-            "impedance 제어는 로봇이 가상 질량-스프링-댐퍼처럼 느껴지게 한다. 같은 카트라도 M, B, K에 따라 스프링, 젤리, 무거운 문처럼 느껴진다",
+            "impedance control makes the robot behave like a virtual mass-spring-damper: M, B, K determine the response of the same cart",
+            "impedance control은 로봇이 virtual mass-spring-damper처럼 거동하게 한다. 같은 카트라도 M, B, K에 따라 응답이 달라진다",
         )}
         tight
         bodyClassName="w-fit"

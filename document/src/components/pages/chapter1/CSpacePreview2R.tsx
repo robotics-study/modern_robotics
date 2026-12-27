@@ -9,7 +9,7 @@ import {useCanvasColors} from "../../../libs/useTheme";
 
 // C-space 미리보기: 2R 팔은 각도 두 개면 로봇의 "모든 점" 위치가 정해진다(= configuration).
 // 오른쪽 사각형은 (θ1, θ2) 전체 집합 — 각 축이 원(±180° 는 같은 각)이므로 마주보는 변이
-// 이어붙는 torus 라는 것까지만 맛보기로 보여준다. 위상·표현의 본론은 Ch.2 에서 다룬다.
+// 이어붙는 torus 라는 것까지만 보여준다. 위상·표현의 본론은 Ch.2 에서 다룬다.
 const LINKS = [2.5, 2];
 const RESOLUTION = 0.05;
 

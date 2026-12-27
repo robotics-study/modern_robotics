@@ -5,7 +5,7 @@ import {useCanvasColors} from "../../../libs/useTheme";
 import {useTr} from "../../../libs/i18n";
 import {TWO_R, coriolis2R, massMatrix2R} from "../chapter8/twoRModel";
 
-// PD + 중력 보상의 에너지 논증을 8장의 2R 팔로 직접 보여준다. 팔은 흔들리면서 목표로 가지만
+// PD + gravity compensation의 에너지 논증을 8장의 2R 팔로 직접 보여준다. 팔은 흔들리면서 목표로 가지만
 // 오차 에너지 V = ½θ̇ᵀMθ̇ + ½θeᵀKpθe 는 한 번도 늘지 않는다 (V̇ = −θ̇ᵀKdθ̇ ≤ 0).
 // Kd = 0 으로 두면 V 가 수평선이 되고 팔은 영원히 흔들린다: LaSalle 논증에 Kd > 0 이
 // 필요한 이유가 그래프에서 바로 보인다.
@@ -139,7 +139,7 @@ const EnergyScene = ({panel = 300}: SceneProps) => {
                         </Layer>
                     </Stage>
                     <span className="text-xs text-muted">
-                        {t("PD + gravity compensation", "PD + 중력 보상")}
+                        {t("PD + gravity compensation", "PD + gravity compensation")}
                     </span>
                 </div>
                 <div className="flex flex-col items-center gap-0.5">
@@ -154,9 +154,9 @@ const EnergyScene = ({panel = 300}: SceneProps) => {
                             <Line points={sim.v.slice(0, f + 1).flatMap((val, i) => [pX(i), vY(val)])}
                                   stroke={colors.accent} strokeWidth={2.8}
                                   lineCap="round" lineJoin="round"/>
-                            <Text x={6} y={6} text={t("V(t): never rises", "V(t): 늘지 않는다")}
+                            <Text x={6} y={6} text={t("V(t): never increases", "V(t): 늘지 않는다")}
                                   fontSize={11} fill={colors.accent}/>
-                            <Text x={6} y={20} text={t("|θe|(t): may wiggle", "|θe|(t): 출렁일 수 있다")}
+                            <Text x={6} y={20} text={t("|θe|(t): may oscillate", "|θe|(t): 진동할 수 있다")}
                                   fontSize={11} fill="#e0a33d"/>
                         </Layer>
                     </Stage>
@@ -189,7 +189,7 @@ const PdGravityEnergy = () => {
     return <CanvasFigure
         label={t(
             "PD + gravity compensation: joint errors oscillate, but the error energy V never increases. With Kd = 0 there is no damping and the arm does not converge",
-            "PD + 중력 보상: 관절 오차는 출렁이지만 오차 에너지 V는 늘지 않는다. Kd = 0으로 두면 damping이 없어 수렴하지 않는다",
+            "PD + gravity compensation: 관절 오차는 진동하지만 error energy V는 늘지 않는다. Kd = 0으로 두면 damping이 없어 수렴하지 않는다",
         )}
         tight
         bodyClassName="w-fit"

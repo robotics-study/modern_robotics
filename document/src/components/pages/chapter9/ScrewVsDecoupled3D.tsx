@@ -5,7 +5,7 @@ import CanvasFigure from "../../CanvasFigure";
 import AxisTriad from "../../3d/AxisTriad";
 import {useTr} from "../../../libs/i18n";
 
-// SE(3) 의 "직선" 두 가지를 나란히 재생한다. screw path 는 고정 screw 축을 도는 한 번의
+// SE(3) 의 "직선" 두 가지를 나란히 재생한다. screw path 는 고정 screw axis를 도는 한 번의
 // 나사 운동이라 원점이 곡선을 그리고, decoupled path 는 원점은 직선, 회전은 일정 각속도로
 // 따로 간다. 같은 Xstart → Xend 인데 지나는 길이 다르다는 것이 요점이다.
 type Mat3 = number[];               // row-major 3×3
@@ -192,7 +192,7 @@ const ScrewScene = ({canvasClassName}: SceneProps) => {
             </div>
             <div className="text-xs text-muted text-center">
                 <span style={{color: SCREW_COLOR}} className="font-semibold">
-                    {t("curved trace: screw path (one fixed screw axis)", "곡선 자취: screw path (고정 screw 축 하나)")}
+                    {t("curved trace: screw path (one fixed screw axis)", "곡선 자취: screw path (고정 screw axis 하나)")}
                 </span>
                 {" · "}
                 <span className="font-semibold">
@@ -209,7 +209,7 @@ const ScrewVsDecoupled3D = () => {
     return <CanvasFigure
         label={t(
             "two straight-line paths in SE(3): the same Xstart → Xend by a screw motion and by a decoupled motion",
-            "SE(3)의 두 가지 직선 경로: 같은 Xstart → Xend를 screw 운동과 decoupled 운동으로 잇는다",
+            "SE(3)의 두 가지 직선 경로: 같은 Xstart → Xend를 screw motion과 decoupled 운동으로 잇는다",
         )}
         className="w-full sm:w-2/3 mx-auto"
         bodyClassName="w-[min(100%,104vh)]"

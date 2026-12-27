@@ -20,10 +20,10 @@ const wheelSpeeds = (w: number, vx: number, vy: number): number[] => [
 
 const PRESETS: Array<{name: {en: string; ko: string}; v: [number, number, number]}> = [
     {name: {en: "forward", ko: "전진"}, v: [0, 0.25, 0]},
-    {name: {en: "sideways", ko: "옆걸음"}, v: [0, 0, 0.25]},
+    {name: {en: "sideways", ko: "옆 방향 이동"}, v: [0, 0, 0.25]},
     {name: {en: "diagonal", ko: "대각선"}, v: [0, 0.18, 0.18]},
     {name: {en: "spin in place", ko: "제자리 회전"}, v: [1.2, 0, 0]},
-    {name: {en: "arc", ko: "곡선 주행"}, v: [0.8, 0.25, 0]},
+    {name: {en: "arc", ko: "원호 주행"}, v: [0.8, 0.25, 0]},
 ];
 
 interface SimState {
@@ -220,7 +220,7 @@ const MecanumScene = ({panel = 340}: SceneProps) => {
                 u = ({u.map((v) => v.toFixed(1)).join(", ")}) rad/s
                 {" · "}
                 {t("sideways: diagonal wheels turn the same way, and the two diagonals turn opposite ways",
-                    "옆걸음: 대각선 바퀴끼리 같은 방향으로, 두 대각선은 서로 반대로 돈다")}
+                    "옆 방향 이동: 대각선 바퀴끼리 같은 방향으로, 두 대각선은 서로 반대로 돈다")}
             </div>
         </div>
     );
@@ -231,7 +231,7 @@ const MecanumDrive = () => {
     return <CanvasFigure
         label={t(
             "four mecanum wheels: choose a chassis velocity (ω, vx, vy) and u = H(0)Vb assigns each wheel its driving speed. sideways and diagonal motion need no steering",
-            "mecanum 바퀴 네 개: 차체 속도 (ω, vx, vy)를 고르면 u = H(0)Vb가 각 바퀴의 구동 속도를 정해 준다. 조향 없이 옆걸음과 대각선 주행이 된다",
+            "mecanum 바퀴 네 개: chassis 속도 (ω, vx, vy)를 고르면 u = H(0)Vb가 각 바퀴의 구동 속도를 정해 준다. 조향 없이 옆 방향과 대각선 방향으로 이동할 수 있다",
         )}
         tight
         bodyClassName="w-fit"

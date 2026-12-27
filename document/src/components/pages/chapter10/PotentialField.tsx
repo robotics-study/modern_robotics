@@ -8,8 +8,8 @@ import {useTr} from "../../../libs/i18n";
 // gradient descent 로 내려간다. 파라미터 슬라이더가 핵심 체험이다:
 //  - d_range (영향 범위) 와 k_rep 을 키우면 문 주변 반발이 겹쳐 문이 "닫히고" 문 앞이
 //    local minimum 이 된다 (기본값에서는 통과).
-//  - k_att 를 키우면 문은 뚫지만, goal 뒤쪽 벽의 척력 때문에 goal 에 못 닿고 그 앞에
-//    멈추는 것도 볼 수 있다 (인력+반발의 합은 goal 에서 최소가 아닐 수 있다).
+//  - k_att 를 키우면 문은 뚫지만, goal 뒤쪽 벽의 repulsive force 때문에 goal 에 못 닿고 그 앞에
+//    멈추는 것도 볼 수 있다 (attractive force+반발의 합은 goal 에서 최소가 아닐 수 있다).
 const GOAL = {x: 0.5, y: 0.8};
 
 interface Wall {
@@ -230,18 +230,18 @@ const PotentialScene = ({panel = 340}: SceneProps) => {
                     )}
                     {verdict === "stuck" && (
                         <span style={{color: "#e0533d"}}>
-                            {t("stuck: ∇P ≈ 0 but not at the goal (local minimum)",
-                                "갇힘: ∇P ≈ 0 인데 목표가 아니다 (local minimum)")}
+                            {t("stopped: ∇P ≈ 0 but not at the goal (local minimum)",
+                                "정지: ∇P ≈ 0 인데 목표가 아니다 (local minimum)")}
                         </span>
                     )}
                     {verdict === "" && (running
                         ? t("descending...", "gradient descent 진행 중...")
-                        : t("drag the start point and release", "시작점을 끌어다 놓아 보라"))}
+                        : t("drag the start point and release", "시작점을 드래그해서 놓으면 다시 시작한다"))}
                 </span>
             </div>
             <div className="text-xs text-muted text-center">
                 {t("try k_rep = 0.010, d_range = 0.20: the doorway is effectively blocked and a local minimum appears in front of it. A high k_att gets the robot through, but the repulsion from the wall behind the goal then stops it just short of the goal.",
-                    "k_rep = 0.010, d_range = 0.20으로 올려 보라: 문이 사실상 막히고 문 앞에 local minimum이 생긴다. k_att를 키우면 문은 통과하지만, 이번에는 목표 뒤쪽 벽의 척력 때문에 로봇이 목표 직전에서 멈춘다.")}
+                    "k_rep = 0.010, d_range = 0.20으로 올리면 문이 사실상 막히고 문 앞에 local minimum이 생긴다. k_att를 키우면 문은 통과하지만, 이번에는 목표 뒤쪽 벽의 repulsive force 때문에 로봇이 목표 직전에서 멈춘다.")}
             </div>
         </div>
     );
@@ -251,8 +251,8 @@ const PotentialField = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "potential field as a costmap: tune k_att, k_rep, d_range and see how the landscape and its local minima change",
-            "costmap으로 본 potential field: k_att, k_rep, d_range를 조절하며 지형과 local minimum이 어떻게 바뀌는지 보라",
+            "potential field as a costmap: tune k_att, k_rep, d_range and see how the potential and its local minima change",
+            "costmap으로 본 potential field: k_att, k_rep, d_range를 조절하면 potential의 모양과 local minimum이 바뀐다",
         )}
         tight
         bodyClassName="w-fit"

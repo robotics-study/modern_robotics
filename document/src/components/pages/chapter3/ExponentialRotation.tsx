@@ -6,7 +6,7 @@ import Label3D from "../../3d/Label3D";
 import {Color3, Quaternion, TransformNode, Vector3} from "@babylonjs/core";
 import {useTr} from "../../../libs/i18n";
 
-// 지수 좌표 R = e^[ω̂]θ 의 기하: 고정된 회전축 ω̂(주황 막대) 둘레로 body frame 이 각 θ 만큼 돈다.
+// exponential coordinates R = e^[ω̂]θ 의 기하: 고정된 회전축 ω̂(주황 막대) 둘레로 body frame 이 각 θ 만큼 돈다.
 // 슬라이더로 θ 를 직접 돌려 축-각 파라미터가 회전을 어떻게 만드는지 본다.
 // y 축과 확실히 구분되도록 뚜렷하게 기울인다.
 const AXIS = new Vector3(0.55, 0.7, 0.45).normalize();
@@ -17,7 +17,7 @@ const AXIS_QUAT = Quaternion.RotationAxis(
     Math.acos(Vector3.Dot(Vector3.Up(), AXIS)),
 );
 
-// 회전축을 얇은 선 대신 굵은 막대 + 화살촉으로 그려 한눈에 보이게 한다.
+// 회전축을 얇은 선 대신 굵은 막대 + 화살촉으로 그려 잘 보이게 한다.
 const RotationAxisRod = () => (
     <>
         <cylinder name="omega-rod" height={17} diameter={0.16} tessellation={16} rotationQuaternion={AXIS_QUAT}>
@@ -34,7 +34,7 @@ interface SceneProps {
     canvasClassName: string;
 }
 
-// Rodrigues 공식 R = I + sinθ[ω̂] + (1−cosθ)[ω̂]² 를 그대로 계산해 숫자로 보여준다 —
+// Rodrigues' formula R = I + sinθ[ω̂] + (1−cosθ)[ω̂]² 를 그대로 계산해 숫자로 보여준다 —
 // 슬라이더의 θ 와 화면의 자세, 그리고 이 아홉 숫자가 같은 회전의 세 얼굴임을 잇는다.
 const rodrigues = (w: Vector3, theta: number): number[][] => {
     const s = Math.sin(theta), c = 1 - Math.cos(theta);

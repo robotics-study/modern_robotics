@@ -7,13 +7,13 @@ import {useTr} from "../../../libs/i18n";
 // 평행이동만 하는 육각형을 손가락들이 막는 상황 (책 예제 12.3). 육각형을 직접 끌어 보라.
 // 손가락이 없는 방향으로는 끌리는 대로 따라오지만, 손가락을 뚫는 방향으로는 그 성분만
 // 걸러져서 미끄러지듯 움직인다. 잘려 나간(막힌) 성분은 빨간 화살표로 보여 준다.
-// 오른쪽 패널은 같은 상황을 속도 공간에서 보여 준다: 접촉 하나 = 반평면 하나.
+// 오른쪽 패널은 같은 상황을 속도 공간에서 보여 준다: 접촉 하나 = half-plane 하나.
 const N1: [number, number] = [0.5, -0.866];   // 왼쪽 위 손가락의 안쪽 normal
 const N2: [number, number] = [0.5, 0.866];    // 왼쪽 아래 손가락
 const N3: [number, number] = [-1, 0];         // 오른쪽 손가락
 const EPS = 0.04;
 
-// 반평면 {v | n·v ≥ 0} 들의 교집합(볼록 원뿔)으로의 사영: 위반한 성분을 돌아가며 깎는다.
+// half-plane {v | n·v ≥ 0} 들의 교집합(볼록 cone)으로의 사영: 위반한 성분을 돌아가며 깎는다.
 const projectToCone = (v: [number, number], normals: Array<[number, number]>): [number, number] => {
     let x = v[0], y = v[1];
     for (let it = 0; it < 24; it++) {
@@ -75,11 +75,11 @@ const TwistScene = ({panel = 300}: SceneProps) => {
     }, [normals]);
 
     const actual = useMemo(() => projectToCone(desired, normals), [desired, normals]);
-    const blockedAmt = Math.hypot(desired[0] - actual[0], desired[1] - actual[1]);
+    const desiredMinusActual = Math.hypot(desired[0] - actual[0], desired[1] - actual[1]);
     const moving = Math.hypot(actual[0], actual[1]) > EPS;
     const tried = Math.hypot(desired[0], desired[1]) > EPS;
 
-    // 접촉 라벨: 실제 움직임 기준.
+    // contact label: 실제 움직임 기준.
     const labels = normals.map((n) => {
         const d = n[0] * actual[0] + n[1] * actual[1];
         if (!tried) return "R";
@@ -148,7 +148,7 @@ const TwistScene = ({panel = 300}: SceneProps) => {
                                       opacity={0.8}/>
                             ))}
                             {/* 막힌 성분 (빨간 화살표): 여기로는 더 못 간다 */}
-                            {blockedAmt > EPS && (
+                            {desiredMinusActual > EPS && (
                                 <Arrow points={[cx + shift[0], cy + shift[1],
                                     cx + desired[0] * S2 * 0.55, cy - desired[1] * S2 * 0.55]}
                                        stroke="#e0533d" fill="#e0533d" strokeWidth={3}
@@ -172,9 +172,9 @@ const TwistScene = ({panel = 300}: SceneProps) => {
                                     }}/>
                             <Text x={6} y={6}
                                   text={t("grab the hexagon and pull it around",
-                                      "육각형을 잡고 이리저리 끌어 보라")}
+                                      "육각형을 드래그")}
                                   fontSize={11} fill={colors.muted}/>
-                            {blockedAmt > EPS && (
+                            {desiredMinusActual > EPS && (
                                 <Text x={6} y={H - 20}
                                       text={t("red = the part of your pull the fingers block",
                                           "빨강 = 손가락이 막은 성분")}
@@ -184,7 +184,7 @@ const TwistScene = ({panel = 300}: SceneProps) => {
                     </Stage>
                     <span className="text-xs text-muted">{t("scene (translation only)", "장면 (평행이동만)")}</span>
                 </div>
-                {/* 속도 공간 (수동 표시) */}
+                {/* 속도 공간 (passive 표시) */}
                 <div className="flex flex-col items-center gap-0.5">
                     <Stage width={W} height={H}
                            className="bg-surface border border-border rounded-lg overflow-hidden">
@@ -225,21 +225,21 @@ const TwistScene = ({panel = 300}: SceneProps) => {
             </div>
             <div className="text-xs text-muted text-center tabular-nums">
                 {nFingers === 3 && !tried
-                    ? t("with three fingers the shaded region is a single point: v = 0. try pulling",
-                        "손가락 셋이면 허용 영역이 점 하나(v = 0)뿐이다. 끌어 보라")
+                    ? t("with three fingers the shaded region is a single point: v = 0",
+                        "손가락 셋이면 허용 영역이 점 하나(v = 0)뿐이다")
                     : tried
                         ? <span>
-                            {t("contact labels", "접촉 라벨")}{" "}
+                            {t("contact labels", "contact label")}{" "}
                             <span className="font-semibold" style={{color: "var(--accent)"}}>
                                 {labels.map((l, i) => `${i + 1}:${l}`).join("  ")}
                             </span>
-                            {blockedAmt > EPS && (
+                            {desiredMinusActual > EPS && (
                                 <span className="font-semibold" style={{color: "#e0533d"}}>
                                     {" · "}{t("part of the pull is blocked", "끌려는 방향의 일부 성분이 막혔다")}
                                 </span>
                             )}
                         </span>
-                        : t("B = breaking, S = sliding along a finger, R = stuck", "B = 떨어짐, S = 손가락에 붙은 채 미끄러짐, R = 고정")}
+                        : t("B = breaking free, S = sliding, R = rolling (including sticking)", "B = breaking free, S = sliding, R = rolling (sticking 포함)")}
             </div>
         </div>
     );
@@ -250,7 +250,7 @@ const TwistConeExplorer = () => {
     return <CanvasFigure
         label={t(
             "pull the hexagon with your mouse: it follows in free directions, and blocked components are shown in red. each finger limits the allowed velocities to a half-plane",
-            "육각형을 마우스로 끌어 보라. 막히지 않은 방향으로는 마우스를 따라오고, 손가락에 막힌 성분은 빨간색으로 표시된다. 손가락 하나가 허용 속도를 반평면으로 제한한다",
+            "육각형을 마우스로 드래그한다. 막히지 않은 방향으로는 마우스를 따라오고, 손가락에 막힌 성분은 빨간색으로 표시된다. 손가락 하나가 허용 속도를 half-plane으로 제한한다",
         )}
         tight
         bodyClassName="w-fit"
