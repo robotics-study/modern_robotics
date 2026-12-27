@@ -52,10 +52,11 @@ looping **animation** (e.g. the rotating frame, screw-motion helix).
   sentences, use a colon for elaborations, or parentheses for short glosses. (Em dashes as
   structural separators in card/list layouts, e.g. `Ch.N · Title — blurb`, are fine, as are
   hyphens/en-dashes inside names like Denavit–Hartenberg.)
-- **Korean prose keeps industry/math terms in English when the English is clearer** (e.g.
-  linear map, adjoint map, null space, iso-effort — not 선형 사상/수반 사상/영공간/등노력).
-  Prefer plain everyday wording over textbook jargon; figure labels should be as blunt as
-  "빠름/느림". Settled Korean terms (자유도, 강체, 자코비안, 정역학/동역학 …) stay Korean.
+- **Terms come from the textbook or the cited paper.** Never coin a name; if there is no
+  established term, describe the thing in a sentence.
+- **Korean prose keeps industry/math terms in English** (e.g. DoF, Jacobian, statics, dynamics,
+  linear map, adjoint map, null space), not in literal or phonetic Hangul. Everyday words stay
+  Korean (지면, 바퀴, 물체), and figure labels should be as blunt as "빠름/느림".
 
 ## Verify
 
