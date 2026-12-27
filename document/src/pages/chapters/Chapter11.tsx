@@ -970,7 +970,7 @@ const Chapter11 = () => {
             />
             <ImpedanceSandbox/>
 
-            <T en={<h2>Low-Level Torque Control and Other Topics</h2>} ko={<h2>Low-Level Torque Control과 기타 주제</h2>}/>
+            <T en={<h2>Low-Level Joint Force/Torque Control and Other Topics</h2>} ko={<h2>Low-Level Joint Force/Torque Control과 기타 주제</h2>}/>
             <T
                 en={<p>
                     All of the above assumed each joint delivers its commanded torque. Real electric-motor joints

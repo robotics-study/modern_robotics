@@ -142,7 +142,7 @@ const data: IChapterData[] = [
             {en: "Force Control", ko: "Force Control"},
             {en: "Hybrid Motion–Force Control", ko: "Hybrid Motion–Force Control"},
             {en: "Impedance Control", ko: "Impedance Control"},
-            {en: "Low-Level Torque Control and Other Topics", ko: "Low-Level Torque Control과 기타 주제"},
+            {en: "Low-Level Joint Force/Torque Control and Other Topics", ko: "Low-Level Joint Force/Torque Control과 기타 주제"},
         ],
     },
     {
