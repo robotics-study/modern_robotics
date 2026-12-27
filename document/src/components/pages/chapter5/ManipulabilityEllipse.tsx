@@ -7,9 +7,9 @@ import {jacobian2R, manipulabilityEllipse, planarFk} from "../../../libs/planarA
 import {useCanvasColors} from "../../../libs/useTheme";
 import {useTr} from "../../../libs/i18n";
 
-// 조작성 타원: tip 이 각 방향으로 얼마나 쉽게 움직일 수 있는지를 나타내는 타원.
-// 단위 관절속도 원을 Jacobian 으로 사상한 결과다. 특이점(θ2→0,π)에서 선분으로 붕괴한다.
-// force 타원(주축이 조작성 타원의 역수)을 겹쳐 velocity↔force 의 상보성을 보인다.
+// manipulability ellipse: tip 이 각 방향으로 얼마나 쉽게 움직일 수 있는지를 나타내는 타원.
+// 단위 관절속도 원을 Jacobian 으로 사상한 결과다. singularity(θ2→0,π)에서 선분으로 붕괴한다.
+// force ellipse(principal axis가 manipulability ellipse의 역수)를 겹쳐 velocity↔force 의 상보성을 보인다.
 const LINKS = [2.5, 2] as const;
 const L1 = LINKS[0], L2 = LINKS[1];
 const RESOLUTION = 0.05;
@@ -68,7 +68,7 @@ const ManipulabilityScene = ({width, height}: SceneProps) => {
                 resolution={res}
                 className="bg-surface border border-border rounded-lg"
             >
-                {/* force 타원: 주축 반지름이 조작성 타원의 역수 — 잘 움직이는 방향이 힘내기 어려운 방향. */}
+                {/* force ellipse: principal axis 반지름이 manipulability ellipse의 역수 — 잘 움직이는 방향이 힘내기 어려운 방향. */}
                 {showForce && ell.minor > 1e-4 && (
                     <Ellipse
                         x={tipPx.x}
@@ -135,7 +135,7 @@ const ManipulabilityScene = ({width, height}: SceneProps) => {
                     <span>
                         {t("fast ÷ slow", "빠른 방향 ÷ 느린 방향")} ={" "}
                         {ratio === Infinity
-                            ? `∞ (${t("singular!", "특이점!")})`
+                            ? `∞ (${t("singular", "singular")})`
                             : ratio.toFixed(2)}
                     </span>
                     <label className="flex items-center gap-1.5 cursor-pointer">
@@ -143,7 +143,7 @@ const ManipulabilityScene = ({width, height}: SceneProps) => {
                                onChange={(e) => setShowForce(e.target.checked)}
                                className="accent-[var(--accent)]"/>
                         <span style={{color: FORCE_COLOR}}>
-                            {t("force ellipse (easy-to-push directions)", "force 타원 (밀기 좋은 방향)")}
+                            {t("force ellipse (easy-to-push directions)", "force ellipse (밀기 좋은 방향)")}
                         </span>
                     </label>
                 </div>
@@ -157,7 +157,7 @@ const ManipulabilityEllipse = () => {
     return <CanvasFigure
         label={t(
             "manipulability ellipse · in which directions can the tip move fast? long axis = fast, short axis = slow",
-            "manipulability 타원 · 팁이 어느 방향으로 빨리 움직일 수 있나? 긴 축 = 빠름, 짧은 축 = 느림",
+            "manipulability ellipse · tip이 어느 방향으로 빨리 움직일 수 있나? 긴 축 = 빠름, 짧은 축 = 느림",
         )}
         tight
         bodyClassName="w-fit"

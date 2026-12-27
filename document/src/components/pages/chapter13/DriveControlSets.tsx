@@ -218,7 +218,7 @@ const DriveScene = ({panel = 300}: SceneProps) => {
                                         e.target.position({x: p[0], y: p[1]});
                                     }}/>
                             <Text x={6} y={6}
-                                  text={t("drag (v, ω): you cannot leave the set", "(v, ω)를 끌어 보라. 영역 밖으로는 못 나간다")}
+                                  text={t("drag (v, ω): limited to the control set", "(v, ω)를 드래그: control set 안으로 제한된다")}
                                   fontSize={11} fill={colors.muted}/>
                         </Layer>
                     </Stage>
@@ -231,7 +231,7 @@ const DriveScene = ({panel = 300}: SceneProps) => {
             <div className="text-xs text-muted text-center tabular-nums">
                 v = {v.toFixed(2)} · ω = {w.toFixed(2)}
                 {(kind === "car" || kind === "fwdcar") && (
-                    <span> · {t("steering", "조향각")} ψ = {(psi * 180 / Math.PI).toFixed(0)}°
+                    <span> · {t("steering", "steering angle")} ψ = {(psi * 180 / Math.PI).toFixed(0)}°
                         {Math.abs(v) < 0.02 && (
                             <span className="font-semibold" style={{color: "#e0533d"}}>
                                 {" · "}{t("v ≈ 0 forces ω = 0: a car cannot spin in place", "v ≈ 0 이면 ω = 0. car는 제자리 회전이 안 된다")}
@@ -249,7 +249,7 @@ const DriveControlSets = () => {
     return <CanvasFigure
         label={t(
             "unicycle, diff-drive, and car share the same kinematics; only the (v, ω) control set differs. drag the dot: a diff-drive (diamond) can spin in place, a car (bowtie) cannot",
-            "unicycle, diff-drive, car의 kinematics는 같고 (v, ω) control set의 모양만 다르다. 점을 끌어 보라. 마름모(diff-drive)는 제자리 회전이 되고, 나비넥타이(car)는 안 된다",
+            "unicycle, diff-drive, car의 kinematics는 같고 (v, ω) control set의 모양만 다르다. 마름모(diff-drive)는 제자리 회전이 되고, bowtie(car)는 안 된다",
         )}
         tight
         bodyClassName="w-fit"

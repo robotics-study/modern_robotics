@@ -4,7 +4,7 @@ import CanvasFigure, {modalCanvasSize} from "../../CanvasFigure";
 import {useCanvasColors} from "../../../libs/useTheme";
 import {useTr} from "../../../libs/i18n";
 
-// 기어비 G 를 훑으며 두 가지를 동시에 본다: (1) torque–speed 작동 영역이 토크 ×G, 속도 ÷G 로
+// gear ratio G 를 훑으며 두 가지를 동시에 본다: (1) torque–speed 작동 영역이 토크 ×G, 속도 ÷G 로
 // 변형되는 것, (2) rotor 관성이 G² 배로 반영되어(apparent inertia) 링크 관성을 압도해 가는 것.
 // 파라미터는 소형 DC 모터 급의 값이다.
 const KT = 0.05;          // 토크 상수 [N·m/A]
@@ -32,7 +32,7 @@ const GearedMotorScene = ({width, height}: SceneProps) => {
     const tauStall = KT * V_MAX / R_W;        // stall torque
     const tauMax = Math.min(KT * I_MAX, tauStall);
     // G 가 1~100 을 오가면 선형 축에서는 영역이 슬리버로 붕괴한다. log–log 축에서는
-    // 토크 ×G / 속도 ÷G 가 "같은 일률 곡선을 따라 미끄러지는 사각형"으로 보인다.
+    // 토크 ×G / 속도 ÷G 가 "같은 power 곡선을 따라 미끄러지는 사각형"으로 보인다.
     const plot = useMemo(() => {
         const W = width, H = Math.min(Math.round(width * 0.62), height);
         const padL = 46, padB = 34, padT = 12, padR = 10;
@@ -44,7 +44,7 @@ const GearedMotorScene = ({width, height}: SceneProps) => {
             H - padB - (Math.log10(Math.max(w, W_LO) / W_LO) / Math.log10(W_HI / W_LO)) * (H - padB - padT);
         const region = (ratio: number) => {
             // 경계: τ ∈ [TAU_LO, τmax·ratio], 위쪽은 V 한계선 w(τ) = (V/kt − (R/kt²)(τ/ratio))/ratio.
-            // log 축에서 곡선이 되므로 폴리라인으로 샘플한다. 아래쪽은 w = W_LO 로 닫는다.
+            // log 축에서 곡선이 되므로 폴리라인으로 sample한다. 아래쪽은 w = W_LO 로 닫는다.
             const tm = tauMax * ratio;
             const pts: number[] = [X(TAU_LO), Y(W_LO)];
             const N = 32;
@@ -63,7 +63,7 @@ const GearedMotorScene = ({width, height}: SceneProps) => {
     const share = appInertia / (appInertia + I_LINK);
 
     // 구체적인 payoff: 이 관절이 낼 수 있는 최대 가속도 α(G) = G·τmax / (I_link + G²·I_rotor).
-    // 분자는 G 에 선형, 분모의 반영 관성은 G² 로 자라서 최적 기어비 G* = √(I_link/I_rotor) 가 생긴다.
+    // 분자는 G 에 선형, 분모의 반영 관성은 G² 로 자라서 최적 gear ratio G* = √(I_link/I_rotor) 가 생긴다.
     const alpha = (ratio: number) => (ratio * tauMax) / (I_LINK + ratio * ratio * I_ROTOR);
     const gOpt = Math.sqrt(I_LINK / I_ROTOR);
     const accPlot = useMemo(() => {
@@ -109,7 +109,7 @@ const GearedMotorScene = ({width, height}: SceneProps) => {
                     <input type="range" min={1} max={100} step={1} value={g}
                            onChange={(e) => setG(parseInt(e.target.value, 10))}
                            className="w-full accent-[var(--accent)]"
-                           aria-label={t("gear ratio G", "기어비 G")}/>
+                           aria-label={t("gear ratio G", "gear ratio G")}/>
                     <span className="w-12 shrink-0 text-right tabular-nums">{g}×</span>
                 </label>
                 {/* apparent inertia 구성 바 */}
@@ -124,7 +124,7 @@ const GearedMotorScene = ({width, height}: SceneProps) => {
                     </span>
                 </div>
                 <div className="text-center tabular-nums">
-                    {t("apparent rotor inertia", "반영된 rotor 관성")}{" "}
+                    {t("apparent rotor inertia", "apparent rotor inertia")}{" "}
                     <span style={{color: GEARED_COLOR}} className="font-semibold">
                         G²·I_rotor = {appInertia.toFixed(3)} kg·m²
                     </span>
@@ -134,7 +134,7 @@ const GearedMotorScene = ({width, height}: SceneProps) => {
                     </span>
                 </div>
 
-                {/* payoff: 이 관절의 최대 가속도 α(G). 반영 관성 때문에 최적 기어비가 생긴다 */}
+                {/* payoff: 이 관절의 최대 가속도 α(G). 반영 관성 때문에 최적 gear ratio가 생긴다 */}
                 <Stage width={accPlot.W} height={accPlot.H}
                        className="bg-surface border border-border rounded-lg overflow-hidden">
                     <Layer>
@@ -148,7 +148,7 @@ const GearedMotorScene = ({width, height}: SceneProps) => {
                               fill={colors.muted}/>
                         <Line points={accPlot.pts} stroke={colors.accent} strokeWidth={2.5}
                               lineCap="round" lineJoin="round"/>
-                        {/* 최적 기어비 G* (관성 매칭) */}
+                        {/* 최적 gear ratio G* (관성 매칭) */}
                         <Line points={[accPlot.X(gOpt), accPlot.H - accPlot.padB, accPlot.X(gOpt), 10]}
                               stroke={colors.muted} strokeWidth={1.5} dash={[4, 4]}/>
                         <Text x={accPlot.X(gOpt) + 4} y={12}

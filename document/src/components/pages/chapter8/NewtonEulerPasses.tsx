@@ -7,8 +7,8 @@ import {useCanvasColors} from "../../../libs/useTheme";
 import {useTr} from "../../../libs/i18n";
 
 // Newton–Euler inverse dynamics 의 두 패스를 실제 수치로 재생한다. 평면 3R 팔(링크 끝 점질량)에
-// 주어진 (θ, θ̇, θ̈) 에 대해: 순방향 패스는 베이스→끝단으로 각 질량의 가속도(자주색 화살표)를
-// 전파하고, 역방향 패스는 끝단→베이스로 각 질량이 요구하는 힘 fᵢ = mᵢ(aᵢ − g) (빨강 화살표)를
+// 주어진 (θ, θ̇, θ̈) 에 대해: forward pass는 base→tip으로 각 질량의 가속도(자주색 화살표)를
+// 전파하고, backward pass는 tip→base로 각 질량이 요구하는 힘 fᵢ = mᵢ(aᵢ − g) (빨강 화살표)를
 // 모멘트로 모아 관절 토크 τᵢ 를 만든다. 스텝이 진행될 때마다 해당 링크/관절이 켜진다.
 const L = [1.6, 1.3, 1.0];
 const M = [1.0, 0.8, 0.5];
@@ -98,9 +98,9 @@ const NewtonEulerScene = ({width, height}: SceneProps) => {
     const tauActive = (j: number) => step >= 5 - j || step >= 6;
 
     const phaseLabel = step <= 2
-        ? t(`forward pass: link ${step + 1} acceleration`, `순방향 패스: 링크 ${step + 1} 가속도`)
+        ? t(`forward pass: link ${step + 1} acceleration`, `forward pass: 링크 ${step + 1} 가속도`)
         : step <= 5
-            ? t(`backward pass: mass ${6 - step} force → joint torque`, `역방향 패스: 질량 ${6 - step} 힘 → 관절 토크`)
+            ? t(`backward pass: mass ${6 - step} force → joint torque`, `backward pass: 질량 ${6 - step} 힘 → 관절 토크`)
             : t("done: all joint torques known", "완료: 모든 관절 토크를 구했다");
 
     // 지금 스텝에서 실제로 계산된 수치를 문장으로 말해 준다.
@@ -205,11 +205,11 @@ const NewtonEulerScene = ({width, height}: SceneProps) => {
                 <div className="text-center tabular-nums">{narration}</div>
                 <div className="text-center">
                     <span style={{color: ACC_COLOR}} className="font-semibold">
-                        → {t("mass acceleration (forward)", "질량 가속도 (순방향)")}
+                        → {t("mass acceleration (forward)", "질량 가속도 (forward)")}
                     </span>
                     {" · "}
                     <span style={{color: FORCE_COLOR}} className="font-semibold">
-                        → {t("required force m(a − g) (backward)", "필요한 힘 m(a − g) (역방향)")}
+                        → {t("required force m(a − g) (backward)", "필요한 힘 m(a − g) (backward)")}
                     </span>
                     {" · "}
                     <span style={{color: TAU_COLOR}} className="font-semibold">

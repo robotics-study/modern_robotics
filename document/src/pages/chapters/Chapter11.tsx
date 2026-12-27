@@ -11,7 +11,7 @@ import {T} from "../../libs/i18n";
 const Chapter11 = () => {
     return (
         <>
-            <T en={<h2>Control System Overview</h2>} ko={<h2>제어 시스템 개관</h2>}/>
+            <T en={<h2>Control System Overview</h2>} ko={<h2>Control System 개관</h2>}/>
             <T
                 en={<p>
                     Planning (Chapters 9 and 10) produces a desired behavior; <strong>control</strong> makes the real
@@ -19,8 +19,8 @@ const Chapter11 = () => {
                     desired behavior takes one of four forms:
                 </p>}
                 ko={<p>
-                    9장과 10장에서는 로봇이 해야 할 행동을 계획했다. 이번 장의 주제인 <strong>제어</strong>는 외란,
-                    모델 오차, 센서 잡음이 있는 현실에서 실제 로봇이 그 계획대로 움직이게 만드는 일이다. 작업에 따라
+                    9장과 10장에서는 로봇이 해야 할 행동을 계획했다. 이번 장의 주제인 <strong>제어</strong>는 disturbance,
+                    모델 오차, 센서 noise가 있는 현실에서 실제 로봇이 그 계획대로 움직이게 만드는 일이다. 작업에 따라
                     목표 행동은 다음 네 가지 중 하나다:
                 </p>}
             />
@@ -36,14 +36,14 @@ const Chapter11 = () => {
                         haptic interface rendering a virtual wall.</li>
                 </ul>}
                 ko={<ul className="list-disc pl-6 space-y-1">
-                    <li><strong>Motion 제어</strong>: 정해진 궤적을 따라간다. 자유 공간에서 물건을 집어 옮기는 팔이
+                    <li><strong>Motion control</strong>: 정해진 trajectory를 따라간다. free space에서 물건을 집어 옮기는 팔이
                         여기에 해당한다.</li>
-                    <li><strong>Force 제어</strong>: 지정된 wrench를 낸다. 연마 휠을 표면에 일정한 힘으로 누르는
+                    <li><strong>Force control</strong>: 지정된 wrench를 낸다. 연마 휠을 표면에 일정한 힘으로 누르는
                         작업이 그 예다.</li>
-                    <li><strong>Hybrid motion–force 제어</strong>: 어떤 방향으로는 움직임을, 다른 방향으로는 힘을
+                    <li><strong>Hybrid motion–force control</strong>: 어떤 방향으로는 움직임을, 다른 방향으로는 힘을
                         동시에 제어한다. 화이트보드 지우기가 대표적이다.</li>
-                    <li><strong>Impedance 제어</strong>: 정해 둔 스프링-질량-댐퍼처럼 행동한다. 가상 벽을 손에
-                        느끼게 해 주는 햅틱 장치가 이 방식이다.</li>
+                    <li><strong>Impedance control</strong>: 지정한 mass-spring-damper처럼 거동한다. virtual
+                        wall을 render하는 햅틱 장치가 이 방식이다.</li>
                 </ul>}
             />
             <T
@@ -71,15 +71,15 @@ const Chapter11 = () => {
                     are exact.
                 </p>}
                 ko={<p>
-                    전형적인 제어 루프는 1&nbsp;kHz 이상으로 돈다. 센서가 상태를 재고(위치는 관절 인코더, 속도는
-                    타코미터나 유한차분, 접촉 wrench는 손목의 힘-토크 센서), 제어기가 앰프와 모터에 명령을 보내고,
+                    전형적인 제어 루프는 1&nbsp;kHz 이상으로 돈다. 센서가 상태를 재고(위치는 관절 encoder, 속도는
+                    tachometer나 finite difference, 접촉 wrench는 손목의 force–torque sensor), 제어기가 amplifier와 모터에 명령을 보내고,
                     모터가 팔의 dynamics를 움직이고, 그 결과를 다시 센서가 재면서 루프가 닫힌다. 이 챕터에서는
-                    구동기와 센서를 이상적인 것으로 둔다. 각 관절은 명령받은 토크를 정확히 내고(실제 하드웨어가 이를
+                    actuator와 센서를 이상적인 것으로 둔다. 각 관절은 명령받은 토크를 정확히 내고(실제 하드웨어가 이를
                     어떻게 근사하는지는 마지막 절에서 다룬다), 측정에는 오차가 없다고 가정한다.
                 </p>}
             />
 
-            <T en={<h2>Error Dynamics</h2>} ko={<h2>오차 동역학</h2>}/>
+            <T en={<h2>Error Dynamics</h2>} ko={<h2>Error Dynamics</h2>}/>
             <T
                 en={<p>
                     Define the joint error <InlineMath math='\theta_e(t) = \theta_d(t) - \theta(t)'/>. A controller
@@ -88,8 +88,8 @@ const Chapter11 = () => {
                     <InlineMath math='\theta_e(t)'/> evolve. It is summarized by three numbers:
                 </p>}
                 ko={<p>
-                    관절 오차를 <InlineMath math='\theta_e(t) = \theta_d(t) - \theta(t)'/>로 정의하자. 제어기의
-                    성능은 <strong>오차 응답</strong>으로 평가한다. 단위 초기 오차{" "}
+                    관절 오차를 <InlineMath math='\theta_e(t) = \theta_d(t) - \theta(t)'/>로 정의한다. 제어기의
+                    성능은 <strong>error response</strong>로 평가한다. 단위 초기 오차{" "}
                     <InlineMath math='\theta_e(0) = 1'/>을 주고(초기 오차 변화율은 0){" "}
                     <InlineMath math='\theta_e(t)'/>가 시간에 따라 어떻게 줄어드는지 보는 것이다. 응답을 요약하는
                     숫자는 셋이다:
@@ -110,7 +110,7 @@ const Chapter11 = () => {
                         뒤에도 남아 있는 오차.</li>
                     <li><strong>Overshoot</strong>: 목표를 지나쳐 반대편으로 얼마나 나갔는지.{" "}
                         <InlineMath math='|\theta_{e,\min}| / |\theta_e(0)| \times 100\%'/>로 잰다.</li>
-                    <li><strong>2% 정착 시간</strong>: 이후로는 <InlineMath math='|\theta_e(t)|'/>가 처음 오차의
+                    <li><strong>2% settling time</strong>: 이후로는 <InlineMath math='|\theta_e(t)|'/>가 처음 오차의
                         2% 안에 계속 머무는 첫 시각.</li>
                 </ul>}
             />
@@ -120,8 +120,8 @@ const Chapter11 = () => {
                     equation</strong>, the <strong>error dynamics</strong>:
                 </p>}
                 ko={<p>
-                    잘 설계한 제어기는 오차가 <strong>선형 상미분방정식</strong>을 따르도록 만드는 경우가 많다. 이
-                    방정식을 <strong>오차 동역학</strong>이라고 부른다:
+                    잘 설계한 제어기는 오차가 <strong>linear ordinary differential equation</strong>을 따르도록 만드는 경우가 많다. 이
+                    방정식을 <strong>error dynamics</strong>라고 부른다:
                 </p>}
             />
             <div className="overflow-x-auto">
@@ -141,15 +141,15 @@ const Chapter11 = () => {
                 </p>}
                 ko={<p>
                     <InlineMath math='\theta_e(t) = e^{st}'/> 꼴의 해를 대입하고 양변을{" "}
-                    <InlineMath math='e^{st} \neq 0'/>으로 나누면, 미분방정식은 <strong>특성방정식</strong>{" "}
+                    <InlineMath math='e^{st} \neq 0'/>으로 나누면, 미분방정식은 <strong>characteristic equation</strong>{" "}
                     <InlineMath math='a_p s^p + \cdots + a_1 s + a_0 = 0'/>이 되고 그 근이{" "}
                     <InlineMath math='s_1, \ldots, s_p'/>다. 일반해는 <InlineMath math='e^{s_i t}'/> 항들의
                     조합이므로, 어떤 초기 오차든 0으로 수렴하려면 <strong>모든 근의 실수부가 음수</strong>인 것(
-                    <InlineMath math='\mathrm{Re}(s_i) < 0'/>)이 필요충분조건이다. 이런 오차 동역학을{" "}
+                    <InlineMath math='\mathrm{Re}(s_i) < 0'/>)이 필요충분조건이다. 이런 error dynamics를{" "}
                     <strong>안정하다</strong>고 한다. 실수부가 양수인 근이 하나라도 있으면 오차는 무한히 커진다.
                 </p>}
             />
-            <T en={<h3>First-order error dynamics</h3>} ko={<h3>1차 오차 동역학</h3>}/>
+            <T en={<h3>First-order error dynamics</h3>} ko={<h3>1차 Error Dynamics</h3>}/>
             <T
                 en={<p>
                     The simplest case is a spring <InlineMath math='k'/> pulling against a damper{" "}
@@ -175,13 +175,13 @@ const Chapter11 = () => {
                     <li><InlineMath math='\dot\theta_e = -(k/b)\,\theta_e'/>로 고쳐 쓴다. 오차가 자기 크기에 비례하는
                         속도로 줄어든다는 뜻이다.</li>
                     <li>해는 <InlineMath math='\theta_e(t) = e^{-(k/b)t}\,\theta_e(0) = e^{-t/\mathfrak{t}}\,\theta_e(0)'/>이고,
-                        <InlineMath math='\mathfrak{t} = b/k'/>를 <strong>시간 상수</strong>라고 부른다.</li>
-                    <li>2% 정착 시간은 <InlineMath math='e^{-t/\mathfrak{t}} = 0.02'/>가 되는 시각이므로{" "}
+                        <InlineMath math='\mathfrak{t} = b/k'/>를 <strong>time constant</strong>라고 부른다.</li>
+                    <li>2% settling time은 <InlineMath math='e^{-t/\mathfrak{t}} = 0.02'/>가 되는 시각이므로{" "}
                         <InlineMath math='t = \mathfrak{t}\,\ln 50 \approx 3.91\,\mathfrak{t} \approx 4\mathfrak{t}'/>다.
-                        정착까지 시간 상수의 네 배쯤 걸린다고 보면 된다. Overshoot와 정상 상태 오차는 없다.</li>
+                        settling까지 time constant의 네 배쯤 걸린다고 보면 된다. Overshoot와 steady-state error는 없다.</li>
                 </ol>}
             />
-            <T en={<h3>Second-order error dynamics</h3>} ko={<h3>2차 오차 동역학</h3>}/>
+            <T en={<h3>Second-order error dynamics</h3>} ko={<h3>2차 Error Dynamics</h3>}/>
             <T
                 en={<p>
                     Add a mass: <InlineMath math='m\ddot\theta_e + b\dot\theta_e + k\theta_e = 0'/>. Dividing by{" "}
@@ -189,7 +189,7 @@ const Chapter11 = () => {
                 </p>}
                 ko={<p>
                     여기에 질량이 더해지면 <InlineMath math='m\ddot\theta_e + b\dot\theta_e + k\theta_e = 0'/>이
-                    된다. <InlineMath math='m'/>으로 나눠 <strong>표준 2차형</strong>
+                    된다. <InlineMath math='m'/>으로 나눠 <strong>standard second-order form</strong>
                 </p>}
             />
             <div className="overflow-x-auto">
@@ -203,9 +203,9 @@ const Chapter11 = () => {
                     oscillation is suppressed). The characteristic equation and its roots:
                 </p>}
                 ko={<p>
-                    에 맞추면 두 파라미터가 나온다. <strong>고유 진동수</strong> <InlineMath math='\omega_n'/>은
-                    얼마나 빠르게 진동하려 하는지를, <strong>감쇠비</strong> <InlineMath math='\zeta'/>는 그 진동을
-                    얼마나 강하게 누르는지를 나타낸다. 특성방정식과 근은 다음과 같다:
+                    에 맞추면 두 파라미터가 나온다. <strong>natural frequency</strong> <InlineMath math='\omega_n'/>은
+                    얼마나 빠르게 진동하려 하는지를, <strong>damping ratio</strong> <InlineMath math='\zeta'/>는 그 진동을
+                    얼마나 강하게 누르는지를 나타낸다. characteristic equation과 근은 다음과 같다:
                 </p>}
             />
             <div className="overflow-x-auto">
@@ -257,8 +257,8 @@ const Chapter11 = () => {
                         응답이다.</li>
                     <li><strong>Underdamped</strong> (<InlineMath math='\zeta < 1'/>): 복소근 쌍{" "}
                         <InlineMath math='s = -\zeta\omega_n \pm j\omega_d'/>이 나온다. 여기서{" "}
-                        <InlineMath math='\omega_d = \omega_n\sqrt{1 - \zeta^2}'/>를 <strong>감쇠 고유
-                        진동수</strong>라 하고, 해는{" "}
+                        <InlineMath math='\omega_d = \omega_n\sqrt{1 - \zeta^2}'/>를 <strong>damped
+                        natural frequency</strong>라 하고, 해는{" "}
                         <InlineMath math='\theta_e(t) = \big(\cos\omega_d t + \tfrac{\zeta}{\sqrt{1-\zeta^2}}\sin\omega_d t\big)e^{-\zeta\omega_n t}'/>이다.
                         진동하면서 줄어든다.</li>
                 </ol>}
@@ -315,11 +315,11 @@ const Chapter11 = () => {
                 ko={<p>
                     Overshoot는 <InlineMath math='\zeta'/>에만 의존한다. <InlineMath math='\zeta = 0.1'/>이면
                     73%, <InlineMath math='0.5'/>면 16%, <InlineMath math='0.707'/>이면 4.3%,{" "}
-                    <InlineMath math='1'/>부터는 0이다. 정착 시간은 감쇠 포락선{" "}
+                    <InlineMath math='1'/>부터는 0이다. settling time은 decay envelope{" "}
                     <InlineMath math='e^{-\zeta\omega_n t}'/>이 결정하므로, 앞의{" "}
                     <InlineMath math='4\mathfrak{t}'/> 논리를 그대로 쓰면 약{" "}
-                    <InlineMath math='4/(\zeta\omega_n)'/>, 즉 가장 느리게 사라지는 성분 기준으로 시간 상수 네 배다.
-                    이런 성질은 s-평면의 근 위치만 봐도 알 수 있다. 근이 왼쪽으로 멀리 있을수록 빨리 정착하고, 음의
+                    <InlineMath math='4/(\zeta\omega_n)'/>, 즉 가장 느리게 사라지는 성분 기준으로 time constant 네 배다.
+                    이런 성질은 s-plane의 근 위치만 봐도 알 수 있다. 근이 왼쪽으로 멀리 있을수록 settling time이 짧고, 음의
                     실축에서 벗어난 각도가 클수록 overshoot가 크다.
                 </p>}
             />
@@ -335,8 +335,8 @@ const Chapter11 = () => {
                 </p>}
                 ko={<p>
                     <strong>속도 명령</strong>을 그대로 받아 주는 로봇도 있다. 펄스 속도로 도는 스테퍼 모터가
-                    그렇고, 자체 고속 루프를 내장한 velocity 모드 앰프도 그렇다. 이 경우 제어 입력이 곧{" "}
-                    <InlineMath math='\dot\theta'/>이므로 dynamics는 분석에서 빠진다. 가장 단순한 피드백은{" "}
+                    그렇고, 자체 고속 루프를 내장한 velocity 모드 amplifier도 그렇다. 이 경우 제어 입력이 곧{" "}
+                    <InlineMath math='\dot\theta'/>이므로 dynamics는 분석에서 빠진다. 가장 단순한 feedback은{" "}
                     <strong>P 제어</strong>다:
                 </p>}
             />
@@ -358,11 +358,11 @@ const Chapter11 = () => {
                     <li><strong>Setpoint</strong> (<InlineMath math='\theta_d'/> 상수,{" "}
                         <InlineMath math='\dot\theta_d = 0'/>): 이때{" "}
                         <InlineMath math='\dot\theta_e = \dot\theta_d - \dot\theta = -K_p\theta_e'/>가 되어, 위에서
-                        본 1차 오차 동역학과 같다. 시간 상수 <InlineMath math='1/K_p'/>로 지수적으로 줄어들고,
-                        overshoot와 정상 상태 오차가 없으며, <InlineMath math='K_p'/>가 클수록 빠르다.</li>
+                        본 1차 error dynamics와 같다. time constant <InlineMath math='1/K_p'/>로 지수적으로 줄어들고,
+                        overshoot와 steady-state error가 없으며, <InlineMath math='K_p'/>가 클수록 빠르다.</li>
                     <li><strong>Ramp 기준</strong> (<InlineMath math='\theta_d(t) = ct'/>): 이번에는{" "}
                         <InlineMath math='\dot\theta_e = c - K_p\theta_e'/>다.{" "}
-                        <InlineMath math='\dot\theta_e = 0'/>으로 놓으면 평형이{" "}
+                        <InlineMath math='\dot\theta_e = 0'/>으로 놓으면 equilibrium point가{" "}
                         <InlineMath math='\theta_e = c/K_p'/>임을 알 수 있고, 선형 ODE를 끝까지 풀면:</li>
                 </ol>}
             />
@@ -376,8 +376,8 @@ const Chapter11 = () => {
                     add an integral term, <strong>PI control</strong>:
                 </p>}
                 ko={<p>
-                    P 제어는 일정한 속도로 움직이는 목표를 <InlineMath math='c/K_p'/>만큼 뒤처진 채 따라간다. 이 정상 상태
-                    오차를 없애려면 적분 항을 추가한 <strong>PI 제어</strong>를 쓴다:
+                    P 제어는 일정한 속도로 움직이는 목표를 <InlineMath math='c/K_p'/>만큼 뒤처진 채 따라간다. 이 steady-state
+                    error를 없애려면 적분 항을 추가한 <strong>PI 제어</strong>를 쓴다:
                 </p>}
             />
             <BlockMath math={`\\dot\\theta(t) = K_p\\theta_e(t) + K_i \\int_0^t \\theta_e(\\mathrm{t})\\,d\\mathrm{t}`}/>
@@ -397,10 +397,10 @@ const Chapter11 = () => {
                 ko={<ol className="list-decimal pl-6 space-y-2">
                     <li><InlineMath math='\dot\theta_e = \dot\theta_d - \dot\theta'/>에 넣으면{" "}
                         <InlineMath math='\dot\theta_e + K_p\theta_e + K_i\int\theta_e = \dot\theta_d = c'/>가 된다.</li>
-                    <li>양변을 한 번 미분하면 적분과 상수 <InlineMath math='c'/>가 없어지고 2차 동차식{" "}
+                    <li>양변을 한 번 미분하면 적분과 상수 <InlineMath math='c'/>가 없어지고 2차 homogeneous equation{" "}
                         <InlineMath math='\ddot\theta_e + K_p\dot\theta_e + K_i\theta_e = 0'/>이 남는다. 기준 속도가
                         상수이면 그 값과 관계없이 오차는 0으로 간다.</li>
-                    <li>표준형과 맞춰 보면 <InlineMath math='\omega_n = \sqrt{K_i}'/>,{" "}
+                    <li>standard form과 맞춰 보면 <InlineMath math='\omega_n = \sqrt{K_i}'/>,{" "}
                         <InlineMath math='\zeta = K_p / (2\sqrt{K_i})'/>이다. 두 근의 실수부가 모두 음수가 되는
                         필요충분조건은 <InlineMath math='K_p > 0'/>, <InlineMath math='K_i > 0'/>이다.</li>
                 </ol>}
@@ -422,7 +422,7 @@ const Chapter11 = () => {
                     <InlineMath math='0'/>과 <InlineMath math='-K_p'/>에 있다가, <InlineMath math='K_i'/>가 커지면
                     서로 가까워져 <InlineMath math='K_i = K_p^2/4'/>에서 <InlineMath math='-K_p/2'/>에 만난다
                     (critical damping). 그보다 커지면 실수부 <InlineMath math='-K_p/2'/>를 유지한 채 위아래로 갈라져
-                    복소쌍이 된다. 즉 임계값을 넘긴 <InlineMath math='K_i'/>는 정착을 더 빠르게 해 주지 못하고
+                    복소쌍이 된다. 즉 임계값을 넘긴 <InlineMath math='K_i'/>는 settling time을 더 줄이지 못하고
                     overshoot만 키운다. 마지막으로, 기준 속도를 미리 알고 있다면 오차가 쌓이기를
                     기다릴 필요 없이 feedforward로 직접 넣어 주는 편이 낫다:
                 </p>}
@@ -441,9 +441,9 @@ const Chapter11 = () => {
                 </p>}
                 ko={<p>
                     <InlineMath math='n'/>관절 로봇에서는 <InlineMath math='K_p = k_p I'/>,{" "}
-                    <InlineMath math='K_i = k_i I'/>로 두고 전부 벡터로 확장하면 된다. <strong>Task 공간</strong>
+                    <InlineMath math='K_i = k_i I'/>로 두고 전부 벡터로 확장하면 된다. <strong>Task space</strong>
                     에서도 같은 구조가 성립한다. 원하는 end-effector twist <InlineMath math='\mathcal{V}_d'/>가{" "}
-                    <em>목표</em> configuration <InlineMath math='X_d'/>의 좌표계 기준으로 주어졌다고 하면:
+                    <em>목표</em> configuration <InlineMath math='X_d'/>의 frame 기준으로 주어졌다고 하면:
                 </p>}
             />
             <div className="overflow-x-auto">
@@ -463,7 +463,7 @@ const Chapter11 = () => {
                     여기에는 3장의 도구 두 가지가 쓰인다. 행렬 log는 configuration 오차{" "}
                     <InlineMath math='X^{-1}X_d'/>를 현재 자세에서 목표 자세로 향하는 twist{" "}
                     <InlineMath math='X_e'/>로 바꿔 주고, adjoint는 <InlineMath math='\mathcal{V}_d'/>를 실제 body
-                    좌표계 기준으로 바꿔 쓴다. 관절 명령은{" "}
+                    frame 기준으로 바꿔 쓴다. 관절 명령은{" "}
                     <InlineMath math='\dot\theta = J_b^\dagger(\theta)\mathcal{V}_b'/>로 얻는다.
                 </p>}
             />
@@ -476,7 +476,7 @@ const Chapter11 = () => {
                     vertical plane:
                 </p>}
                 ko={<p>
-                    하지만 대부분의 로봇은 이상적인 속도원이 아니다. 제어기는 <strong>토크</strong>를 명령해야 하고,
+                    하지만 대부분의 로봇은 이상적인 velocity source가 아니다. 제어기는 <strong>토크</strong>를 명령해야 하고,
                     dynamics도 고려해야 한다. 이 절에서는 수직 평면에서 회전하는 링크 하나를 예로 든다:
                 </p>}
             />
@@ -494,12 +494,12 @@ const Chapter11 = () => {
                 ko={<p>
                     관절 기준 관성은 <InlineMath math='M = 0.5\ \mathrm{kg\,m^2}'/>, 질량{" "}
                     <InlineMath math='m = 1\ \mathrm{kg}'/>이 거리 <InlineMath math='r = 0.1\ \mathrm{m}'/>에 있고,
-                    점성 마찰은 <InlineMath math='b = 0.1\ \mathrm{N\,m\,s/rad}'/>다.{" "}
+                    viscous friction은 <InlineMath math='b = 0.1\ \mathrm{N\,m\,s/rad}'/>다.{" "}
                     <InlineMath math='\theta = 0'/>이 수평 자세이고, 이때 중력 토크가{" "}
                     <InlineMath math='mgr\cos\theta \approx 0.98\ \mathrm{N\,m}'/>로 가장 크다.
                 </p>}
             />
-            <T en={<h3>PD control and the gravity residual</h3>} ko={<h3>PD 제어와 중력 잔여 오차</h3>}/>
+            <T en={<h3>PD control and steady-state error</h3>} ko={<h3>PD 제어와 steady-state error</h3>}/>
             <BlockMath math={`\\tau = K_p\\theta_e + K_d\\dot\\theta_e`}/>
             <T
                 en={<ol className="list-decimal pl-6 space-y-2">
@@ -532,25 +532,25 @@ const Chapter11 = () => {
                     <li>Setpoint를 놓고 (<InlineMath math='\dot\theta_d = \ddot\theta_d = 0'/>이므로{" "}
                         <InlineMath math='\dot\theta_e = -\dot\theta'/>,{" "}
                         <InlineMath math='\ddot\theta_e = -\ddot\theta'/>) 우선 중력이 없는 경우부터 본다 (
-                        <InlineMath math='g = 0'/>, 링크가 수평면에서 도는 상황). 제어 법칙을 dynamics에 대입하면:
+                        <InlineMath math='g = 0'/>, 링크가 수평면에서 도는 상황). control law를 dynamics에 대입하면:
                         <div className="overflow-x-auto">
                             <BlockMath math={`M\\ddot\\theta_e + (b + K_d)\\dot\\theta_e + K_p\\theta_e = 0`}/>
                         </div>
-                        선형 2차식이다. 표준형과 맞춰 보면 <InlineMath math='\omega_n = \sqrt{K_p/M}'/>,{" "}
+                        선형 2차식이다. standard form과 맞춰 보면 <InlineMath math='\omega_n = \sqrt{K_p/M}'/>,{" "}
                         <InlineMath math='\zeta = (b + K_d)/(2\sqrt{K_p M})'/>이다. 안정 조건은{" "}
                         <InlineMath math='K_p > 0'/>과 <InlineMath math='b + K_d > 0'/>이고,{" "}
-                        <InlineMath math='K_p'/>로 응답 속도를, <InlineMath math='K_d'/>로 감쇠를 따로 맞출 수
+                        <InlineMath math='K_p'/>로 응답 속도를, <InlineMath math='K_d'/>로 damping을 따로 맞출 수
                         있다.</li>
-                    <li>이제 중력을 다시 넣고 팔이 어디에서 멈추는지 구해 보자. 폐루프 식{" "}
+                    <li>이제 중력을 다시 넣고 팔이 어디에서 멈추는지 구한다. closed-loop 식{" "}
                         <InlineMath math='K_p\theta_e + K_d\dot\theta_e = M\ddot\theta + mgr\cos\theta + b\dot\theta'/>에{" "}
                         <InlineMath math='\ddot\theta = \dot\theta = 0'/>을 넣으면:
                         <div className="overflow-x-auto">
                             <BlockMath math={`K_p\\,\\theta_e = mgr\\cos\\theta`}/>
                         </div>
                         P 항이 스프링처럼 중력을 떠받쳐야 하므로 오차가 0이 될 수 없다.{" "}
-                        <InlineMath math='\theta_d = 0'/>이면 잔여 오차는 대략{" "}
+                        <InlineMath math='\theta_d = 0'/>이면 steady-state error는 대략{" "}
                         <InlineMath math='\theta_e \approx mgr/K_p'/>다. <InlineMath math='K_p'/>를 키우면 줄어들지만
-                        완전히 사라지지는 않고, 그만큼 팔이 뻣뻣해져 사람 곁에서 쓰기에는 위험하다.</li>
+                        완전히 사라지지는 않고, 그만큼 팔의 stiffness가 커져 사람 곁에서 쓰기에는 위험하다.</li>
                 </ol>}
             />
             <T en={<h3>PID control</h3>} ko={<h3>PID 제어</h3>}/>
@@ -580,17 +580,17 @@ const Chapter11 = () => {
                     <li>정지 평형에서는 P 항도 D 항도 더 변하지 않지만, <strong>적분 항은 오차가 남아 있는 한 계속
                         쌓인다</strong>. 적분 항이 중력 토크 <InlineMath math='mgr\cos\theta_d'/>를 모두 감당할 만큼
                         쌓이면 <InlineMath math='\theta_e = 0'/>에서 평형을 이룬다.</li>
-                    <li>Setpoint 근방(중력 토크가 상수)에서 제어 법칙을 대입하고 한 번 미분해 적분을 없애면:
+                    <li>Setpoint 근방(중력 토크가 상수)에서 control law를 대입하고 한 번 미분해 적분을 없애면:
                         <div className="overflow-x-auto">
                             <BlockMath math={`M\\theta_e^{(3)} + (b + K_d)\\ddot\\theta_e + K_p\\dot\\theta_e + K_i\\theta_e = 0`}/>
                         </div></li>
-                    <li>3차식 <InlineMath math='Ms^3 + (b+K_d)s^2 + K_p s + K_i'/>의 근이 전부 좌반평면에 있으려면
-                        (Routh 판별법) 모든 계수가 양수이고, 가운데 두 계수의 곱이 양 끝 두 계수의 곱보다 커야 한다:
+                    <li>3차식 <InlineMath math='Ms^3 + (b+K_d)s^2 + K_p s + K_i'/>의 근이 전부 left half-plane에 있으려면
+                        (Routh's criterion) 모든 계수가 양수이고, 가운데 두 계수의 곱이 양 끝 두 계수의 곱보다 커야 한다:
                         <div className="overflow-x-auto">
                             <BlockMath math={`\\frac{(b + K_d)K_p}{M} > K_i > 0`}/>
                         </div>
                         즉 적분 gain은 다른 gain들이 정하는 한계 안에서만 키울 수 있다. <InlineMath math='K_i'/>가 이 한계를 넘으면 팔은 점점 크게 진동한다. 아래
-                        시뮬레이터에서 직접 넘겨 보라.</li>
+                        시뮬레이터에서 확인할 수 있다.</li>
                 </ol>}
             />
             <T en={<h3>Feedforward and computed torque</h3>} ko={<h3>Feedforward와 computed torque</h3>}/>
@@ -608,10 +608,10 @@ const Chapter11 = () => {
                 ko={<p>
                     dynamics <InlineMath math='\tau = M(\theta)\ddot\theta + h(\theta,\dot\theta)'/>의 모델{" "}
                     <InlineMath math='\tilde M(\theta)'/>, <InlineMath math='\tilde h(\theta, \dot\theta)'/>를 갖고
-                    있다면, 궤적에 필요한 토크{" "}
+                    있다면, trajectory에 필요한 토크{" "}
                     <InlineMath math='\tau(t) = \tilde M(\theta_d)\ddot\theta_d + \tilde h(\theta_d, \dot\theta_d)'/>를
-                    미리 계산해 그대로 낼 수 있다. 그러나 feedforward만으로는 모델이 틀렸는지 알 수 없어서 추종 오차가
-                    계속 쌓일 수 있다. <strong>Computed torque 제어</strong>는 feedforward와 feedback을 결합한 방법으로,
+                    미리 계산해 그대로 낼 수 있다. 그러나 feedforward만으로는 모델이 틀렸는지 알 수 없어서 tracking error가
+                    계속 쌓일 수 있다. <strong>Computed torque control</strong>은 feedforward와 feedback을 결합한 방법으로,
                     세 단계로 유도된다:
                 </p>}
             />
@@ -648,7 +648,7 @@ const Chapter11 = () => {
                         </div>
                         로 두면 오차는{" "}
                         <InlineMath math='\ddot\theta_e + K_d\dot\theta_e + K_p\theta_e + K_i\int\theta_e = 0'/>을
-                        따른다. 선형 동차식이고, gain은 원하는 대로 정할 수 있다.</li>
+                        따른다. linear homogeneous equation이고, gain은 원하는 대로 정할 수 있다.</li>
                     <li><strong>그 가속도를 내는 데 필요한 토크를 모델로 계산한다.</strong> 명령 가속도를 dynamics
                         모델에 넣으면:
                         <div className="overflow-x-auto">
@@ -660,8 +660,8 @@ const Chapter11 = () => {
                         <InlineMath math='\tilde h = h'/>) 이 <InlineMath math='\tau'/>를 실제 dynamics와 같다고 놓았을 때{" "}
                         <InlineMath math='\tilde h'/>는 <InlineMath math='h'/>와,{" "}
                         <InlineMath math='\tilde M'/>은 <InlineMath math='M'/>과 상쇄되고, 1단계에서 정한 선형
-                        오차 동역학만 남는다. 궤적 추종은 대부분 feedforward가 맡고 feedback은 모델 오차만
-                        보정하므로, feedback gain을 무리하게 키울 필요가 없다.</li>
+                        error dynamics만 남는다. trajectory tracking은 대부분 feedforward가 맡고 feedback은 모델 오차만
+                        보정하므로, feedback gain을 크게 키울 필요가 없다.</li>
                 </ol>}
             />
             <TorqueControlPendulum/>
@@ -681,11 +681,11 @@ const Chapter11 = () => {
                 ko={<p>
                     관절이 <InlineMath math='n'/>개가 되어도 위의 내용은 행렬로 그대로 성립한다:{" "}
                     <InlineMath math='\tau = \tilde M(\theta)(\ddot\theta_d + K_p\theta_e + K_i\int\theta_e + K_d\dot\theta_e) + \tilde h(\theta, \dot\theta)'/>.
-                    관절마다 독립적인 PID를 돌리는 방식을 <strong>decentralized</strong> 제어라 하는데, 기어비가 높아
-                    반사된 로터 관성이 지배적이고 관절 사이 결합이 약한 로봇이라면 이것으로 충분하다. 반면 빠르게
-                    움직이거나 기어비가 낮거나 사람과 접촉하는 로봇은 온전한 <InlineMath math='M'/>과{" "}
-                    <InlineMath math='h'/>를 쓰는 <strong>centralized</strong> 제어가 필요하다. 특별한 경우로{" "}
-                    <strong>PD + 중력 보상</strong>{" "}
+                    관절마다 독립적인 PID를 돌리는 방식을 <strong>decentralized</strong> control이라 하는데, gear ratio가 높아
+                    apparent rotor inertia가 지배적이고 관절 사이 coupling이 약한 로봇이라면 이것으로 충분하다. 반면 빠르게
+                    움직이거나 gear ratio가 낮거나 사람과 접촉하는 로봇은 온전한 <InlineMath math='M'/>과{" "}
+                    <InlineMath math='h'/>를 쓰는 <strong>centralized</strong> control이 필요하다. 특별한 경우로{" "}
+                    <strong>PD + gravity compensation</strong>{" "}
                     <InlineMath math='\tau = K_p\theta_e - K_d\dot\theta + \tilde g(\theta)'/>이 있다. 이 제어기가 어떤
                     초기 상태에서도 수렴한다는 것은 에너지로 증명할 수 있다:
                 </p>}
@@ -718,7 +718,7 @@ const Chapter11 = () => {
                         model but not <InlineMath math='M'/> or <InlineMath math='C'/>.</li>
                 </ol>}
                 ko={<ol className="list-decimal pl-6 space-y-2">
-                    <li>운동 에너지에 P 스프링에 저장된 에너지를 더해, 가상의 "오차 에너지"를 정의한다:
+                    <li>운동 에너지에 P 스프링에 저장된 에너지를 더해, 가상의 "error energy"를 정의한다:
                         <div className="overflow-x-auto">
                             <BlockMath math={`V = \\tfrac{1}{2}\\dot\\theta^{\\mathrm T} M(\\theta)\\dot\\theta + \\tfrac{1}{2}\\theta_e^{\\mathrm T} K_p \\theta_e`}/>
                         </div></li>
@@ -726,19 +726,19 @@ const Chapter11 = () => {
                         <div className="overflow-x-auto">
                             <BlockMath math={`\\dot V = \\dot\\theta^{\\mathrm T} M\\ddot\\theta + \\tfrac{1}{2}\\dot\\theta^{\\mathrm T}\\dot M\\dot\\theta - \\dot\\theta^{\\mathrm T} K_p\\theta_e`}/>
                         </div></li>
-                    <li>폐루프 dynamics{" "}
+                    <li>Closed-loop dynamics{" "}
                         <InlineMath math='M\ddot\theta = K_p\theta_e - K_d\dot\theta - C\dot\theta'/>를 대입한다
                         (중력은 <InlineMath math='\tilde g'/>로 상쇄되었다). <InlineMath math='K_p'/> 항이 서로
                         상쇄되고,
                         <div className="overflow-x-auto">
                             <BlockMath math={`\\dot V = \\tfrac{1}{2}\\dot\\theta^{\\mathrm T}\\big(\\dot M - 2C\\big)\\dot\\theta - \\dot\\theta^{\\mathrm T} K_d \\dot\\theta = -\\dot\\theta^{\\mathrm T} K_d \\dot\\theta \\le 0`}/>
                         </div>
-                        첫 항이 0인 이유는, 8장의 Christoffel 기호로{" "}
+                        첫 항이 0인 이유는, 8장의 Christoffel symbol로{" "}
                         <InlineMath math='C(\theta, \dot\theta)'/>를 만들면 <InlineMath math='\dot M - 2C'/>가
                         skew-symmetric이 되기 때문이다.</li>
                     <li>에너지는 줄어들기만 하고, 줄어들기를 멈출 수 있는 곳은{" "}
-                        <InlineMath math='\dot\theta = 0'/>뿐이다. Krasovskii–LaSalle 불변 원리에 따라 상태는{" "}
-                        <InlineMath math='\dot\theta \equiv 0'/>인 가장 큰 불변 집합으로 수렴한다. 그 안에서는{" "}
+                        <InlineMath math='\dot\theta = 0'/>뿐이다. Krasovskii–LaSalle invariance principle에 따라 상태는{" "}
+                        <InlineMath math='\dot\theta \equiv 0'/>인 가장 큰 invariant set으로 수렴한다. 그 안에서는{" "}
                         <InlineMath math='\ddot\theta = 0'/>이므로 <InlineMath math='K_p\theta_e = 0'/>, 곧{" "}
                         <InlineMath math='\theta_e = 0'/>이어야 한다. 따라서 어떤 초기 상태에서 출발해도 목표로
                         수렴한다. 제어기에 필요한 모델은 중력뿐이고, <InlineMath math='M'/>과{" "}
@@ -753,7 +753,7 @@ const Chapter11 = () => {
                     joint torques by <InlineMath math='\tau = J^{\mathrm T}(\theta)\mathcal{F}'/>:
                 </p>}
                 ko={<p>
-                    Task 공간에서의 computed torque도 구조는 같다. 같은 꼴로 end-effector 가속도를 정하고, 8장의 task 공간
+                    Task space에서의 computed torque도 구조는 같다. 같은 꼴로 end-effector 가속도를 정하고, 8장의 task space
                     dynamics로 필요한 wrench를 구한 뒤, <InlineMath math='\tau = J^{\mathrm T}(\theta)\mathcal{F}'/>로
                     관절 토크를 계산한다:
                 </p>}
@@ -779,11 +779,11 @@ const Chapter11 = () => {
                     연마, 디버링, 일정한 접촉 압력 유지 같은 작업에서는 wrench를 직접 제어한다. End-effector가 환경을
                     누르고 있으면 dynamics에 접촉 항이 더해져{" "}
                     <InlineMath math='\tau = M(\theta)\ddot\theta + h(\theta,\dot\theta) + J^{\mathrm T}(\theta)\mathcal{F}_{\mathrm{tip}}'/>이
-                    된다. 힘 제어 작업에서 로봇은 거의 움직이지 않으므로 가속도·속도 항을 무시하면 준정적 균형{" "}
+                    된다. force control 작업에서 로봇은 거의 움직이지 않으므로 가속도·속도 항을 무시하면 quasistatic balance{" "}
                     <InlineMath math='\tau = \tilde g(\theta) + J^{\mathrm T}(\theta)\mathcal{F}_{\mathrm{tip}}'/>만
                     남는다. 실제 제어기에는 두 가지를 더한다. 측정한 힘 오차{" "}
                     <InlineMath math='\mathcal{F}_e = \mathcal{F}_d - \mathcal{F}_{\mathrm{tip}}'/>에 대한 PI
-                    피드백, 그리고 힘 센서의 잡음과 드리프트 때문에 필요한 <strong>속도 damping</strong>이다:
+                    feedback, 그리고 힘 센서의 noise와 drift 때문에 필요한 <strong>속도 damping</strong>이다:
                 </p>}
             />
             <div className="overflow-x-auto">
@@ -798,7 +798,7 @@ const Chapter11 = () => {
                     with feedforward plus PI.
                 </p>}
                 ko={<p>
-                    중력 보상 <InlineMath math='\tilde g(\theta)'/>는 팔 자체의 무게를 떠받친다. Feedforward{" "}
+                    gravity compensation <InlineMath math='\tilde g(\theta)'/>는 팔 자체의 무게를 떠받친다. Feedforward{" "}
                     <InlineMath math='\mathcal{F}_d'/>는 필요한 힘의 대부분을 만든다. PI는 센서로 측정한 오차를
                     보정하며, 마찰처럼 모델에 없는 효과는 적분기가 흡수한다. Damping 항은 속도를 줄여, 접촉이 끊겼을 때
                     팔이 튀어 나가지 않게 한다. 아래에서
@@ -863,14 +863,14 @@ const Chapter11 = () => {
                         These correspond to the motion part and the force part of the task.</li>
                 </ol>}
                 ko={<ol className="list-decimal pl-6 space-y-2">
-                    <li>제약이 있으면 dynamics에 Lagrange 승수{" "}
+                    <li>제약이 있으면 dynamics에 Lagrange multiplier{" "}
                         <InlineMath math='\lambda \in \mathbb{R}^k'/>(접촉력)가 더해져{" "}
                         <InlineMath math='\tau = M\ddot\theta + h + A^{\mathrm T}\lambda'/>,{" "}
                         <InlineMath math='A\dot\theta = 0'/>이 된다. 여기서 <InlineMath math='A'/>는 관절 속도에
                         곱해지는 행렬이다.</li>
                     <li>제약식을 미분하고 (<InlineMath math='A\ddot\theta = -\dot A\dot\theta'/>) dynamics에서 얻은{" "}
                         <InlineMath math='\ddot\theta'/>를 대입하면 <InlineMath math='\lambda'/>를 구할 수 있다.{" "}
-                        <InlineMath math='A M^{-1} A^{\mathrm T}'/>가 가역이므로 <InlineMath math='\lambda'/>는{" "}
+                        <InlineMath math='A M^{-1} A^{\mathrm T}'/>가 invertible이므로 <InlineMath math='\lambda'/>는{" "}
                         <InlineMath math='(\theta, \dot\theta, \tau)'/>의 함수로 정해진다. 즉 접촉력은 현재 상태와
                         명령 토크로 결정된다.</li>
                     <li>이제 <strong>projection</strong>을 정의한다:
@@ -889,7 +889,7 @@ const Chapter11 = () => {
                     <InlineMath math='\tilde h(\theta, \dot\theta)'/> is taken out of both and added once:
                 </p>}
                 ko={<p>
-                    Hybrid 제어기는 앞에서 만든 motion 제어기와 force 제어기에 각각의 projection을 적용해 더한 것이다.
+                    Hybrid 제어기는 앞에서 만든 motion controller와 force controller에 각각의 projection을 적용해 더한 것이다.
                     Coriolis 항과 중력 항의 모델 <InlineMath math='\tilde h(\theta, \dot\theta)'/>는 두 제어기에서
                     빼내어 한 번만 더한다:
                 </p>}
@@ -908,7 +908,7 @@ const Chapter11 = () => {
                 </p>}
                 ko={<p>
                     움직임이나 힘 중 하나를 명령하는 대신, 둘 사이의 <strong>관계</strong>를 명령할 수도 있다.
-                    로봇이 정해 둔 질량-스프링-댐퍼처럼 움직이게 하는 것이다. 1자유도에서 목표 거동은 다음과 같다:
+                    로봇이 지정한 mass-spring-damper처럼 움직이게 하는 것이다. 1-DoF에서 목표 거동은 다음과 같다:
                 </p>}
             />
             <BlockMath math={`M\\ddot x + B\\dot x + Kx = f_{\\mathrm{ext}}`}/>
@@ -926,9 +926,9 @@ const Chapter11 = () => {
                     이 식을 Laplace 변환하면 <InlineMath math='F(s) = Z(s)X(s)'/>,{" "}
                     <InlineMath math='Z(s) = Ms^2 + Bs + K'/>가 된다. <strong>Impedance</strong>{" "}
                     <InlineMath math='Z(s)'/>는 움직임이 얼마나 큰 힘을 만들어 내는지를 나타낸다. 그 역수가 <strong>admittance</strong>{" "}
-                    <InlineMath math='Y(s) = Z^{-1}(s)'/>다. Motion 제어가 잘 되는 로봇은 impedance가 높아서 외부
-                    힘을 받아도 움직임이 거의 바뀌지 않는다. Force 제어가 잘 되는 로봇은 impedance가 낮아서 움직여도 힘이
-                    거의 바뀌지 않는다. Impedance 제어에서는 그 사이의 원하는 특성을 고를 수 있다. 구현 방식은 두
+                    <InlineMath math='Y(s) = Z^{-1}(s)'/>다. Motion control이 잘 되는 로봇은 impedance가 높아서 외부
+                    힘을 받아도 움직임이 거의 바뀌지 않는다. Force control이 잘 되는 로봇은 impedance가 낮아서 움직여도 힘이
+                    거의 바뀌지 않는다. Impedance control에서는 그 사이의 원하는 특성을 고를 수 있다. 구현 방식은 두
                     가지다:
                 </p>}
             />
@@ -952,25 +952,25 @@ const Chapter11 = () => {
                         hard case, since small forces demand large accelerations.</li>
                 </ul>}
                 ko={<ul className="list-disc pl-6 space-y-1">
-                    <li><strong>Impedance 제어형</strong>: 움직임(<InlineMath math='x, \dot x, \ddot x'/>)을 재고,
-                        힘을 명령한다. 제어 법칙은 로봇 자신의 dynamics를 상쇄하고 가상 dynamics로 바꾼다:
+                    <li><strong>Impedance-controlled 로봇</strong>: 움직임(<InlineMath math='x, \dot x, \ddot x'/>)을 재고,
+                        힘을 명령한다. control law는 로봇 자신의 dynamics를 상쇄하고 virtual dynamics로 바꾼다:
                         <div className="overflow-x-auto">
                             <BlockMath math={`\\tau = J^{\\mathrm T}(\\theta)\\Big(\\tilde\\Lambda(\\theta)\\ddot x + \\tilde\\eta(\\theta,\\dot x) - \\big(M\\ddot x + B\\dot x + Kx\\big)\\Big)`}/>
                         </div>
-                        <InlineMath math='\ddot x'/> 측정에는 잡음이 많아서, <InlineMath math='M'/>은 지우지 않고
-                        로봇 자신의 관성을 그대로 두는 경우가 많다. <em>부드러운</em> 환경을 흉내 내는 데는 강하지만,
-                        뻣뻣한 벽을 흉내 내려면 아주 작은 움직임에서 아주 큰 힘을 만들어야 해서 어렵다.</li>
-                    <li><strong>Admittance 제어형</strong>: 손목 센서로 힘{" "}
-                        <InlineMath math='f_{\mathrm{ext}}'/>을 재고, 가상 dynamics가 그 힘을 받았을 때의 움직임을 명령한다:{" "}
+                        <InlineMath math='\ddot x'/> 측정에는 noise가 많아서, <InlineMath math='M'/>은 지우지 않고
+                        로봇 자신의 관성을 그대로 두는 경우가 많다. <em>soft</em> 환경을 render하는 데는 적합하지만,
+                        stiff한 벽을 render하려면 아주 작은 움직임에서 아주 큰 힘을 만들어야 해서 어렵다.</li>
+                    <li><strong>Admittance-controlled 로봇</strong>: 손목 센서로 힘{" "}
+                        <InlineMath math='f_{\mathrm{ext}}'/>을 재고, virtual dynamics가 그 힘을 받았을 때의 움직임을 명령한다:{" "}
                         <InlineMath math='\ddot x_d = M^{-1}(f_{\mathrm{ext}} - B\dot x - Kx)'/>. 이 가속도는
-                        inverse dynamics로 추종한다 (<InlineMath math='\ddot\theta_d = J^\dagger(\ddot x_d - \dot J\dot\theta)'/>).
-                        기어비가 높은 로봇에서 <em>뻣뻣한</em> 환경을 흉내 내는 데 강하다. 반대로 가벼운 가상 질량이
+                        inverse dynamics로 tracking한다 (<InlineMath math='\ddot\theta_d = J^\dagger(\ddot x_d - \dot J\dot\theta)'/>).
+                        gear ratio가 높은 로봇에서 <em>stiff</em> 환경을 render하는 데 적합하다. 반대로 가벼운 virtual mass가
                         어려운 경우인데, 작은 힘에도 큰 가속도를 내야 하기 때문이다.</li>
                 </ul>}
             />
             <ImpedanceSandbox/>
 
-            <T en={<h2>Low-Level Torque Control and Other Topics</h2>} ko={<h2>저수준 토크 제어와 기타 주제</h2>}/>
+            <T en={<h2>Low-Level Torque Control and Other Topics</h2>} ko={<h2>Low-Level Torque Control과 기타 주제</h2>}/>
             <T
                 en={<p>
                     All of the above assumed each joint delivers its commanded torque. Real electric-motor joints
@@ -1003,21 +1003,21 @@ const Chapter11 = () => {
                         built around SEAs with hard stops at about 0.07 rad of spring deflection.</li>
                 </ul>}
                 ko={<ul className="list-disc pl-6 space-y-1">
-                    <li><strong>Direct drive + 전류 제어</strong>: 토크가 전류에 비례하므로 (
-                        <InlineMath math='\tau = k_t I'/>), 토크 루프보다 열 배쯤 빠른 로컬 전류 루프(10 kHz vs
+                    <li><strong>Direct drive + current control</strong>: 토크가 전류에 비례하므로 (
+                        <InlineMath math='\tau = k_t I'/>), torque loop보다 열 배쯤 빠른 local current loop(10 kHz vs
                         1 kHz)가 전류를 조절한다. 토크는 정확하지만, 기어 없이 충분한 토크를 내는 모터는 대개
                         너무 크고 무거워 관절에 달기 어렵다.</li>
-                    <li><strong>기어헤드 + 전류 제어</strong> (<InlineMath math='G > 1'/>): 더 작고 빠르고 효율 좋은
+                    <li><strong>Gearhead + current control</strong> (<InlineMath math='G > 1'/>): 더 작고 빠르고 효율 좋은
                         모터로 <InlineMath math='G k_t I'/>를 낼 수 있다. 대신 backlash가 생기고(harmonic drive를
                         쓰면 거의 없앨 수 있다), 기어 마찰 때문에 실제로 전달되는 토크가 불확실해진다.</li>
-                    <li><strong>Strain gauge 피드백 추가</strong>: 기어헤드 출력단에서 실제 전달 토크를 재고 그 값으로
-                        로컬 루프를 닫으면 마찰을 보상할 수 있다. 대신 구조가 복잡해지고 harmonic 기어의 비틀림
-                        유연성을 다뤄야 한다.</li>
-                    <li><strong>Series elastic actuator (SEA)</strong>: 기어헤드와 출력 사이에 일부러 부드러운 비틀림
-                        스프링을 넣고, 스프링이 비틀린 각 <InlineMath math='\Delta\phi'/>를 인코더로 잰다. 전달
+                    <li><strong>Strain gauge feedback 추가</strong>: gearhead 출력단에서 실제 전달 토크를 재고 그 값으로
+                        local loop을 닫으면 마찰을 보상할 수 있다. 대신 구조가 복잡해지고 harmonic
+                        drive의 torsional flexibility를 다뤄야 한다.</li>
+                    <li><strong>Series elastic actuator (SEA)</strong>: gearhead와 출력 사이에 의도적으로 stiffness가 낮은
+                        torsional spring을 넣고, 스프링이 비틀린 각 <InlineMath math='\Delta\phi'/>를 encoder로 잰다. 전달
                         토크가 <InlineMath math='\tau = k\,\Delta\phi'/>이므로, 토크 측정이 <em>위치</em> 측정
-                        문제로 바뀐다. 관절 자체가 부드러워 사람과의 접촉에 안전하고 기어도 충격에서
-                        보호되지만, 부드러운 스프링 때문에 빠른 motion 제어는 어려워진다. 우주에 간 첫 휴머노이드인
+                        문제로 바뀐다. 관절의 stiffness가 낮아 사람과의 접촉에 안전하고 기어도 충격에서
+                        보호되지만, 낮은 stiffness 때문에 빠른 motion control은 어려워진다. 우주에 간 첫 휴머노이드인
                         NASA의 Robonaut 2가 SEA 기반이고, 스프링이 약 0.07 rad 비틀리면 하드 스탑에 닿도록 설계되어
                         있다.</li>
                 </ul>}
@@ -1036,12 +1036,12 @@ const Chapter11 = () => {
                 ko={<p>
                     이 챕터에서 다루지 않은 주제는 다음과 같다. <strong>Robust control</strong>은 파라미터 불확실성이
                     정해진 범위 안에 있을 때 성능을 보장하는 제어기를 설계하고, <strong>adaptive control</strong>은
-                    실행 중에 파라미터를 추정해 제어 법칙에 반영한다. <strong>Iterative learning control</strong>은
-                    같은 궤적을 반복하는 작업에서 지난 실행의 오차를 다음 실행의 feedforward에 반영해 점점 나아지게
-                    만든다. <strong>유연 매니퓰레이터</strong>는 진동 모드가 생기고 모터 각도와 링크 끝 위치가
+                    실행 중에 파라미터를 추정해 control law에 반영한다. <strong>Iterative learning control</strong>은
+                    같은 trajectory를 반복하는 작업에서 지난 실행의 오차를 다음 실행의 feedforward에 반영해 점점 나아지게
+                    만든다. <strong>flexible manipulator</strong>는 vibration mode가 생기고 모터 각도와 링크 끝 위치가
                     어긋나는 어려운 제어 문제를 낳는다. <strong>Variable-impedance actuator</strong>는 관절의{" "}
-                    <em>수동</em> 강성 자체를 기계적으로 바꾼다(토크용 모터 하나, 강성용 모터 하나). 소프트웨어로
-                    impedance를 흉내 낼 때 부딪히는 대역폭 한계를 하드웨어로 피해 가는 것이다.
+                    <em>passive</em> stiffness 자체를 기계적으로 바꾼다(토크용 모터 하나, stiffness용 모터 하나). 소프트웨어로
+                    impedance를 구현할 때 생기는 bandwidth 한계를 하드웨어로 해결하는 방식이다.
                 </p>}
             />
         </>

@@ -4,7 +4,7 @@ import CanvasFigure, {modalCanvasSize} from "../../CanvasFigure";
 import {useCanvasColors} from "../../../libs/useTheme";
 import {useTr} from "../../../libs/i18n";
 
-// Lie bracket 을 몸으로 보여 주는 평행주차. 로봇이 할 수 있는 것은 전후진(g1)과 제자리
+// Lie bracket 을 물체로 보여 주는 평행주차. 로봇이 할 수 있는 것은 전후진(g1)과 제자리
 // 회전(g2)뿐이고 옆으로 가는 vector field 는 없다. 그런데 g1 → g2 → −g1 → −g2 를 한
 // 사이클 돌면 순 이동이 옆 방향으로 생긴다. 이것이 [g1, g2] 방향이고, 크기는 ε² 에
 // 비례한다 (ε = 한 구간의 이동량). 사이클을 반복하면 차가 조금씩 옆으로 기어 들어가
@@ -19,7 +19,7 @@ interface SimState {
     leg: number;                // 0..3, 4 = 사이클 사이 쉼
     tLeg: number;
     cycleStart: {phi: number; x: number; y: number};
-    lastNet: [number, number, number] | null;   // (Δφ, Δx전방, Δy옆) 사이클 시작 몸좌표 기준
+    lastNet: [number, number, number] | null;   // (Δφ, Δx전방, Δy옆) 사이클 시작 몸체 좌표 기준
     parked: boolean;
     trail: Array<[number, number, number]>;     // (x, y, leg) 실제로 지나간 경로
 }
@@ -69,7 +69,7 @@ const ParkingScene = ({panel = 340}: SceneProps) => {
                     s.tLeg = 0;
                     s.leg += 1;
                     if (s.leg === 4) {
-                        // 사이클 종료: 순 이동을 사이클 시작 몸좌표로 기록.
+                        // 사이클 종료: 순 이동을 사이클 시작 몸체 좌표로 기록.
                         const c = s.cycleStart;
                         const dx = s.x - c.x, dy = s.y - c.y;
                         s.lastNet = [
@@ -167,7 +167,7 @@ const ParkingScene = ({panel = 340}: SceneProps) => {
                     <Text x={6} y={6}
                           text={s.parked
                               ? t("parked! sideways motion built from forward/backward + spins only",
-                                  "주차 완료! 전후진과 회전만으로 옆이동을 만들었다")
+                                  "주차 완료: 전후진과 회전만으로 옆 방향으로 이동했다")
                               : `${t("current leg", "지금 구간")}: ${legNames[Math.min(s.leg, 4)]}`}
                           fontSize={11}
                           fill={s.parked ? "var(--accent)" : colors.muted}/>
@@ -200,7 +200,7 @@ const ParkingScene = ({panel = 340}: SceneProps) => {
                         )}
                     </span>
                     : t("press ▶: forward, spin, back, spin. there is no sideways control, but the car still moves sideways",
-                        "▶ 를 눌러 보라. 전진·회전·후진·회전만으로 차가 옆으로 조금씩 움직인다")}
+                        "▶: 전진·회전·후진·회전만으로 차가 옆으로 조금씩 움직인다")}
             </div>
         </div>
     );
@@ -210,8 +210,8 @@ const ParallelParking = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "the Lie bracket as parallel parking: cycling g1, g2, −g1, −g2 produces a net sideways motion of size O(ε²), a direction no control field provides",
-            "평행주차로 본 Lie bracket: g1, g2, −g1, −g2를 한 사이클 돌면 어떤 control field에도 없는 옆 방향으로 O(ε²) 만큼 순 이동이 생긴다",
+            "the Lie bracket in parallel parking: cycling g1, g2, −g1, −g2 produces a net sideways motion of size O(ε²), a direction no control field provides",
+            "parallel parking과 Lie bracket: g1, g2, −g1, −g2를 한 사이클 돌면 어떤 control field에도 없는 옆 방향으로 O(ε²) 만큼 순 이동이 생긴다",
         )}
         tight
         bodyClassName="w-fit"

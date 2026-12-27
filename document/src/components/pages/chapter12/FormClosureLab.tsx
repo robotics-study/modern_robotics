@@ -154,7 +154,7 @@ const FormClosureScene = ({panel = 340}: SceneProps) => {
                         );
                     })}
                     <Text x={6} y={6}
-                          text={t("drag the fingers around the boundary", "손가락을 둘레를 따라 끌어 보라")}
+                          text={t("drag the fingers around the boundary", "손가락을 둘레를 따라 드래그")}
                           fontSize={11} fill={colors.muted}/>
                 </Layer>
             </Stage>
@@ -162,7 +162,7 @@ const FormClosureScene = ({panel = 340}: SceneProps) => {
                 {closed
                     ? <span className="font-semibold" style={{color: "var(--accent)"}}>
                         {t("form closure: the four normals positively span the wrench space, no twist is allowed",
-                            "form closure: 네 normal이 wrench 공간을 positively span하므로 허용되는 twist가 없다")}
+                            "form closure: 네 normal이 wrench space를 positively span하므로 허용되는 twist가 없다")}
                     </span>
                     : <span className="font-semibold" style={{color: "#e0533d"}}>
                         {count === 3
@@ -180,8 +180,8 @@ const FormClosureLab = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "form closure lab: drag four frictionless fingers around a square until no escaping twist remains; with three fingers the body can always escape",
-            "form closure 실험실: 마찰 없는 손가락 네 개를 끌어 사각형을 고정해 보라. 세 개로는 어떻게 놓아도 물체가 빠져나간다",
+            "form closure: drag four frictionless fingers around a square until no escaping twist remains; with three fingers the body can always escape",
+            "form closure: 마찰 없는 손가락 네 개로 사각형을 고정할 수 있다. 세 개로는 어떻게 놓아도 물체가 빠져나간다",
         )}
         tight
         bodyClassName="w-fit"

@@ -19,7 +19,7 @@ interface CoordinateStageProps {
     className?: string
 }
 
-// 드래그 가능한 좌표계 씬. 인라인 썸네일과 모달 확대본이 서로 다른 픽셀 크기로 두 번 렌더된다.
+// 드래그 가능한 frame 씬. 인라인 썸네일과 모달 확대본이 서로 다른 픽셀 크기로 두 번 렌더된다.
 const CoordinateStage = ({width, height, className}: CoordinateStageProps) => {
     // 큰 모달 캔버스에서는 world 스케일도 함께 키운다 (520px 기준 유지).
     const res = RESOLUTION * Math.min(1, 520 / width);
@@ -128,7 +128,7 @@ const CoordinateStage = ({width, height, className}: CoordinateStageProps) => {
 const CoordinateExample = ({className}: CoordinateExampleProps) => {
     const t = useTr()
     return <CanvasFigure
-        label={t("coordinate", "좌표계")}
+        label={t("coordinate", "frame")}
         tight
         bodyClassName="w-fit"
         modal={<CoordinateStage {...modalCanvasSize()}

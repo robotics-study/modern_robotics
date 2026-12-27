@@ -5,8 +5,8 @@ import {useCanvasColors} from "../../../libs/useTheme";
 import {useTr} from "../../../libs/i18n";
 import {coriolis2R, gravity2R, massMatrix2R} from "../chapter8/twoRModel";
 
-// 시간 최적 time scaling 을 (s, ṡ) phase plane 에서 실제 수치로 보여준다. 8장의 2R 팔을
-// 관절 공간 직선 경로 θ(s) = θs + s·Δ 에 구속하면 m(s)s̈ + c(s)ṡ² + g(s) = τ 가 되고,
+// time-optimal time scaling 을 (s, ṡ) phase plane 에서 실제 수치로 보여준다. 8장의 2R 팔을
+// joint space 직선 경로 θ(s) = θs + s·Δ 에 구속하면 m(s)s̈ + c(s)ṡ² + g(s) = τ 가 되고,
 // |τᵢ| ≤ τmax 가 s̈ 의 허용 구간 [L, U] 를 준다. U 를 (0,0)에서 앞으로, L 을 (1,0)에서
 // 뒤로 적분해 만나는 점이 가속→감속 전환점이고, 그 위쪽 회색 영역(velocity limit curve 위)은
 // 어떤 토크로도 경로를 유지할 수 없는 상태다. τmax 슬라이더로 한계를 조이면 곡선 전체가 내려앉는다.
@@ -18,7 +18,7 @@ const SDOT_MAX_SCAN = 40;
 const F_COLOR = "#f2a63a";
 const SWITCH_COLOR = "#e0533d";
 
-// 경로 구속 동역학의 계수: τ = m(s)s̈ + c(s)ṡ² + g(s) (성분별).
+// 경로 구속 dynamics의 계수: τ = m(s)s̈ + c(s)ṡ² + g(s) (성분별).
 const pathCoeffs = (s: number) => {
     const t1 = TH_START[0] + s * DELTA[0];
     const t2 = TH_START[1] + s * DELTA[1];
@@ -116,7 +116,7 @@ const PhasePlaneScene = ({width, height}: SceneProps) => {
                 break;
             }
         }
-        // 최적 프로파일 ṡ*(s) = (전환 전 A, 전환 후 F) 로 총 시간 T = ∫ ds/ṡ 계산.
+        // 최적 profile ṡ*(s) = (전환 전 A, 전환 후 F) 로 총 시간 T = ∫ ds/ṡ 계산.
         let T = 0;
         const ds = 1 / N_GRID;
         for (let i = 0; i <= N_GRID; i++) {
@@ -135,7 +135,7 @@ const PhasePlaneScene = ({width, height}: SceneProps) => {
         };
     }, [tauMax]);
 
-    // 플롯 좌표계: x = s ∈ [0,1], y = ṡ (0 아래, 위로 증가).
+    // 플롯 frame: x = s ∈ [0,1], y = ṡ (0 아래, 위로 증가).
     const PAD_L = 46, PAD_B = 30, PAD_T = 12, PAD_R = 12;
     const H = Math.min(Math.round(width * 0.66), height);
     const yMax = useMemo(() => {
@@ -193,7 +193,7 @@ const PhasePlaneScene = ({width, height}: SceneProps) => {
                     <input type="range" min={25} max={120} step={1} value={tauMax}
                            onChange={(e) => setTauMax(parseInt(e.target.value, 10))}
                            className="w-full accent-[var(--accent)]"
-                           aria-label={t("actuator torque limit", "구동기 토크 한계")}/>
+                           aria-label={t("actuator torque limit", "actuator 토크 한계")}/>
                     <span className="w-16 shrink-0 text-right tabular-nums">{tauMax} N·m</span>
                 </label>
                 <div className="text-center tabular-nums">
@@ -225,7 +225,7 @@ const TimeOptimalPhasePlane = () => {
     return <CanvasFigure
         label={t(
             "time-optimal time scaling of the Ch.8 2R arm along a joint-space line: bang-bang in the (s, ṡ) phase plane",
-            "8장의 2R 팔이 관절 공간 직선을 따라갈 때의 시간 최적 time scaling: (s, ṡ) phase plane에서 본 bang-bang",
+            "8장의 2R 팔이 joint space 직선을 따라갈 때의 time-optimal time scaling: (s, ṡ) phase plane에서 본 bang-bang",
         )}
         tight
         bodyClassName="w-fit"

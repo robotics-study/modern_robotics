@@ -7,14 +7,14 @@ import {circleCircleIntersect} from "../../../libs/planarArm";
 import {useCanvasColors} from "../../../libs/useTheme";
 import {useTr} from "../../../libs/i18n";
 
-// 5절 링크의 actuator singularity 를 손으로 만들어 보게 한다. 지면의 두 크랭크만
-// 구동하고 가운데 관절 M 은 두 coupler 원의 교점으로 따라온다(수동). 두 크랭크를 당겨
+// five-bar linkage의 actuator singularity 를 손으로 만들어 보게 한다. ground의 두 crank만
+// 구동하고 가운데 관절 M 은 두 coupler 원의 교점으로 따라온다(passive). 두 crank를 당겨
 // 두 coupler 가 일직선이 되는 순간, 교점 두 개가 하나로 합쳐지고 M 이 위로 꺾일지 아래로
 // 꺾일지 결정할 수 없게 된다. 그 지점이 nondegenerate actuator singularity 다.
-// 오른쪽 크랭크 각은 지면에서 잰 값이라, 본문의 상대 관절각 θ₄·θ₅와 구별해 φ로 쓴다.
+// 오른쪽 crank 각은 ground에서 잰 값이라, 본문의 상대 관절각 θ₄·θ₅와 구별해 φ로 쓴다.
 const RESOLUTION = 0.05;
-const L1 = 1.6, L4 = 1.6;       // 구동 크랭크 (지면 관절)
-const L2 = 2.2, L3 = 2.2;       // 수동 coupler
+const L1 = 1.6, L4 = 1.6;       // actuated crank (ground 관절)
+const L2 = 2.2, L3 = 2.2;       // passive coupler
 const O1 = {x: -2, y: 0};
 const O2 = {x: 2, y: 0};
 
@@ -63,7 +63,7 @@ const FiveBarScene = ({width, height}: SceneProps) => {
                 resolution={res}
                 className="bg-surface border border-border rounded-lg"
             >
-                {/* 지면 O1—O2 */}
+                {/* ground O1—O2 */}
                 <Line points={[o1.x, o1.y, o2.x, o2.y]} stroke={colors.muted} strokeWidth={3}
                       dash={[6, 5]} lineCap="round"/>
                 {/* 반대 가지의 M (희미하게): singularity 에서 현재 해와 합쳐진다 */}
@@ -76,7 +76,7 @@ const FiveBarScene = ({width, height}: SceneProps) => {
                         <Circle x={otherPx.x} y={otherPx.y} radius={4} fill={colors.muted} opacity={0.35}/>
                     </>
                 )}
-                {/* 수동 coupler A—M, B—M */}
+                {/* passive coupler A—M, B—M */}
                 {mPx && (
                     <>
                         <Line points={[aPx.x, aPx.y, mPx.x, mPx.y]} stroke={couplerColor}
@@ -85,7 +85,7 @@ const FiveBarScene = ({width, height}: SceneProps) => {
                               strokeWidth={4.5} lineCap="round"/>
                     </>
                 )}
-                {/* 구동 크랭크 O1—A, O2—B */}
+                {/* actuated crank O1—A, O2—B */}
                 <Line points={[o1.x, o1.y, aPx.x, aPx.y]} stroke={colors.accent} strokeWidth={5}
                       lineCap="round"/>
                 <Line points={[o2.x, o2.y, bPx.x, bPx.y]} stroke={colors.accent} strokeWidth={5}
@@ -102,9 +102,9 @@ const FiveBarScene = ({width, height}: SceneProps) => {
                             fill={singular ? SINGULAR_COLOR : colors.surface}
                             stroke={singular ? SINGULAR_COLOR : PASSIVE_COLOR} strokeWidth={2.5}/>
                 )}
-                <Text x={o1.x - 26} y={o1.y + 10} text={t("θ₁ (actuated)", "θ₁ (구동)")} fontSize={11}
+                <Text x={o1.x - 26} y={o1.y + 10} text={t("θ₁ (actuated)", "θ₁ (actuated)")} fontSize={11}
                       fill={colors.accent}/>
-                <Text x={o2.x + 8} y={o2.y + 10} text={t("φ (actuated)", "φ (구동)")} fontSize={11}
+                <Text x={o2.x + 8} y={o2.y + 10} text={t("φ (actuated)", "φ (actuated)")} fontSize={11}
                       fill={colors.accent}/>
                 {mPx && <Text x={mPx.x + 10} y={mPx.y - 16} text="M" fontSize={13} fontStyle="bold"
                               fill={singular ? SINGULAR_COLOR : PASSIVE_COLOR}/>}
@@ -117,7 +117,7 @@ const FiveBarScene = ({width, height}: SceneProps) => {
                         <input type="range" min={0.15} max={Math.PI - 0.15} step={0.01} value={val}
                                onChange={(e) => set(parseFloat(e.target.value))}
                                className="w-full accent-[var(--accent)]"
-                               aria-label={t(`actuated crank angle ${label}`, `구동 크랭크 각도 ${label}`)}/>
+                               aria-label={t(`actuated crank angle ${label}`, `actuated crank 각도 ${label}`)}/>
                         <span className="w-12 shrink-0 text-right tabular-nums">
                             {Math.round((val * 180) / Math.PI)}°
                         </span>
@@ -129,7 +129,7 @@ const FiveBarScene = ({width, height}: SceneProps) => {
                         onClick={() => setSign((s) => -s)}
                         className="px-2 py-0.5 rounded border border-border hover:bg-surface"
                     >
-                        {t("M branch", "M 가지")}: {sign > 0 ? "▲" : "▼"}
+                        {t("M branch", "M branch")}: {sign > 0 ? "▲" : "▼"}
                     </button>
                     {!reachable ? (
                         <span className="font-semibold">{t("cannot assemble: the two coupler circles do not meet", "조립 불가: 두 coupler 원이 만나지 않는다")}</span>
@@ -138,7 +138,7 @@ const FiveBarScene = ({width, height}: SceneProps) => {
                             {t("actuator singularity: couplers collinear, M can buckle either way", "actuator singularity: coupler가 일직선이라 M이 어느 쪽으로 꺾일지 정해지지 않는다")}
                         </span>
                     ) : (
-                        <span>{t("regular: M is uniquely determined (on this branch)", "정상: (이 가지에서) M의 위치가 하나로 정해진다")}</span>
+                        <span>{t("regular: M is uniquely determined (on this branch)", "regular: (이 branch에서) M의 위치가 하나로 정해진다")}</span>
                     )}
                 </div>
             </div>
@@ -151,7 +151,7 @@ const FiveBarSingularity = () => {
     return <CanvasFigure
         label={t(
             "five-bar linkage · drive the two ground cranks apart until the couplers align: an actuator singularity",
-            "5절 링크 · 지면의 두 크랭크를 벌려 coupler 두 개가 일직선이 되면 actuator singularity다"
+            "five-bar linkage · ground의 두 crank를 벌려 coupler 두 개가 일직선이 되면 actuator singularity다"
         )}
         tight
         bodyClassName="w-fit"

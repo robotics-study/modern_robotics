@@ -9,12 +9,12 @@ import {useTr} from "../../../libs/i18n";
 import {massMatrix2R, TWO_R} from "./twoRModel";
 
 // "끝점을 잡고 밀면 얼마나 무겁게 느껴지나"를 물리 공간에서 직접 체험하게 한다.
-// 팁에 단위 힘 f (드래그)를 가하면 가속도는 ẍ = Λ⁻¹f = (J M⁻¹ Jᵀ) f. 모든 방향의 결과가
-// 팁에 그린 가속도 타원이고, 방향별 felt mass = 1/(f̂ᵀ Λ⁻¹ f̂) 가 실시간으로 나온다.
+// tip에 단위 힘 f (드래그)를 가하면 가속도는 ẍ = Λ⁻¹f = (J M⁻¹ Jᵀ) f. 모든 방향의 결과가
+// tip에 그린 가속도 타원이고, 방향별 felt mass = 1/(f̂ᵀ Λ⁻¹ f̂) 가 실시간으로 나온다.
 // J M⁻¹ Jᵀ 형태를 쓰므로 J 를 뒤집지 않아, 특이 자세에서는 타원이 선으로 접히는 것까지 보인다.
 const {l1: L1, l2: L2} = TWO_R;
 const RESOLUTION = 0.02;
-const FORCE_R = 0.65;       // 팁 주위 단위 힘 원의 표시 반지름 (world 단위)
+const FORCE_R = 0.65;       // tip 주위 단위 힘 원의 표시 반지름 (world 단위)
 const ACC_SCALE = 0.85;     // 가속도 → 표시 길이 배율
 const FORCE_COLOR = "#e0533d";
 
@@ -107,7 +107,7 @@ const MassMatrixScene = ({width, height}: SceneProps) => {
                 <Circle x={elbowPx.x} y={elbowPx.y} radius={5} fill={colors.surface} stroke={colors.text}
                         strokeWidth={2}/>
 
-                {/* 팁의 가속도 타원: 모든 방향으로 1 N 씩 밀었을 때 나올 수 있는 가속도 전부 */}
+                {/* tip의 가속도 타원: 모든 방향으로 1 N 씩 밀었을 때 나올 수 있는 가속도 전부 */}
                 <Ellipse
                     x={tipPx.x} y={tipPx.y}
                     radiusX={Math.max(eig.major * ACC_SCALE * scale, 1)}
@@ -129,7 +129,7 @@ const MassMatrixScene = ({width, height}: SceneProps) => {
                     x={fTipPx.x} y={fTipPx.y} radius={9}
                     fill={colors.surface} stroke={colors.text} strokeWidth={2.5} draggable
                     dragBoundFunc={(pos) => {
-                        // 핸들은 팁 주위 원 위에 묶는다 (미는 "방향"만 고른다).
+                        // 핸들은 tip 주위 원 위에 묶는다 (미는 "방향"만 고른다).
                         const dx = pos.x - tipPx.x, dy = pos.y - tipPx.y;
                         const d = Math.hypot(dx, dy) || 1;
                         return {
@@ -164,8 +164,8 @@ const MassMatrixScene = ({width, height}: SceneProps) => {
                     </label>
                 ))}
                 <div className="text-center tabular-nums pt-1">
-                    {t("push the handle around the tip: this direction feels like",
-                        "끝점 주위의 핸들을 돌려 보라. 이 방향에서 느껴지는 질량은")}{" "}
+                    {t("drag the handle around the tip. apparent mass in this direction:",
+                        "끝점 주위의 핸들을 돌릴 수 있다. 이 방향의 apparent mass는")}{" "}
                     <span className="font-semibold" style={{color: FORCE_COLOR}}>
                         {feltMass === Infinity ? "∞" : feltMass.toFixed(2)} kg
                     </span>
@@ -185,8 +185,8 @@ const MassMatrixEllipse = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "grab the tip and push: the same 1 N feels heavy in one direction and light in another",
-            "끝점을 잡고 밀어 보라: 같은 1 N이라도 방향에 따라 무겁거나 가볍게 느껴진다",
+            "apparent mass at the end-effector: the acceleration produced by a 1 N force depends on its direction",
+            "end-effector의 apparent mass: 1 N의 힘이 만드는 가속도는 힘의 방향에 따라 다르다",
         )}
         tight
         bodyClassName="w-fit"

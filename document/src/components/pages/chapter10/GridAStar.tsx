@@ -7,7 +7,7 @@ import {useTr} from "../../../libs/i18n";
 // A* 를 grid 위에서 눈으로 확인한다. 셀을 클릭해 벽을 그리면 즉시 다시 탐색하고,
 // 탐색된(CLOSED) 셀이 순서대로 차오른 뒤 최단 경로가 굵게 그려진다. heuristic 을
 // 0 (Dijkstra) ↔ Manhattan ↔ 과대평가(탐욕)로 바꾸면, 같은 문제에서 탐색한 셀 수가
-// 어떻게 달라지는지가 핵심 볼거리다 (낙관적 heuristic 만 최적 경로를 보장한다).
+// 어떻게 달라지는지가 핵심 볼거리다 (optimistic heuristic 만 최적 경로를 보장한다).
 const N = 20;                      // N×N grid
 const START = {x: 1, y: N - 2};
 const GOAL = {x: N - 2, y: 1};
@@ -211,7 +211,7 @@ const GridAStar = () => {
     return <CanvasFigure
         label={t(
             "A* on a grid: switch the heuristic and compare the explored cells and the path length",
-            "grid 위의 A*: heuristic을 바꿔 가며 탐색한 칸 수와 경로 길이를 비교해 보라",
+            "grid 위의 A*: heuristic에 따른 탐색 셀 수와 경로 길이 비교",
         )}
         tight
         bodyClassName="w-fit"

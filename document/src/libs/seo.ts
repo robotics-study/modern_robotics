@@ -156,8 +156,8 @@ const HOME_DESC: Record<Lang, string> = {
         "screw theory, forward and inverse kinematics, Jacobians, dynamics, trajectory generation, " +
         "motion planning, robot control, grasping, and wheeled mobile robots.",
     ko:
-        "Lynch & Park 의 Modern Robotics 학습 노트: configuration 공간, screw 이론, " +
-        "정·역기구학, Jacobian, dynamics, trajectory 생성, motion planning, 로봇 제어, grasping, " +
+        "Lynch & Park 의 Modern Robotics 학습 노트: configuration space, screw 이론, " +
+        "forward/inverse kinematics, Jacobian, dynamics, trajectory 생성, motion planning, 로봇 제어, grasping, " +
         "wheeled mobile robot.",
 }
 

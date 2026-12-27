@@ -4,14 +4,14 @@ import CanvasFigure, {modalCanvasSize} from "../../CanvasFigure";
 import {useCanvasColors} from "../../../libs/useTheme";
 import {useTr} from "../../../libs/i18n";
 
-// 책 그림 13.24 를 닮은 평면 mobile manipulation: diff-drive 베이스 위에 1R 팔이 얹혀
-// 있고, end-effector 가 큰 원 궤적을 따라가야 한다. 팔 하나로는 닿는 범위가 반지름
+// 책 그림 13.24 를 닮은 평면 mobile manipulation: diff-drive base 위에 1R 팔이 얹혀
+// 있고, end-effector 가 큰 원 trajectory를 따라가야 한다. 팔 하나로는 닿는 범위가 반지름
 // L1 뿐이라 어림도 없다. Je = [J_base J_arm] 전체를 써서 (v, ω, θ̇1) 세 입력을 함께
-// 풀면, 베이스가 굴러가며 팔이 마무리하는 협조 동작이 나온다. "베이스 고정" 버튼으로
+// 풀면, base가 굴러가며 팔이 마무리하는 협조 동작이 나온다. "base 고정" 버튼으로
 // 팔만 쓰면 어떻게 되는지도 비교해 보라.
 const L1 = 0.42;               // 팔 길이
-const D0 = 0.22;               // 팔 관절의 베이스 전방 오프셋
-const R_TRAJ = 0.8;            // 원하는 EE 궤적 (원)
+const D0 = 0.22;               // 팔 관절의 base 전방 오프셋
+const R_TRAJ = 0.8;            // 원하는 EE trajectory (원)
 const T_LOOP = 14;
 const KP = 2.4, KPA = 2.0;
 const DAMP = 0.003;            // damped least squares
@@ -99,7 +99,7 @@ const MobileManipScene = ({panel = 360}: SceneProps) => {
             ];
             let [v, w, dth1] = solve3(J, [bx, by, ba]);
             if (lockRef.current) {
-                // 베이스 고정: 팔 관절 하나로만 풀어 본다 (최소자승 1변수).
+                // base 고정: 팔 관절 하나로만 풀어 본다 (최소자승 1변수).
                 const jc = [-(ey - jy), ex - jx, 1];
                 const num = jc[0] * bx + jc[1] * by + jc[2] * ba;
                 const den = jc[0] * jc[0] + jc[1] * jc[1] + jc[2] * jc[2] + DAMP;
@@ -148,7 +148,7 @@ const MobileManipScene = ({panel = 360}: SceneProps) => {
                                 ? "border-[var(--accent)] text-[var(--accent)] bg-[var(--accent)]/10"
                                 : "border-border text-muted hover:text-[var(--text)]"
                         }`}>
-                    {t("base + arm together", "베이스 + 팔 함께")}
+                    {t("base + arm together", "base + 팔 함께")}
                 </button>
                 <button onClick={() => setBaseLocked(true)}
                         className={`px-2.5 py-1 rounded-md text-xs font-semibold border transition-colors ${
@@ -156,7 +156,7 @@ const MobileManipScene = ({panel = 360}: SceneProps) => {
                                 ? "border-[var(--accent)] text-[var(--accent)] bg-[var(--accent)]/10"
                                 : "border-border text-muted hover:text-[var(--text)]"
                         }`}>
-                    {t("base locked (arm only)", "베이스 고정 (팔만)")}
+                    {t("base locked (arm only)", "base 고정 (팔만)")}
                 </button>
                 <button onClick={() => {
                     stateRef.current = freshState();
@@ -168,7 +168,7 @@ const MobileManipScene = ({panel = 360}: SceneProps) => {
             <Stage width={W} height={H}
                    className="bg-surface border border-border rounded-lg overflow-hidden">
                 <Layer>
-                    {/* 원하는 EE 궤적 */}
+                    {/* 원하는 EE trajectory */}
                     <Circle x={sx(0)} y={sy(0)} radius={R_TRAJ * S} stroke={colors.muted}
                             strokeWidth={1.5} dash={[6, 5]}/>
                     {/* EE 실제 자취 */}
@@ -179,7 +179,7 @@ const MobileManipScene = ({panel = 360}: SceneProps) => {
                     )}
                     {/* 목표점 */}
                     <Circle x={sx(tx)} y={sy(ty)} radius={7} stroke="#e0533d" strokeWidth={2.5}/>
-                    {/* 베이스 */}
+                    {/* base */}
                     <Line points={basePts} closed fill={colors.accent} opacity={0.75}
                           stroke={colors.text} strokeWidth={1.5}/>
                     <Arrow points={[sx(s.x + 0.14 * c), sy(s.y + 0.14 * si),
@@ -209,7 +209,7 @@ const MobileManipScene = ({panel = 360}: SceneProps) => {
                     ? <span className="font-semibold" style={{color: "#e0533d"}}>
                         {t("the arm alone reaches only a tiny circle: it cannot follow", "팔만으로는 반지름 L1인 작은 원 위만 닿을 수 있어 목표를 따라가지 못한다")}
                     </span>
-                    : t("the base carries the arm, and the arm makes up the rest", "베이스가 팔을 옮기고, 팔이 나머지를 맞춘다")}
+                    : t("the base carries the arm, and the arm makes up the rest", "base가 팔을 옮기고, 팔이 나머지를 맞춘다")}
             </div>
         </div>
     );
@@ -220,7 +220,7 @@ const MobileManipulation = () => {
     return <CanvasFigure
         label={t(
             "mobile manipulation: solving Je = [J_base J_arm] drives wheels and joint together so the end-effector tracks a circle far bigger than the arm's reach. lock the base and the task becomes impossible",
-            "mobile manipulation: Je = [J_base J_arm]를 한꺼번에 풀면 바퀴와 관절이 함께 움직여, 팔 길이보다 훨씬 큰 원을 end-effector가 따라간다. 베이스를 고정하면 따라갈 수 없다",
+            "mobile manipulation: Je = [J_base J_arm]를 한꺼번에 풀면 바퀴와 관절이 함께 움직여, 팔 길이보다 훨씬 큰 원을 end-effector가 따라간다. base를 고정하면 따라갈 수 없다",
         )}
         tight
         bodyClassName="w-fit"

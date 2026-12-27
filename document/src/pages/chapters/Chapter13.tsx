@@ -23,8 +23,8 @@ const Chapter13 = () => {
                 </p>}
                 ko={<p>
                     이 챕터에서는 바퀴로 움직이는 로봇을 다룬다. Dynamics(바퀴 토크)는 빼고 kinematics(바퀴 속도)만
-                    다루며, 바닥은 단단하고 평평하며 바퀴는 skid하지 않는다고 가정한다. 차체는 강체 하나로 보고,
-                    configuration은 <InlineMath math='q = (\phi, x, y)'/>, 차체 고정 좌표계는 {"{b}"}다.
+                    다루며, 바닥은 단단하고 평평하며 바퀴는 skid하지 않는다고 가정한다. chassis는 강체 하나로 보고,
+                    configuration은 <InlineMath math='q = (\phi, x, y)'/>, chassis-fixed frame은 {"{b}"}다.
                     속도는 <InlineMath math='\dot q'/>로 쓰기도 하고 평면 body twist{" "}
                     <InlineMath math='\mathcal{V}_b = (\omega_{bz}, v_{bx}, v_{by})'/>로 쓰기도 한다. 둘은 병진
                     성분을 회전시킨 관계다:
@@ -48,12 +48,12 @@ const Chapter13 = () => {
                     but not configurations. Such a constraint is called nonholonomic.
                 </p>}
                 ko={<p>
-                    바퀴 로봇은 두 종류로 나뉜다. <strong>Omnidirectional</strong> 로봇은{" "}
+                    wheeled mobile robot은 두 종류로 나뉜다. <strong>Omnidirectional</strong> 로봇은{" "}
                     <InlineMath math='\dot q'/>에 등식 제약이 없어서 회전하면서 아무 방향으로나 움직일 수 있다.
                     바퀴로는 <strong>omniwheel</strong>(둘레에 자유 롤러가 달려 바퀴 옆 방향으로 미끄러진다,{" "}
                     <InlineMath math='\gamma = 0'/>)이나 <strong>mecanum wheel</strong>(롤러가{" "}
                     <InlineMath math='\gamma = \pm 45°'/>)을 쓴다. <strong>Nonholonomic</strong> 로봇은 옆으로
-                    미끄러지지 못하는 보통 바퀴를 쓰고, 그 결과 차체에 Pfaffian 제약{" "}
+                    미끄러지지 못하는 보통 바퀴를 쓰고, 그 결과 chassis에 Pfaffian constraint{" "}
                     <InlineMath math='A(q)\dot q = 0'/> 하나가 걸린다. 자동차는 옆으로 바로 움직일 수 없지만 그래도
                     모든 <InlineMath math='(\phi, x, y)'/>에 도달할 수 있다. 이렇게 속도만 제한하고 configuration은
                     제한하지 않는 제약을 nonholonomic이라고 한다.
@@ -70,9 +70,9 @@ const Chapter13 = () => {
                     <InlineMath math='v = (v_x, v_y)'/> decomposes into a driven part and a freely sliding part:
                 </p>}
                 ko={<p>
-                    바퀴마다 모터는 하나(구동 속도)뿐이므로, 3차원인 <InlineMath math='\dot q'/>를 자유롭게
-                    내려면 바퀴가 최소 3개 필요하다. 이 절에서는 원하는 차체 속도를 낼 때 각 바퀴를 얼마나 빨리 돌려야
-                    하는지 구한다. 바퀴 좌표계(<InlineMath math='\hat x_w'/>가 구동
+                    바퀴마다 모터는 하나(driving speed)뿐이므로, 3차원인 <InlineMath math='\dot q'/>를 자유롭게
+                    내려면 바퀴가 최소 3개 필요하다. 이 절에서는 원하는 chassis 속도를 낼 때 각 바퀴를 얼마나 빨리 돌려야
+                    하는지 구한다. wheel frame(<InlineMath math='\hat x_w'/>가 구동
                     방향)에서 바퀴 중심 속도 <InlineMath math='v = (v_x, v_y)'/>를 구동 성분과 자유 미끄럼
                     성분으로 나누면:
                 </p>}
@@ -99,8 +99,8 @@ const Chapter13 = () => {
                     둘째 행에서 <InlineMath math='v_{\mathrm{slide}} = v_y/\cos\gamma'/>를 구해 첫 행에 대입하면{" "}
                     <InlineMath math='v_{\mathrm{drive}}'/>가 나오고, 반지름 <InlineMath math='r'/>로 나누면 구동
                     각속도 <InlineMath math='u'/>가 된다. 여기에 변환 네 개를 오른쪽부터 차례로 이으면 ((1){" "}
-                    <InlineMath math='\dot q \to \mathcal{V}_b'/>, (2) 차체 twist → 바퀴 중심의 선속도, (3) 바퀴
-                    방향 <InlineMath math='\beta_i'/>만큼 돌려 바퀴 좌표계로, (4) 위의 식) 바퀴 하나당 행벡터{" "}
+                    <InlineMath math='\dot q \to \mathcal{V}_b'/>, (2) chassis twist → 바퀴 중심의 선속도, (3) 바퀴
+                    방향 <InlineMath math='\beta_i'/>만큼 돌려 wheel frame으로, (4) 위의 식) 바퀴 하나당 행벡터{" "}
                     <InlineMath math='h_i(\phi)'/>가 나온다. 이를 쌓으면 다음과 같다.
                 </p>}
             />
@@ -138,7 +138,7 @@ const Chapter13 = () => {
                     대각선 바퀴끼리 같은 방향으로, 두 대각선 쌍은 서로 반대로 돈다. 제자리 회전에서는 왼쪽 두 바퀴와 오른쪽
                     두 바퀴가 반대로 돈다. 바퀴 속도 한계 <InlineMath math='|u_i| \le u_{i,\max}'/>는
                     twist를 평행한 두 평면 사이로 제한하므로, 가능한 body twist의 집합은 면이{" "}
-                    <InlineMath math='2m'/>개인 볼록 다면체가 된다. Planning과 제어에는 9~11장의 방법을 그대로 쓸 수 있다.
+                    <InlineMath math='2m'/>개인 convex polyhedron이 된다. Planning과 제어에는 9~11장의 방법을 그대로 쓸 수 있다.
                     예를 들어 <InlineMath math='q'/>에 feedforward + PI 제어를 적용하고, 그 결과를{" "}
                     <InlineMath math='H(\phi)'/>로 바퀴 속도로 바꾸면 된다.
                 </p>}
@@ -162,7 +162,7 @@ const Chapter13 = () => {
                     <InlineMath math='g_i(q)'/>가 <strong>control vector field</strong>이고, 계수{" "}
                     <InlineMath math='u'/>가 제어 입력이다. 이 모델에는 세 가지 성질이 있다. Drift가
                     없고(입력이 0이면 속도도 0), field는 <InlineMath math='q'/>의 함수이며,{" "}
-                    <InlineMath math='\dot q'/>는 <InlineMath math='u'/>에 대해 선형이다. 바퀴 굴림각을 무시한
+                    <InlineMath math='\dot q'/>는 <InlineMath math='u'/>에 대해 선형이다. 바퀴 rolling angle을 무시한
                     대표 모델은 다음과 같다:
                 </p>}
             />
@@ -178,12 +178,12 @@ const Chapter13 = () => {
                         <InlineMath math='\omega = (v\tan\psi)/\ell'/> for wheelbase <InlineMath math='\ell'/>.</li>
                 </ul>}
                 ko={<ul className="list-disc pl-6 space-y-1">
-                    <li><strong>Unicycle</strong> (구르는 바퀴 하나): 입력은 구동 속도와 방향각의 변화율이다.</li>
+                    <li><strong>Unicycle</strong> (구르는 바퀴 하나): 입력은 driving speed와 heading 변화율이다.</li>
                     <li><strong>Diff-drive</strong>: 같은 축 위의 바퀴 두 개 (반지름 <InlineMath math='r'/>, 간격{" "}
                         <InlineMath math='2d'/>). 입력은 바퀴 속도 <InlineMath math='(u_L, u_R)'/>다.{" "}
                         <InlineMath math='u_L = -u_R'/>로 돌리면 제자리 회전이 된다.</li>
                     <li><strong>Car</strong>: 앞바퀴를 Ackermann 방식으로 조향한다. 입력은 전진 속도{" "}
-                        <InlineMath math='v'/>와 조향각 <InlineMath math='\psi'/>이고, 축간거리{" "}
+                        <InlineMath math='v'/>와 steering angle <InlineMath math='\psi'/>이고, wheelbase{" "}
                         <InlineMath math='\ell'/>일 때 회전 속도는{" "}
                         <InlineMath math='\omega = (v\tan\psi)/\ell'/>이다.</li>
                 </ul>}
@@ -216,12 +216,12 @@ const Chapter13 = () => {
                     without reverse keeps only the right half).
                 </p>}
                 ko={<p>
-                    Pfaffian 제약은 바로 구할 수 있다. <InlineMath math='\dot x = v\cos\phi'/>,{" "}
+                    Pfaffian constraint는 바로 구할 수 있다. <InlineMath math='\dot x = v\cos\phi'/>,{" "}
                     <InlineMath math='\dot y = v\sin\phi'/>에서 <InlineMath math='v'/>를 소거하면{" "}
                     <InlineMath math='\dot x \sin\phi - \dot y \cos\phi = 0'/>이 되고, 이는 옆 방향 속도가 0이라는 뜻이다. 따라서
                     세 모델은 허용된 <InlineMath math='(v, \omega)'/> 영역{" "}
                     <InlineMath math='U'/>의 모양만 다르다. Unicycle은 직사각형이고, diff-drive는 마름모(빨리
-                    달릴수록 회전할 여유가 줄어든다)다. Car는 나비넥타이 모양이며,{" "}
+                    달릴수록 회전할 여유가 줄어든다)다. Car는 bowtie 모양이며,{" "}
                     <InlineMath math='|\omega| \le |v|/r_{\min}'/>이라 제자리 회전이 안 된다. 후진이 없는 car는 그 오른쪽
                     절반만 쓴다.
                 </p>}
@@ -240,14 +240,14 @@ const Chapter13 = () => {
                     often use this property.
                 </p>}
                 ko={<p>
-                    차체에 고정된 점 <InlineMath math='P'/>가{" "}
+                    chassis에 고정된 점 <InlineMath math='P'/>가{" "}
                     <InlineMath math='(x_r, y_r)'/>에 있고 바퀴 축 위에 있지 않으면(<InlineMath math='x_r \neq 0'/>),
                     이 점은 holonomic 점처럼 조종할 수 있다.{" "}
                     <InlineMath math='p = (x, y) + R(\phi)(x_r, y_r)'/>을 미분하고{" "}
                     <InlineMath math='\dot\phi = \omega'/>,{" "}
                     <InlineMath math='(\dot x, \dot y) = (v\cos\phi, v\sin\phi)'/>를 대입한 뒤{" "}
                     <InlineMath math='2\times 2'/> 연립방정식을 <InlineMath math='(v, \omega)'/>에 대해 풀면, 어떤{" "}
-                    <InlineMath math='(\dot x_P, \dot y_P)'/>든 만들 수 있다. 단순한 모바일 로봇 제어기에서 이 성질을 자주
+                    <InlineMath math='(\dot x_P, \dot y_P)'/>든 만들 수 있다. 단순한 mobile robot 제어기에서 이 성질을 자주
                     쓴다.
                 </p>}
             />
@@ -267,12 +267,12 @@ const Chapter13 = () => {
                 </p>}
                 ko={<p>
                     Canonical 로봇은 control field가 둘뿐인데 configuration은 3차원이다. 이런 로봇은{" "}
-                    <strong>연속인 시불변 feedback으로는 한 점에 안정화할 수 없다</strong>는 고전 정리가 있다
+                    <strong>연속인 time-invariant feedback으로는 한 점에 안정화할 수 없다</strong>는 고전 정리가 있다
                     (<InlineMath math='\mathrm{rank}\,G(0) < \dim q'/>이면 불가능). 그런데 실제로 차는 어떤 자세로든
-                    주차할 수 있다. 더 약한 의미의 <em>controllability</em>가 성립하기 때문이다. 도달 집합을 작은 이웃{" "}
-                    <InlineMath math='W'/> 안으로 제한했을 때, 도달
-                    집합이 최대 차원이면 <strong>STLA</strong>(small-time locally accessible), 출발점의 한
-                    이웃을 포함하면 <strong>STLC</strong>(small-time locally controllable)다. STLC이면 좁은
+                    주차할 수 있다. 더 약한 의미의 <em>controllability</em>가 성립하기 때문이다. Reachable set을 작은 neighborhood{" "}
+                    <InlineMath math='W'/> 안으로 제한했을 때, reachable
+                    set이 최대 차원이면 <strong>STLA</strong>(small-time locally accessible), 출발점의
+                    한 neighborhood를 포함하면 <strong>STLC</strong>(small-time locally controllable)다. STLC이면 좁은
                     주차 공간을 벗어나지 않고도 <em>어느</em> 방향으로든 조금씩 움직일 수 있다.
                 </p>}
             />
@@ -287,7 +287,7 @@ const Chapter13 = () => {
                     Controllability는 <strong>Lie bracket</strong>으로 분석한다. Field <InlineMath math='g_i'/>를
                     짧은 시간 <InlineMath math='\epsilon'/> 동안 따라가고, 이어서 <InlineMath math='g_j'/>,{" "}
                     <InlineMath math='-g_i'/>, <InlineMath math='-g_j'/>를 차례로 따라가면 로봇은 일반적으로
-                    제자리로 돌아오지 않는다. Taylor 전개로 확인해 보자:
+                    제자리로 돌아오지 않는다. Taylor 전개로 확인하면 다음과 같다:
                 </p>}
             />
             <T
@@ -377,11 +377,11 @@ const Chapter13 = () => {
                     <InlineMath math='\mathrm{span}(U) = \mathbb{R}^m'/>이면 STLA, 여기에{" "}
                     <InlineMath math='\mathrm{pos}(U) = \mathbb{R}^m'/>(모든 field를 양방향으로 따라갈 수
                     있음)까지 성립하면 STLC다. 그래서 unicycle, diff-drive, 후진 되는 car는 STLC이고, 전진만
-                    되는 car는 STLA에 그친다. 좁은 곳에서는 자기 바로 뒤의 자세에 도달할 수 없다. 또 도달 집합이
-                    최대 차원이므로 옆 방향 속도 제약은 configuration 제약으로 적분되지 않는다. 즉 이 제약은
-                    nonholonomic이다. 같은 방법을 바퀴 굴림각에도 쓸 수 있다. Unicycle은 굴림각까지 포함한 4차원
+                    되는 car는 STLA에 그친다. 좁은 곳에서는 자기 바로 뒤의 자세에 도달할 수 없다. 또 reachable set이
+                    최대 차원이므로 옆 방향 velocity constraint는 configuration constraint로 적분되지 않는다. 즉 이 제약은
+                    nonholonomic이다. 같은 방법을 바퀴 rolling angle에도 쓸 수 있다. Unicycle은 rolling angle까지 포함한 4차원
                     configuration에서도 STLC다. 반면 두 바퀴 각을 포함한 diff-drive(변수 5개)는 Lie algebra의 차원이
-                    4에 그친다. 속도 제약 세 개 중 하나가 실제로는 holonomic이기 때문이다.
+                    4에 그친다. velocity constraint 세 개 중 하나가 실제로는 holonomic이기 때문이다.
                 </p>}
             />
             <ParallelParking/>
@@ -394,8 +394,8 @@ const Chapter13 = () => {
                     optimal control. The time-optimal motion of a diff-drive is listed as well:
                 </p>}
                 ko={<p>
-                    장애물 없는 평면에서 두 자세를 잇는 <em>최단</em> 경로를 구해 보자. Unicycle과 diff-drive는 제자리에서
-                    돌고, 직진하고, 다시 돌면 된다. Car의 최단 경로는 최적 제어의 고전적인 결과다. Diff-drive의 최소 시간
+                    장애물 없는 평면에서 두 자세를 잇는 <em>최단</em> 경로를 구한다. Unicycle과 diff-drive는 제자리에서
+                    돌고, 직진하고, 다시 돌면 된다. Car의 최단 경로는 optimal control의 고전적인 결과다. Diff-drive의 minimum-time
                     운동도 함께 정리하면 다음과 같다:
                 </p>}
             />
@@ -424,7 +424,7 @@ const Chapter13 = () => {
                         바꾸는 cusp(|)가 추가된다. 모든 최단 경로는 <InlineMath math='C|C|C'/>,{" "}
                         <InlineMath math='CC|C'/>, <InlineMath math='C|C_{\pi/2}SC_{\pi/2}|C'/>,{" "}
                         <InlineMath math='CSC'/> 같은 9개 계열, 구체적으로는 48가지 유형 중 하나다.</li>
-                    <li><strong>Diff-drive (최소 시간)</strong>: 병진과 제자리 회전만 쓰며 모두 40가지 유형이다.
+                    <li><strong>Diff-drive (minimum-time)</strong>: 병진과 제자리 회전만 쓰며 모두 40가지 유형이다.
                         회전-직진-회전이 항상 가장 빠르지는 않다. 목표에 따라 전진-회전-후진으로 via point를 거치는 쪽이
                         더 빠를 수 있다(한 예에서 4.749초 대 5.103초).</li>
                 </ul>}
@@ -442,15 +442,15 @@ const Chapter13 = () => {
                 </p>}
                 ko={<p>
                     장애물이 있으면 10장의 grid·sampling planner를 그대로 쓰면 된다. Control set은 최적 경로에
-                    쓰이는 극단 입력들로 이산화한다. 후진이 되는 car에는 다른 방법도 있다. 먼저 운동 제약을{" "}
+                    쓰이는 극단 입력들로 이산화한다. 후진이 되는 car에는 다른 방법도 있다. 먼저 motion constraint를{" "}
                     <em>무시하는</em> planner로 경로를 찾는다. 그런 다음 각 구간을 Reeds–Shepp 최단 경로로 바꾸고, 충돌하면
-                    구간을 반으로 나누는 과정을 재귀적으로 반복한다. 차가 STLC이고 자유 공간이
+                    구간을 반으로 나누는 과정을 재귀적으로 반복한다. 차가 STLC이고 free space가
                     열린 집합이므로 이 재귀는 반드시 끝난다. 따라서 제약 없이 찾은 경로는 항상 실행 가능한 경로로 바꿀 수
                     있다.
                 </p>}
             />
 
-            <T en={<h2>Trajectory Tracking Control</h2>} ko={<h2>궤적 추종 제어</h2>}/>
+            <T en={<h2>Trajectory Tracking Control</h2>} ko={<h2>Trajectory Tracking Control</h2>}/>
             <T
                 en={<p>
                     Three feedback problems arise: stabilizing a configuration (impossible with continuous
@@ -463,13 +463,13 @@ const Chapter13 = () => {
                     up. To avoid this, control the full error, written in the reference frame {"{d}"}:
                 </p>}
                 ko={<p>
-                    Feedback 문제는 세 가지다. Configuration 안정화(위에서 본 대로 연속 시불변 법칙으로는 불가능),
-                    궤적 <InlineMath math='q_d(t)'/> 추종, 기하학적 경로 추종이다. 여기서는 궤적 추종을 다룬다. 가장
-                    단순한 방법은 앞에서 본 점 <InlineMath math='P'/>를 쓰는 것이다. 이 점이 목표 위치를 비례 제어{" "}
+                    Feedback 문제는 세 가지다. Configuration 안정화(위에서 본 대로 연속 time-invariant control law로는 불가능),
+                    trajectory <InlineMath math='q_d(t)'/> tracking, 기하학적 경로 tracking이다. 여기서는 trajectory tracking을 다룬다. 가장
+                    단순한 방법은 앞에서 본 점 <InlineMath math='P'/>를 쓰는 것이다. 이 점이 목표 위치를 P 제어{" "}
                     <InlineMath math='\dot p = k_p(p_d - p)'/>로 따라가게 하고, 그 속도를{" "}
-                    <InlineMath math='(v, \omega)'/>로 변환한다. 동작은 하지만 차체 방향은 고려하지 않는다. 그래서{" "}
-                    <em>거꾸로 향한 채</em> 출발한 로봇은 한동안 후진으로 끌려가고, 방향이 맞춰지기까지 경로에 cusp를
-                    남긴다. 이를 피하려면 오차 전체를 기준 좌표계 {"{d}"}에서 표현해 제어한다:
+                    <InlineMath math='(v, \omega)'/>로 변환한다. 동작은 하지만 chassis 방향은 고려하지 않는다. 그래서{" "}
+                    <em>거꾸로 향한 채</em> 출발한 로봇은 한동안 후진하고, 방향이 맞춰지기까지 경로에 cusp를
+                    남긴다. 이를 피하려면 오차 전체를 reference frame {"{d}"}에서 표현해 제어한다:
                 </p>}
             />
             <div className="overflow-x-auto">
@@ -493,12 +493,12 @@ const Chapter13 = () => {
                     stabilize spin-in-place maneuvers.
                 </p>}
                 ko={<p>
-                    오차가 0이면 명목 입력 <InlineMath math='(v_d, \omega_d)'/>와 같아진다. 따라서 기준 궤적은 입력을
+                    오차가 0이면 nominal input <InlineMath math='(v_d, \omega_d)'/>와 같아진다. 따라서 reference trajectory는 입력을
                     한계까지 쓰지 말고 오차를 보정할 여유를 남겨야 한다.{" "}
                     <InlineMath math='k_1'/> 항은 속도를 조절해 진행 방향 오차를 줄이고,{" "}
-                    <InlineMath math='k_2'/> 항은 기준 쪽으로 방향을 틀어 횡 오차를 줄이며,{" "}
-                    <InlineMath math='k_3'/> 항은 방향각을 맞춘다. <InlineMath math='|\phi_e| < \pi/2'/>와{" "}
-                    <InlineMath math='v_d \neq 0'/>을 가정하므로 제자리 회전은 이 법칙으로 안정화할 수 없다.
+                    <InlineMath math='k_2'/> 항은 기준 쪽으로 방향을 틀어 cross-track error를 줄이며,{" "}
+                    <InlineMath math='k_3'/> 항은 heading을 맞춘다. <InlineMath math='|\phi_e| < \pi/2'/>와{" "}
+                    <InlineMath math='v_d \neq 0'/>을 가정하므로 제자리 회전은 이 control law로 안정화할 수 없다.
                 </p>}
             />
             <TrackingControl/>
@@ -515,13 +515,13 @@ const Chapter13 = () => {
                     integrates in closed form (the planar matrix exponential):
                 </p>}
                 ko={<p>
-                    <strong>Odometry</strong>는 바퀴 회전을 적분해 차체 configuration을 추정한다. 샘플 사이에서
+                    <strong>Odometry</strong>는 바퀴 회전을 적분해 chassis configuration을 추정한다. sample 사이에서
                     바퀴 증분 <InlineMath math='\Delta\theta'/>가 일정한 body twist에서 나왔다고 가정하면{" "}
                     <InlineMath math='\mathcal{V}_b = F\Delta\theta'/>,{" "}
                     <InlineMath math='F = H^\dagger(0)'/>이다 (diff-drive라면{" "}
                     <InlineMath math='\omega_{bz} = r(\Delta\theta_R - \Delta\theta_L)/2d'/>,{" "}
-                    <InlineMath math='v_{bx} = r(\Delta\theta_R + \Delta\theta_L)/2'/>). 일정한 twist는 닫힌
-                    식으로 적분된다 (평면 행렬 지수):
+                    <InlineMath math='v_{bx} = r(\Delta\theta_R + \Delta\theta_L)/2'/>). 일정한 twist는
+                    closed form으로 적분된다 (평면 matrix exponential):
                 </p>}
             />
             <div className="overflow-x-auto">
@@ -539,9 +539,9 @@ const Chapter13 = () => {
                     sensing (GPS, landmarks, range sensors).
                 </p>}
                 ko={<p>
-                    <InlineMath math='\Delta q_b'/>를 현재 차체 각도만큼 돌려 더하면{" "}
+                    <InlineMath math='\Delta q_b'/>를 현재 chassis 각도만큼 돌려 더하면{" "}
                     <InlineMath math='q_{k+1} = q_k + \Delta q'/>가 된다. Odometry는 저렴하고 추정값이 매끄럽지만
-                    스스로 오차를 바로잡을 수 없다. 모델 오차와 미끄러짐이 시간이 갈수록 쌓이므로, GPS·랜드마크·거리 센서 같은 외부 측정과
+                    스스로 오차를 바로잡을 수 없다. 모델 오차와 미끄러짐이 시간이 갈수록 쌓이므로, GPS·landmark·거리 센서 같은 외부 측정과
                     융합하거나 주기적으로 보정해야 한다.
                 </p>}
             />
@@ -553,9 +553,9 @@ const Chapter13 = () => {
                     {"{e}"} splits into wheel and joint contributions,
                 </p>}
                 ko={<p>
-                    마지막은 <strong>mobile manipulation</strong>이다. 모바일 베이스 위에 팔이 있고,
+                    마지막은 <strong>mobile manipulation</strong>이다. mobile base 위에 팔이 있고,
                     end-effector 자세는 <InlineMath math='X = T_{sb}(q)\,T_{b0}\,T_{0e}(\theta)'/>다. {"{e}"}{" "}
-                    좌표계로 나타낸 end-effector twist는 바퀴의 기여와 관절의 기여로 나뉜다:
+                    frame으로 나타낸 end-effector twist는 바퀴의 기여와 관절의 기여로 나뉜다:
                 </p>}
             />
             <div className="overflow-x-auto">
@@ -606,7 +606,7 @@ const Chapter13 = () => {
                         <InlineMath math='J_e'/> depends on <InlineMath math='\theta'/> but not on where the base is.</li>
                 </ol>}
                 ko={<ol className="list-decimal pl-6 space-y-2">
-                    <li><strong>바퀴 → 차체.</strong> Odometry에서 이미 평면 관계{" "}
+                    <li><strong>바퀴 → chassis.</strong> Odometry에서 이미 평면 관계{" "}
                         <InlineMath math='\mathcal{V}_b = Fu'/>를 만들었다. Diff-drive라면:
                         <div className="overflow-x-auto">
                             <BlockMath math={`\\mathcal{V}_b = \\begin{bmatrix} \\omega_{bz} \\\\ v_{bx} \\\\ v_{by} \\end{bmatrix}
@@ -622,16 +622,16 @@ const Chapter13 = () => {
                             = \\underbrace{\\begin{bmatrix} 0_m \\\\ 0_m \\\\ F \\\\ 0_m \\end{bmatrix}}_{F_6}\\, u
                             \\qquad (0_m: \\text{폭 } m \\text{ 의 0 행})`}/>
                         </div></li>
-                    <li><strong>차체 좌표계 → end-effector 좌표계.</strong> Twist의 좌표계는 두 좌표계 사이
+                    <li><strong>chassis frame → end-effector frame.</strong> Twist의 frame은 두 frame 사이
                         변환의 adjoint로 바꾼다. {"{e}"}에서 {"{b}"}로 가는 변환은{" "}
                         <InlineMath math='T_{eb} = (T_{b0}T_{0e}(\theta))^{-1} = T_{0e}^{-1}(\theta)\,T_{b0}^{-1}'/>이므로
                         <div className="overflow-x-auto">
                             <BlockMath math={`\\mathcal{V}_{e,\\mathrm{base}} = [\\mathrm{Ad}_{T_{eb}}]\\,\\mathcal{V}_{b6}
                             = \\underbrace{[\\mathrm{Ad}_{T_{0e}^{-1}(\\theta)T_{b0}^{-1}}]\\,F_6}_{J_{\\mathrm{base}}(\\theta)}\\, u`}/>
                         </div>
-                        <InlineMath math='T_{eb}'/>에는 고정 오프셋 <InlineMath math='T_{b0}'/>와 팔의 정기구학{" "}
+                        <InlineMath math='T_{eb}'/>에는 고정 오프셋 <InlineMath math='T_{b0}'/>와 팔의 forward kinematics{" "}
                         <InlineMath math='T_{0e}(\theta)'/>만 들어간다. 그래서 <InlineMath math='J_e'/>는{" "}
-                        <InlineMath math='\theta'/>에만 의존하고 베이스의 위치와는 관계없다.</li>
+                        <InlineMath math='\theta'/>에만 의존하고 base의 위치와는 관계없다.</li>
                 </ol>}
             />
             <T
@@ -641,8 +641,8 @@ const Chapter13 = () => {
                     between base and arm.
                 </p>}
                 ko={<p>
-                    전체 Jacobian이 있으면 11장의 task 공간 제어기나 6장의 수치 IK로 바퀴와 관절을 함께 구동할 수 있다.
-                    가중 pseudoinverse를 쓰면 베이스와 팔이 움직임을 나누는 비율도 조절할 수 있다.
+                    전체 Jacobian이 있으면 11장의 task space 제어기나 6장의 numerical IK로 바퀴와 관절을 함께 구동할 수 있다.
+                    weighted pseudoinverse를 쓰면 base와 팔이 움직임을 나누는 비율도 조절할 수 있다.
                 </p>}
             />
             <MobileManipulation/>

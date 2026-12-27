@@ -6,13 +6,13 @@ import {globalToMap} from "../../../libs/konvaUtils";
 import {useCanvasColors} from "../../../libs/useTheme";
 import {useTr} from "../../../libs/i18n";
 
-// 3-RPR 평면 병렬기구: 고정 삼각형 aᵢ 와 가동 플랫폼 삼각형 bᵢ 를 3개의 다리로 잇는다.
-// 각 다리는 P(수동)–R(수동)–P(능동, 길이 sᵢ)로, 프리즘 관절 sᵢ 만 구동한다.
+// 3-RPR 평면 병렬기구: 고정 삼각형 aᵢ 와 moving platform 삼각형 bᵢ 를 3개의 다리로 잇는다.
+// 각 다리는 P(passive)–R(passive)–P(능동, 길이 sᵢ)로, 프리즘 관절 sᵢ 만 구동한다.
 // 포즈 (pₓ,p_y,φ) 를 주면 Bᵢ = p + R(φ)bᵢ 로 다리 길이 sᵢ = ‖Bᵢ−aᵢ‖ 가 곧바로 나온다 —
-// 역기구학은 단순 대입. (반대로 sᵢ 로부터 포즈를 푸는 정기구학은 6차 다항식이 된다.)
+// inverse kinematics는 단순 대입. (반대로 sᵢ 로부터 포즈를 푸는 forward kinematics는 6차 다항식이 된다.)
 const RESOLUTION = 0.03;
 
-// 고정 베이스 관절 aᵢ ({s} 좌표).
+// fixed base 관절 aᵢ ({s} 좌표).
 const A_BASE = [
     {x: -2, y: -1.5},
     {x: 2, y: -1.5},
@@ -73,10 +73,10 @@ const RPRScene = ({width, height}: SceneProps) => {
                     <Line key={`leg-${i}`} points={[a.x, a.y, bPx[i].x, bPx[i].y]}
                           stroke={colors.text} strokeWidth={5} lineCap="round" opacity={0.55}/>
                 ))}
-                {/* 가동 플랫폼 삼각형: 반투명 채움 + 뚜렷한 외곽선 */}
+                {/* moving platform 삼각형: 반투명 채움 + 뚜렷한 외곽선 */}
                 <Line points={platformPts} closed fill={PLATFORM_COLOR} opacity={0.18} listening={false}/>
                 <Line points={platformPts} closed stroke={PLATFORM_COLOR} strokeWidth={3}/>
-                {/* 고정 베이스 관절 */}
+                {/* fixed base 관절 */}
                 {aPx.map((a, i) => (
                     <Circle key={`a-${i}`} x={a.x} y={a.y} radius={7} fill={colors.text}/>
                 ))}

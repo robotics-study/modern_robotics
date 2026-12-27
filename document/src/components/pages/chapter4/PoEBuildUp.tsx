@@ -7,7 +7,7 @@ import {globalToMap} from "../../../libs/konvaUtils";
 import {planarFk} from "../../../libs/planarArm";
 import {useCanvasColors} from "../../../libs/useTheme";
 
-// PoE 공식의 조립 순서를 애니메이션으로 보여준다. ▶ 를 누르면 홈 자세 M 에서 시작해
+// PoE 공식의 조립 순서를 애니메이션으로 보여준다. ▶ 를 누르면 home position M 에서 시작해
 // 관절이 한 번에 하나씩 목표각까지 차오른다 — space form 은 가장 먼 관절부터(3→2→1),
 // body form 은 가장 가까운 관절부터(1→2→3). 지금 돌고 있는 관절의 축(⊙)과 수식의
 // 해당 지수 항이 함께 강조되어, 곱의 각 인자가 "무엇을 돌리는지"가 눈에 들어온다.
@@ -101,7 +101,7 @@ const PoEScene = ({width, height}: SceneProps) => {
                 resolution={res}
                 className="bg-surface border border-border rounded-lg"
             >
-                {/* 홈 자세 M (흐리게) */}
+                {/* home position M (흐리게) */}
                 {home.slice(0, -1).map((p, i) => (
                     <Line key={`h${i}`} points={[p.x, p.y, home[i + 1].x, home[i + 1].y]}
                           stroke={colors.muted} strokeWidth={3} lineCap="round" opacity={0.35}/>
@@ -120,7 +120,7 @@ const PoEScene = ({width, height}: SceneProps) => {
                 ))}
                 <Circle x={arm[arm.length - 1].x} y={arm[arm.length - 1].y} radius={6.5}
                         fill={colors.accent}/>
-                {/* 지금 돌고 있는 screw 축 ⊙ */}
+                {/* 지금 돌고 있는 screw axis ⊙ */}
                 {activeCenter && (
                     <>
                         <Circle x={activeCenter.x} y={activeCenter.y} radius={11}
@@ -192,7 +192,7 @@ const PoEScene = ({width, height}: SceneProps) => {
                 <div className="text-center">
                     {mode === "space"
                         ? t("order 3 → 2 → 1: the farthest joint first, then inward. Each factor moves everything outward of it",
-                            "순서 3 → 2 → 1: 가장 먼 관절부터 안쪽으로. 각 인자는 그 관절 바깥쪽 전체를 screw 운동시킨다")
+                            "순서 3 → 2 → 1: 가장 먼 관절부터 안쪽으로. 각 인자는 그 관절 바깥쪽 전체를 screw motion으로 움직인다")
                         : t("order 1 → 2 → 3: the nearest joint first, then outward. The final pose is the same",
                             "순서 1 → 2 → 3: 가장 가까운 관절부터 바깥으로. 최종 자세는 같다")}
                 </div>

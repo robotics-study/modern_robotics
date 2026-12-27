@@ -4,13 +4,13 @@ import CanvasFigure, {modalCanvasSize} from "../../CanvasFigure";
 import {useCanvasColors} from "../../../libs/useTheme";
 import {useTr} from "../../../libs/i18n";
 
-// 2차 오차 동역학 θ̈e + 2ζωn θ̇e + ωn²θe = 0 을 두 패널로 잇는다. 왼쪽은 특성방정식의 근이
-// 놓인 s-평면, 오른쪽은 단위 오차 응답 θe(t). ζ, ωn 슬라이더를 움직이면 근이 이동하고 응답이
+// 2차 error dynamics θ̈e + 2ζωn θ̇e + ωn²θe = 0 을 두 패널로 잇는다. 왼쪽은 characteristic equation의 근이
+// 놓인 s-plane, 오른쪽은 unit error response θe(t). ζ, ωn 슬라이더를 움직이면 근이 이동하고 응답이
 // 따라 변한다: 왼쪽으로 갈수록 settling 이 짧고, 실축에서 멀수록 overshoot 가 커진다.
 const T_END = 6;
 const N_PTS = 240;
 
-// 단위 오차 응답의 해석해 (θe(0)=1, θ̇e(0)=0). 세 감쇠 경우를 그대로 옮겼다.
+// 단위 error response의 해석해 (θe(0)=1, θ̇e(0)=0). 세 damping 경우를 그대로 옮겼다.
 const errorResponse = (zeta: number, wn: number, t: number): number => {
     if (zeta > 1.0001) {
         const rt = Math.sqrt(zeta * zeta - 1);
@@ -48,13 +48,13 @@ const ErrorScene = ({panel = 300}: SceneProps) => {
         const curve: number[] = [];
         for (let i = 0; i <= N_PTS; i++) curve.push(errorResponse(zeta, wn, (i / N_PTS) * T_END));
         const overshoot = zeta < 1 ? Math.exp(-Math.PI * zeta / Math.sqrt(1 - zeta * zeta)) * 100 : 0;
-        // 정착 시간 ≈ 4t: 과감쇠면 느린 근, 아니면 4/(ζωn).
+        // settling time ≈ 4t: overdamped면 느린 근, 아니면 4/(ζωn).
         const slow = Math.max(...roots.map((r) => r.re));
         const settling = 4 / Math.abs(slow);
         return {roots, curve, overshoot, settling};
     }, [zeta, wn]);
 
-    // s-평면 패널: 실축 [-12, 2], 허축 [-11, 11].
+    // s-plane 패널: 실축 [-12, 2], 허축 [-11, 11].
     const S_RE0 = -12, S_RE1 = 2, S_IM = 11;
     const sX = (re: number) => ((re - S_RE0) / (S_RE1 - S_RE0)) * panel;
     const sY = (im: number) => (1 - (im + S_IM) / (2 * S_IM)) * panel;
@@ -76,12 +76,12 @@ const ErrorScene = ({panel = 300}: SceneProps) => {
     return (
         <div className="flex flex-col gap-2 items-center">
             <div className="flex flex-row flex-wrap gap-3 items-start justify-center">
-                {/* s-평면 */}
+                {/* s-plane */}
                 <div className="flex flex-col items-center gap-0.5">
                     <Stage width={panel} height={panel}
                            className="bg-surface border border-border rounded-lg overflow-hidden">
                         <Layer>
-                            {/* 불안정 반평면 */}
+                            {/* 불안정 half-plane */}
                             <Line points={[sX(0), 0, sX(0), panel, panel, panel, panel, 0]} closed
                                   fill="#e0533d" opacity={0.08}/>
                             <Line points={[0, sY(0), panel, sY(0)]} stroke={colors.border} strokeWidth={1}/>
@@ -95,9 +95,9 @@ const ErrorScene = ({panel = 300}: SceneProps) => {
                             ))}
                         </Layer>
                     </Stage>
-                    <span className="text-xs text-muted">{t("roots in the s-plane", "s-평면의 근")}</span>
+                    <span className="text-xs text-muted">{t("roots in the s-plane", "s-plane의 근")}</span>
                 </div>
-                {/* 오차 응답 */}
+                {/* error response */}
                 <div className="flex flex-col items-center gap-0.5">
                     <Stage width={panel} height={panel}
                            className="bg-surface border border-border rounded-lg overflow-hidden">
@@ -112,7 +112,7 @@ const ErrorScene = ({panel = 300}: SceneProps) => {
                             <Text x={panel - 34} y={rY(0) + 4} text="t →" fontSize={11} fill={colors.muted}/>
                         </Layer>
                     </Stage>
-                    <span className="text-xs text-muted">{t("unit error response θe(t)", "단위 오차 응답 θe(t)")}</span>
+                    <span className="text-xs text-muted">{t("unit error response θe(t)", "unit error response θe(t)")}</span>
                 </div>
             </div>
             <div className="w-full flex flex-col gap-1">
@@ -126,7 +126,7 @@ const ErrorScene = ({panel = 300}: SceneProps) => {
                 {" · overshoot "}
                 <span className="font-semibold" style={{color: "var(--accent)"}}>{overshoot.toFixed(1)}%</span>
                 {" · "}
-                {t("2% settling", "2% 정착")} ≈{" "}
+                {t("2% settling", "2% settling time")} ≈{" "}
                 <span className="font-semibold">{settling.toFixed(2)} s</span>
             </div>
         </div>
@@ -138,7 +138,7 @@ const ErrorDynamicsExplorer = () => {
     return <CanvasFigure
         label={t(
             "slide ζ and ωn: roots further left settle faster, roots at a larger angle from the negative real axis overshoot more",
-            "ζ와 ωn을 움직여 보라. 근이 왼쪽으로 갈수록 빨리 정착하고, 음의 실축에서 벗어난 각도가 클수록 overshoot가 커진다",
+            "ζ와 ωn에 따른 근과 error response. 근이 왼쪽으로 갈수록 settling time이 짧고, 음의 실축에서 벗어난 각도가 클수록 overshoot가 커진다",
         )}
         tight
         bodyClassName="w-fit"

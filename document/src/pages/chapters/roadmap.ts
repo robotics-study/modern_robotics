@@ -14,17 +14,17 @@ export const CHAPTER_BLURBS: ChapterBlurb[] = [
         blurb: {
             en: "What a robot is: joints, actuators, sensors, and degrees of freedom, " +
             "with an overview of the later chapters.",
-            ko: "로봇이란 무엇인가. 관절, 구동기, 센서, 자유도를 소개하고 이후 장들의 내용을 훑어본다.",
+            ko: "로봇이란 무엇인가. 관절, actuator, 센서, DoF를 소개하고 이후 장들의 내용을 훑어본다.",
         },
     },
     {
         n: 2,
-        title: {en: "Configuration Space", ko: "Configuration 공간"},
+        title: {en: "Configuration Space", ko: "Configuration Space"},
         blurb: {
             en: "How many numbers describe a robot's pose? DOF of bodies and mechanisms, " +
                 "Grübler's formula, the shape (topology) of the C-space, task space and workspace.",
-            ko: "로봇의 자세는 숫자 몇 개로 정해질까? 강체와 메커니즘의 자유도, Grübler 공식, " +
-                "C-space의 모양(위상), task 공간과 작업 공간.",
+            ko: "로봇의 자세는 숫자 몇 개로 정해질까? 강체와 메커니즘의 DoF, Grübler's formula, " +
+                "C-space의 topology, task space와 workspace.",
         },
     },
     {
@@ -33,7 +33,7 @@ export const CHAPTER_BLURBS: ChapterBlurb[] = [
         blurb: {
             en: "Rotation matrices SO(3) and transforms SE(3), exponential coordinates " +
                 "(rotation about ω̂ by θ), and screw theory: twists and wrenches.",
-            ko: "회전 행렬 SO(3)와 변환 SE(3), exponential 좌표(ω̂ 축으로 θ만큼 회전), " +
+            ko: "회전 행렬 SO(3)와 homogeneous transformation SE(3), exponential coordinates(ω̂ 축으로 θ만큼 회전), " +
                 "그리고 screw 이론: twist와 wrench.",
         },
     },
@@ -43,8 +43,8 @@ export const CHAPTER_BLURBS: ChapterBlurb[] = [
         blurb: {
             en: "Joint values in, end-effector pose out: the product of exponentials (PoE) " +
                 "formula, needing only a base frame and an end-effector frame.",
-            ko: "관절값에서 end-effector 자세를 구한다. 베이스 프레임과 end-effector " +
-            "프레임만으로 쓰는 product of exponentials(PoE) 공식을 다룬다.",
+            ko: "관절값에서 end-effector 자세를 구한다. base frame과 end-effector " +
+            "frame만으로 쓰는 product of exponentials(PoE) 공식을 다룬다.",
         },
     },
     {
@@ -54,7 +54,7 @@ export const CHAPTER_BLURBS: ChapterBlurb[] = [
             en: "The Jacobian maps joint rates to end-effector twists; singularities, " +
                 "manipulability ellipsoids, and static force analysis all follow from it.",
             ko: "Jacobian은 관절 속도를 end-effector twist로 보낸다. singularity, " +
-            "manipulability ellipsoid, 정역학 해석에도 Jacobian을 쓴다.",
+            "manipulability ellipsoid, statics 해석에도 Jacobian을 쓴다.",
         },
     },
     {
@@ -63,7 +63,7 @@ export const CHAPTER_BLURBS: ChapterBlurb[] = [
         blurb: {
             en: "Desired pose in, joint values out. Closed-form solutions for special 6-DOF " +
                 "arms and Jacobian-based numerical iteration for everything else.",
-            ko: "원하는 자세에서 관절값을 구한다. 특수한 6자유도 팔은 닫힌 형태의 해로, " +
+            ko: "원하는 자세에서 관절값을 구한다. 특수한 6-DoF 팔은 closed-form 해로, " +
             "그 밖의 팔은 Jacobian 기반 수치 반복으로 푼다.",
         },
     },
@@ -73,8 +73,8 @@ export const CHAPTER_BLURBS: ChapterBlurb[] = [
         blurb: {
             en: "Mechanisms with loops (five-bar, Stewart–Gough): multiple forward-kinematics " +
                 "solutions, passive joints, and three kinds of singularity.",
-            ko: "루프가 있는 메커니즘(5절 링크, Stewart–Gough). 여러 개의 forward kinematics 해, " +
-            "수동 관절, 세 종류의 singularity를 다룬다.",
+            ko: "루프가 있는 메커니즘(five-bar linkage, Stewart–Gough). 여러 개의 forward kinematics 해, " +
+            "passive 관절, 세 종류의 singularity를 다룬다.",
         },
     },
     {
@@ -113,7 +113,7 @@ export const CHAPTER_BLURBS: ChapterBlurb[] = [
         blurb: {
             en: "Motion, force, hybrid, and impedance control, from error dynamics " +
                 "to computed torque.",
-            ko: "오차 동역학과 computed torque, motion·force·hybrid·impedance 제어.",
+            ko: "error dynamics와 computed torque, motion·force·hybrid·impedance control.",
         },
     },
     {
@@ -122,7 +122,7 @@ export const CHAPTER_BLURBS: ChapterBlurb[] = [
         blurb: {
             en: "Contact kinematics, friction cones, form and force closure, " +
                 "and manipulation beyond grasping.",
-            ko: "접촉 kinematics, friction cone, form closure와 force closure, " +
+            ko: "contact kinematics, friction cone, form closure와 force closure, " +
                 "그리고 잡지 않고 물체를 다루는 manipulation.",
         },
     },
@@ -132,7 +132,7 @@ export const CHAPTER_BLURBS: ChapterBlurb[] = [
         blurb: {
             en: "Omnidirectional and nonholonomic bases, Lie brackets, shortest paths, " +
                 "odometry, and mobile manipulation.",
-            ko: "Omnidirectional·nonholonomic 베이스, Lie bracket, 최단 경로, " +
+            ko: "Omnidirectional·nonholonomic base, Lie bracket, 최단 경로, " +
                 "odometry, mobile manipulation.",
         },
     },
@@ -149,7 +149,7 @@ export const PARTS: Array<{
         title: {en: "Foundations", ko: "Foundations"},
         desc: {
             en: "The basics: degrees of freedom, configuration space, rigid-body motion.",
-            ko: "기초 개념: 자유도, configuration 공간, rigid-body motion.",
+            ko: "기초 개념: DoF, configuration space, rigid-body motion.",
         },
     },
     {

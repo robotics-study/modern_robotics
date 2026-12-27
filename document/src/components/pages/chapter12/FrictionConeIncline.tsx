@@ -5,7 +5,7 @@ import {useCanvasColors} from "../../../libs/useTheme";
 import {useTr} from "../../../libs/i18n";
 
 // 책 12.2.3.2 의 실험 그대로: 책(판) 위에 동전을 얹고 천천히 기울인다. 접촉이 낼 수 있는
-// 힘은 friction cone (반각 tan⁻¹μ) 안뿐이므로, 중력을 지탱하려면 중력의 반대 방향이 cone
+// 힘은 friction cone (half-angle tan⁻¹μ) 안뿐이므로, 중력을 지탱하려면 중력의 반대 방향이 cone
 // 안에 있어야 한다. 판의 기울기 α 가 tan⁻¹μ 를 넘는 순간 cone 이 중력을 더 못 담고
 // 동전이 미끄러진다. cone 이 판과 함께 기울어지는 것을 보라.
 const G = 9.81;
@@ -166,7 +166,7 @@ const FrictionConeIncline = () => {
     return <CanvasFigure
         label={t(
             "Coulomb friction as a cone: tilt the plank and the coin starts to slip at α = tan⁻¹μ, the cone's half-angle",
-            "cone으로 본 Coulomb 마찰: 판을 기울이면 cone의 반각 α = tan⁻¹μ에서 동전이 미끄러지기 시작한다",
+            "cone으로 본 Coulomb 마찰: 판을 기울이면 cone의 half-angle α = tan⁻¹μ에서 동전이 미끄러지기 시작한다",
         )}
         tight
         bodyClassName="w-fit"

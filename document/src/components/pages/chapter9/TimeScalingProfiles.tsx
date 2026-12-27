@@ -40,7 +40,7 @@ interface TrapParams {
     triangular: boolean;
 }
 
-// 삼각형(bang-bang) 프로파일: coast 가 사라진 극단. s(T)=1 을 만족하는 대칭 가·감속.
+// 삼각형(bang-bang) profile: coast 가 사라진 극단. s(T)=1 을 만족하는 대칭 가·감속.
 const triangular = (T: number): TrapParams => ({a: 4 / (T * T), ta: T / 2, v: 2 / T, triangular: true});
 
 // v, T (vT>1) 로부터 a=v²/(vT−1) 를 풀어 s(T)=1 이 되게 한다. coast 가 남지 않으면 삼각형으로 강등.
@@ -286,7 +286,7 @@ const TimeScalingScene = ({width, height}: SceneProps) => {
                         <span className="w-8 shrink-0">v</span>
                         <input type="range" min={0.5} max={3} step={0.05} value={v}
                                onChange={(e) => setV(parseFloat(e.target.value))}
-                               className="w-full accent-[var(--accent)]" aria-label={tr("coast speed v", "정속(coast) 속도 v")}/>
+                               className="w-full accent-[var(--accent)]" aria-label={tr("coast speed v", "coast 속도 v")}/>
                         <span className="w-12 shrink-0 text-right tabular-nums">{v.toFixed(2)}</span>
                     </label>
                 )}

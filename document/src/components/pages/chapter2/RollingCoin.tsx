@@ -14,7 +14,7 @@ const COIN_R = 0.5;       // 바퀴 반지름 r
 const RESOLUTION = 0.05;
 const HEADING_COLOR = "#f2a63a";
 const SPOKE_COLOR = "#e0533d";
-// 차체 크기 (world 단위)
+// chassis 크기 (world 단위)
 const CAR_L = 2.2, CAR_W = 1.2;
 
 interface Q {
@@ -27,7 +27,7 @@ interface Q {
 const Q0: Q = {x: -3, y: -2, phi: 0, theta: 0};
 
 // 평행 주차 시연 스크립트. 제자리 회전은 동전 모델에선 합법이지만 실제 자동차로는 불가능하므로,
-// 시연은 자동차도 낼 수 있는 궤적만 쓴다: 전진으로 옆 차 옆에 서고 → 후진 아크(조향) →
+// 시연은 자동차도 낼 수 있는 trajectory만 쓴다: 전진으로 옆 차 옆에 서고 → 후진 아크(조향) →
 // 반대 조향의 후진 아크 → 살짝 전진. 두 아크가 서로 heading 변화를 상쇄해, 옆으로는 한 번도
 // 미끄러지지 않았는데 차는 옆 자리(아래쪽)로 들어가 있다.
 interface Segment {
@@ -217,7 +217,7 @@ const RollingCoinScene = ({width, height}: SceneProps) => {
                               width={px(0.5)} height={px(0.18)} cornerRadius={2} fill={colors.text}
                               rotation={frontWheelDeg}/>
                     ))}
-                    {/* 차체 */}
+                    {/* chassis */}
                     <Rect x={-px(CAR_L / 2)} y={-px(CAR_W / 2)} width={px(CAR_L)} height={px(CAR_W)}
                           cornerRadius={8} fill={colors.accent} opacity={0.92}
                           stroke={colors.surface} strokeWidth={1.5}/>
@@ -239,7 +239,7 @@ const RollingCoinScene = ({width, height}: SceneProps) => {
                            disabled={demoOn}
                            onChange={(e) => setThetaDot(parseFloat(e.target.value))}
                            className="w-full accent-[var(--accent)]"
-                           aria-label={t("driving speed", "구동 속도")}/>
+                           aria-label={t("driving speed", "driving speed")}/>
                     <span className="w-10 shrink-0 text-right tabular-nums">{activeDrive.toFixed(1)}</span>
                 </label>
                 <label className="flex items-center gap-2">
@@ -264,7 +264,7 @@ const RollingCoinScene = ({width, height}: SceneProps) => {
                         onClick={startDemo}
                         className="px-2.5 py-1 rounded border border-border font-semibold hover:bg-surface"
                     >
-                        ⇥ {t("parallel parking", "평행 주차 시연")}
+                        ⇥ {t("parallel parking", "parallel parking 시연")}
                     </button>
                     <button
                         type="button"
@@ -283,7 +283,7 @@ const RollingCoinScene = ({width, height}: SceneProps) => {
                 <div className="text-center pt-0.5">
                     {demoOn
                         ? t("reverse arc → counter arc: the S-curve moves the car into the spot",
-                            "후진 아크 → 반대 아크: S자를 그리며 옆 자리로 들어간다")
+                            "후진 원호 → 반대 방향 원호: S자를 그리며 옆 자리로 들어간다")
                         : t("the car can never slide sideways, yet every (x, y, φ, θ) is reachable",
                             "차는 옆으로 미끄러질 수 없지만, 모든 (x, y, φ, θ)에 도달할 수 있다")}
                 </div>

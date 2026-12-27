@@ -139,7 +139,7 @@ const RedundantScene = ({width, height}: SceneProps) => {
                            disabled={playing}
                            onChange={(e) => setPsi(parseFloat(e.target.value))}
                            className="w-full accent-[var(--accent)]"
-                           aria-label={t("self-motion parameter", "자기운동 파라미터")}/>
+                           aria-label={t("self-motion parameter", "self-motion 파라미터")}/>
                     <span className="w-12 shrink-0 text-right tabular-nums">
                         {Math.round(psi * 180 / Math.PI)}°
                     </span>
@@ -150,12 +150,12 @@ const RedundantScene = ({width, height}: SceneProps) => {
                         onClick={() => setPlaying((p) => !p)}
                         className="px-2.5 py-1 rounded border border-[var(--accent)] text-[var(--accent)] font-semibold"
                     >
-                        {playing ? "❚❚ Pause" : `▶ ${t("sweep the family", "여러 해 훑기")}`}
+                        {playing ? "❚❚ Pause" : `▶ ${t("play the self-motion", "self-motion 재생")}`}
                     </button>
                     <span className="tabular-nums">
                         {family.length === 0
                             ? t("goal unreachable: 0 solutions", "목표 도달 불가: 해 0개")
-                            : t("solutions: infinitely many (a 1-D family)", "해: 무한히 많음 (자유도 1)")}
+                            : t("solutions: infinitely many (a 1-D family)", "해: 무한히 많음 (DoF 1)")}
                     </span>
                 </div>
             </div>

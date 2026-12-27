@@ -4,18 +4,18 @@ import CanvasFigure, {modalCanvasSize} from "../../CanvasFigure";
 import {useCanvasColors} from "../../../libs/useTheme";
 import {useTr} from "../../../libs/i18n";
 
-// 플래너가 내놓은 삐걱대는 경로(회색)를 두 가지 방법으로 다듬는다.
+// planner가 내놓은 삐걱대는 경로(회색)를 두 가지 방법으로 다듬는다.
 //  - shortcut (subdivide & reconnect): 경로 위 두 점을 무작위로 골라, 직선이 충돌 없으면
 //    그 사이를 직선으로 바꿔치기한다. 길이가 단조 감소한다.
 //  - elastic band (gradient): 경로를 점열로 보고 Σ‖q_{i+1}−q_i‖² 를 gradient 로 줄인다.
 //    고무줄처럼 팽팽해지되, 장애물 반발 항이 통로 밖으로 밀려나는 것을 막는다.
-// 두 방법 모두 "전역 탐색은 플래너에게, 다듬기는 후처리에게"라는 분업의 예다.
+// 두 방법 모두 "전역 탐색은 planner에게, 다듬기는 후처리에게"라는 분업의 예다.
 const OBSTACLES = [
     {x: 0.35, y: 0.62, r: 0.16},
     {x: 0.66, y: 0.33, r: 0.16},
 ];
 
-// 플래너 출력을 흉내 낸 지그재그 경로 (grid/RRT 가 내놓을 법한 모양).
+// planner 출력을 흉내 낸 지그재그 경로 (grid/RRT 가 내놓을 법한 모양).
 const RAW_PATH: Array<{x: number; y: number}> = [
     {x: 0.08, y: 0.92}, {x: 0.1, y: 0.78}, {x: 0.2, y: 0.8}, {x: 0.22, y: 0.66},
     {x: 0.14, y: 0.55}, {x: 0.2, y: 0.42}, {x: 0.34, y: 0.4}, {x: 0.36, y: 0.28},
@@ -193,8 +193,8 @@ const PathSmoothing = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "smoothing a planner's jerky path: random shortcuts shorten it step by step, and an elastic band smooths it",
-            "planner가 낸 꺾인 경로 다듬기: 무작위 shortcut은 경로를 점점 짧게 만들고, elastic band는 매끄럽게 만든다",
+            "smoothing a planner's path: random shortcuts shorten it step by step, and an elastic band smooths it",
+            "planner가 낸 경로의 smoothing: 무작위 shortcut은 경로를 점점 짧게 만들고, elastic band는 매끄럽게 만든다",
         )}
         tight
         bodyClassName="w-fit"

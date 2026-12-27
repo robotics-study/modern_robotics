@@ -16,7 +16,7 @@ const MOMENT_COLOR = "#f2a63a";
 const WrenchScene = ({zoom = 1}: {zoom?: number}) => {
     const colors = useCanvasColors();
     const t = useTr();
-    const [L1, setL1] = useState(0.1);      // 센서 → 손 질량중심 (m)
+    const [L1, setL1] = useState(0.1);      // 센서 → 손 center of mass (m)
     const [L2, setL2] = useState(0.15);     // 손 → 사과 (m)
     const [mApple, setMApple] = useState(0.1);
 
@@ -43,7 +43,7 @@ const WrenchScene = ({zoom = 1}: {zoom?: number}) => {
                           fill={colors.surface} stroke={colors.accent} strokeWidth={2.5}/>
                     <Text x={x0 - 30} y={yArm + 18} text="{f}" fontSize={12} fontStyle="bold"
                           fill={colors.accent}/>
-                    {/* 손 (질량중심) */}
+                    {/* 손 (center of mass) */}
                     <Circle x={xHand} y={yArm} radius={9} fill={colors.muted}/>
                     <Text x={xHand - 10} y={yArm - 30} text={`hand ${M_HAND}kg`} fontSize={11}
                           fill={colors.muted}/>
@@ -116,8 +116,8 @@ const WrenchBalance = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "why an outstretched arm hurts: stretch L2, and the force |f| never changes while the moment |m| grows",
-            "팔을 뻗으면 힘든 이유: L2를 늘리면 힘 |f|는 그대로인데 모멘트 |m|만 커진다",
+            "sensor wrench when holding an apple: as L2 increases, the force |f| stays constant while the moment |m| grows",
+            "사과를 든 손의 sensor wrench: L2를 늘리면 힘 |f|는 그대로이고 모멘트 |m|만 커진다",
         )}
         tight
         bodyClassName="w-fit"

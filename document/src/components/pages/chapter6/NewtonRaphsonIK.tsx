@@ -8,14 +8,14 @@ import {jacobian2R, planarFk, Vec2} from "../../../libs/planarArm";
 import {useCanvasColors} from "../../../libs/useTheme";
 import {useTr} from "../../../libs/i18n";
 
-// 수치 역기구학(Newton–Raphson): 초기 추정 θ0 에서 시작해 Δθ = J⁻¹(x_d − f(θ)) 를 반복 적용,
-// tip 이 목표(goal)로 수렴한다. "Step" 으로 한 번에 한 반복씩 진행하며 tip 궤적과 오차를 보인다.
+// 수치 inverse kinematics(Newton–Raphson): initial guess θ0 에서 시작해 Δθ = J⁻¹(x_d − f(θ)) 를 반복 적용,
+// tip 이 목표(goal)로 수렴한다. "Step" 으로 한 번에 한 반복씩 진행하며 tip trajectory와 오차를 보인다.
 const L1 = 2, L2 = 1.5;
 const RESOLUTION = 0.06;
 const GOAL_COLOR = "#e0533d";
 const TOL = 1e-3;
 const INITIAL_GUESS: [number, number] = [0, 0.5];
-// Newton 방향으로 가되 한 스텝의 관절 변화량을 제한한다(trust region). 초기 추정이 멀 때
+// Newton 방향으로 가되 한 스텝의 관절 변화량을 제한한다(trust region). initial guess가 멀 때
 // 1차 근사가 과도하게 벗어나 다른 해로 튀는 것을 막아 수렴을 부드럽게 보여준다.
 const MAX_STEP = 0.5;
 
@@ -24,7 +24,7 @@ const fk = (t: [number, number]): Vec2 => {
     return points[points.length - 1];
 };
 
-// 2×2 좌표 Jacobian 을 역행렬로 풀어 Newton 스텝을 계산한다. 특이점 근처면 스텝을 생략한다.
+// 2×2 좌표 Jacobian 을 역행렬로 풀어 Newton 스텝을 계산한다. singularity 근처면 스텝을 생략한다.
 const newtonStep = (t: [number, number], goal: Vec2): [number, number] | null => {
     const f = fk(t);
     const ex = goal.x - f.x, ey = goal.y - f.y;
@@ -102,7 +102,7 @@ const NewtonScene = ({width, height}: SceneProps) => {
                 resolution={res}
                 className="bg-surface border border-border rounded-lg"
             >
-                {/* tip 궤적: 반복마다 목표로 다가가는 경로 */}
+                {/* tip trajectory: 반복마다 목표로 다가가는 경로 */}
                 {trace.length > 1 && (
                     <Line points={tracePx} stroke={colors.muted} strokeWidth={1.5} dash={[4, 4]}/>
                 )}
@@ -141,7 +141,7 @@ const NewtonScene = ({width, height}: SceneProps) => {
 const NewtonRaphsonIK = () => {
     const t = useTr();
     return <CanvasFigure
-        label={t("numerical IK · Newton–Raphson iteration", "수치적 Inverse Kinematics · Newton–Raphson 반복")}
+        label={t("numerical IK · Newton–Raphson iteration", "Numerical Inverse Kinematics · Newton–Raphson 반복")}
         tight
         bodyClassName="w-fit"
         className="w-full"

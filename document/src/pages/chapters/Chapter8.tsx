@@ -16,7 +16,7 @@ const Chapter8 = () => {
                     is captured by the <strong>equations of motion</strong>,
                 </p>}
                 ko={<p>
-                    기구학은 로봇이 <em>어디로</em> 갈 수 있는지 답하고, <strong>dynamics</strong>는 어떤 힘과 토크가
+                    kinematics는 로봇이 <em>어디로</em> 갈 수 있는지 답하고, <strong>dynamics</strong>는 어떤 힘과 토크가
                     로봇을 그곳으로 가게 하는지 답한다. Open Chain에서 관절 토크와 관절 운동 사이의 관계는{" "}
                     <strong>운동 방정식</strong>으로 표현된다.
                 </p>}
@@ -36,7 +36,7 @@ const Chapter8 = () => {
                     여기서 <InlineMath math='M(\theta)'/>는 <InlineMath math='n \times n'/>{" "}
                     <strong>mass matrix</strong>다. 대칭이고 positive definite다. 팔을 접었을 때와 폈을 때의 관성이 다르므로
                     configuration에 따라 값이 바뀐다. <InlineMath math='h(\theta, \dot\theta)'/>는 가속도에 비례하지
-                    않는 항을 모두 모은 것이다. <strong>구심</strong>력과 <strong>Coriolis</strong>력
+                    않는 항을 모두 모은 것이다. <strong>centripetal</strong> force와 <strong>Coriolis</strong> force
                     (<InlineMath math='\dot\theta'/>에 대한 이차항), <strong>중력</strong>, 마찰이 여기에 들어간다. 이
                     방정식을 어느 쪽으로 푸느냐에 따라 두 문제로 나뉜다:
                 </p>}
@@ -79,7 +79,7 @@ const Chapter8 = () => {
                 </p>}
                 ko={<p>
                     이 방정식을 유도하는 표준적인 방법은 두 가지다. <strong>Lagrangian</strong> 정식화는 에너지에서 출발한다.{" "}
-                    <strong>일반화 좌표</strong> <InlineMath math='q'/>를 고르고 (모든 관절이 구동되는 Open Chain에서는
+                    <strong>generalized coordinates</strong> <InlineMath math='q'/>를 고르고 (모든 관절이 구동되는 Open Chain에서는
                     관절 값 <InlineMath math='\theta'/>를 그대로 쓴다), 운동 에너지에서 위치 에너지를 뺀 Lagrangian을 만들어
                     미분한다:
                 </p>}
@@ -93,7 +93,7 @@ const Chapter8 = () => {
                     under gravity <InlineMath math='g'/>:
                 </p>}
                 ko={<p>
-                    1차원 예제로 먼저 확인해 보자. 질량이 <InlineMath math='m'/>인 질점이 수직선 위를 움직인다. 높이는{" "}
+                    1차원 예제는 다음과 같다. 질량이 <InlineMath math='m'/>인 질점이 수직선 위를 움직인다. 높이는{" "}
                     <InlineMath math='x'/>, 중력 가속도는 <InlineMath math='g'/>이고, 힘{" "}
                     <InlineMath math='f'/>가 질점을 위로 민다:
                 </p>}
@@ -114,7 +114,7 @@ f = \\frac{d}{dt}\\frac{\\partial \\mathcal{L}}{\\partial \\dot x} - \\frac{\\pa
                 ko={<p>
                     Newton의 <InlineMath math='f - mg = m\ddot x'/> 그대로다.{" "}
                     <strong>Newton&ndash;Euler</strong> 정식화는 강체의 힘 평형식을 체인을 따라 재귀적으로 적용하며, 관절
-                    수가 늘어도 효율적이다. 먼저 2R 팔을 Lagrangian 방식으로 직접 유도해 보자.
+                    수가 늘어도 효율적이다. 먼저 2R 팔을 Lagrangian 방식으로 유도한다.
                 </p>}
             />
 
@@ -127,8 +127,8 @@ f = \\frac{d}{dt}\\frac{\\partial \\mathcal{L}}{\\partial \\dot x} - \\frac{\\pa
                 </p>}
                 ko={<p>
                     길이 <InlineMath math='L_1, L_2'/>인 링크 끝에 점질량 <InlineMath math='m_1, m_2'/>가 달리고, 중력{" "}
-                    <InlineMath math='g'/>가 <InlineMath math='-\hat y'/> 방향으로 작용하는 평면 2R 팔을 생각하자. 유도는
-                    다섯 단계로 끝난다.
+                    <InlineMath math='g'/>가 <InlineMath math='-\hat y'/> 방향으로 작용하는 평면 2R 팔을
+                    생각한다. 유도는 다섯 단계다.
                 </p>}
             />
             <ol className="list-decimal pl-6 space-y-1">
@@ -149,7 +149,7 @@ f = \\frac{d}{dt}\\frac{\\partial \\mathcal{L}}{\\partial \\dot x} - \\frac{\\pa
                         en={<span>Differentiate in time for the velocities (chain rule through{" "}
                             <InlineMath math='\theta_1(t), \theta_2(t)'/>):</span>}
                         ko={<span>시간으로 미분해 속도를 구한다 (<InlineMath math='\theta_1(t), \theta_2(t)'/>에
-                            연쇄 법칙 적용):</span>}
+                            chain rule 적용):</span>}
                     />
                     <div className="overflow-x-auto">
                         <BlockMath math={`\\begin{gathered} \\dot x_2 = -L_1\\dot\\theta_1\\sin\\theta_1 - L_2(\\dot\\theta_1{+}\\dot\\theta_2)\\sin(\\theta_1{+}\\theta_2), \\\\[6pt] \\dot y_2 = L_1\\dot\\theta_1\\cos\\theta_1 + L_2(\\dot\\theta_1{+}\\dot\\theta_2)\\cos(\\theta_1{+}\\theta_2) \\end{gathered}`}/>
@@ -232,11 +232,11 @@ f = \\frac{d}{dt}\\frac{\\partial \\mathcal{L}}{\\partial \\dot x} - \\frac{\\pa
                     the same reason. So <InlineMath math='\ddot\theta = 0'/> does not mean the masses stop accelerating.
                 </p>}
                 ko={<p>
-                    계산 과정보다 구조를 눈여겨보자. 이 방정식은 <strong><InlineMath math='\ddot\theta'/>에 대해
+                    이 방정식은 <strong><InlineMath math='\ddot\theta'/>에 대해
                     선형</strong>, <strong><InlineMath math='\dot\theta'/>에 대해 이차</strong>,{" "}
                     <strong><InlineMath math='\theta'/>에 대해서는 삼각함수</strong>다.{" "}
-                    <InlineMath math='\dot\theta_i^2'/> 항은 <strong>구심</strong> 항이다. 각 질량이 원 궤도를 돌도록 회전
-                    중심인 관절 쪽으로 당기는 힘에 해당한다. <InlineMath math='\dot\theta_i\dot\theta_j'/> 교차항은{" "}
+                    <InlineMath math='\dot\theta_i^2'/> 항은 <strong>centripetal</strong> 항이다. 각 질량이 원 궤도를 돌도록
+                    회전축인 관절 쪽으로 당기는 힘에 해당한다. <InlineMath math='\dot\theta_i\dot\theta_j'/> 교차항은{" "}
                     <strong>Coriolis</strong> 항이다. 관절 1이 도는 동안 관절 2가 접히면{" "}
                     <InlineMath math='m_2'/>가 관절 1에 가까워져 관절 1에 대한 관성이 줄어든다. 이때{" "}
                     <InlineMath math='\dot\theta_1'/>을 일정하게 유지하려면 관절 1에 제동 토크를 걸어야 한다. 회전하던
@@ -257,11 +257,11 @@ f = \\frac{d}{dt}\\frac{\\partial \\mathcal{L}}{\\partial \\dot x} - \\frac{\\pa
                     <InlineMath math='\ddot\theta_2 \ne 0'/> live.
                 </p>}
                 ko={<p>
-                    비대각 성분{" "}
+                    off-diagonal 성분{" "}
                     <InlineMath math='M_{12} = m_2(L_1 L_2 \cos\theta_2 + L_2^2)'/>는 일반적으로 0이 아니다. 관절들이{" "}
-                    <strong>관성으로 서로 결합</strong>되어 있어서, 관절 1을 가속하면 관절 2에 반작용 토크가 생기고 그
+                    <strong>inertial coupling</strong>으로 연결되어 있어서, 관절 1을 가속하면 관절 2에 반작용 토크가 생기고 그
                     반대도 마찬가지다. 아래 그림은 이 방정식을 실시간으로 적분한다. 프리셋 버튼으로 세 가지 상황을 볼 수
-                    있다. <strong>&#9314; 관절 1만 밀기</strong>를 눌러 보라. 중력을 보상했고{" "}
+                    있다. <strong>&#9314; 관절 1만 밀기</strong>를 실행하면 coupling의 효과를 볼 수 있다. 중력을 보상했고{" "}
                     <InlineMath math='\tau_2 = 0'/>인데도 관절 2가 가속한다. <InlineMath math='M_{12}'/> 때문이며,
                     그림 아래 수치에서 <InlineMath math='\ddot\theta_2 \ne 0'/>을 확인할 수 있다.
                 </p>}
@@ -275,7 +275,7 @@ f = \\frac{d}{dt}\\frac{\\partial \\mathcal{L}}{\\partial \\dot x} - \\frac{\\pa
                     the general form in three steps:
                 </p>}
                 ko={<p>
-                    같은 절차가 임의의 <InlineMath math='n'/>에 통한다. 강체 링크라면 운동 에너지는 항상 이차형식{" "}
+                    같은 절차가 임의의 <InlineMath math='n'/>에 통한다. 강체 링크라면 운동 에너지는 항상 quadratic form{" "}
                     <InlineMath math='\mathcal{K} = \tfrac12\dot\theta^{\mathsf T}M(\theta)\dot\theta'/>이다 (아래
                     Newton&ndash;Euler 절에서 직접 보인다). 여기에 Euler&ndash;Lagrange 방정식을 적용하면 세 단계 만에
                     일반형이 나온다:
@@ -288,7 +288,7 @@ f = \\frac{d}{dt}\\frac{\\partial \\mathcal{L}}{\\partial \\dot x} - \\frac{\\pa
                             The chain rule through <InlineMath math='m_{ij}(\theta(t))'/> produces velocity
                             products:</span>}
                         ko={<span>운동 에너지를 <InlineMath math='\dot\theta_i'/>로, 그다음 시간으로 미분한다.{" "}
-                            <InlineMath math='m_{ij}(\theta(t))'/>에 연쇄 법칙을 쓰면 속도 곱 항이 생긴다:</span>}
+                            <InlineMath math='m_{ij}(\theta(t))'/>에 chain rule을 쓰면 속도 곱 항이 생긴다:</span>}
                     />
                     <div className="overflow-x-auto">
                         <BlockMath math={`\\frac{d}{dt}\\frac{\\partial \\mathcal{L}}{\\partial \\dot\\theta_i}
@@ -316,7 +316,7 @@ f = \\frac{d}{dt}\\frac{\\partial \\mathcal{L}}{\\partial \\dot x} - \\frac{\\pa
                             <InlineMath math='M(\theta)'/>:</span>}
                         ko={<span>두 식을 빼고, 속도 곱의 계수를 <InlineMath math='j \leftrightarrow k'/>에 대해 대칭화한다
                             (합 안에 <InlineMath math='\dot\theta_j\dot\theta_k'/>의 두 순서가 모두 있다). 대칭화된
-                            계수가 <InlineMath math='M(\theta)'/>의 <strong>Christoffel 기호</strong>다:</span>}
+                            계수가 <InlineMath math='M(\theta)'/>의 <strong>Christoffel symbol</strong>이다:</span>}
                     />
                     <div className="overflow-x-auto">
                         <BlockMath math={`\\tau_i = \\sum_j m_{ij}(\\theta)\\ddot\\theta_j
@@ -334,7 +334,7 @@ f = \\frac{d}{dt}\\frac{\\partial \\mathcal{L}}{\\partial \\dot x} - \\frac{\\pa
                     <InlineMath math='g(\theta) = \partial\mathcal{P}/\partial\theta'/>.
                 </p>}
                 ko={<p>
-                    즉 Coriolis/구심 벡터 <InlineMath math='c(\theta, \dot\theta)'/> 전체가 mass matrix의 미분만으로
+                    즉 Coriolis/centripetal 벡터 <InlineMath math='c(\theta, \dot\theta)'/> 전체가 mass matrix의 미분만으로
                     정해지고, 중력 항은 <InlineMath math='g(\theta) = \partial\mathcal{P}/\partial\theta'/>다.
                 </p>}
             />
@@ -349,11 +349,11 @@ f = \\frac{d}{dt}\\frac{\\partial \\mathcal{L}}{\\partial \\dot x} - \\frac{\\pa
                     <InlineMath math='M^{-1}'/> gives an ellipsoid whose principal axes are those eigenvectors.
                 </p>}
                 ko={<p>
-                    Mass matrix의 물리적 의미를 보자. 점질량에서는 <InlineMath math='f = m\ddot x'/>이므로 가속도가 항상 힘과 평행하다. 행렬 <InlineMath math='M(\theta)'/>에서는 그렇지 않다. 유효
-                    질량이 방향마다 달라서 <InlineMath math='\ddot\theta'/>는 일반적으로{" "}
+                    Mass matrix의 물리적 의미는 다음과 같다. 점질량에서는 <InlineMath math='f = m\ddot x'/>이므로 가속도가 항상 힘과 평행하다. 행렬 <InlineMath math='M(\theta)'/>에서는 그렇지 않다. Effective
+                    mass가 방향마다 달라서 <InlineMath math='\ddot\theta'/>는 일반적으로{" "}
                     <InlineMath math='\tau'/>와 평행하지 않다. 둘이 평행한 것은 <InlineMath math='\tau'/>가{" "}
-                    <InlineMath math='M(\theta)'/>의 고유벡터 방향일 때뿐이다. 토크 공간의 단위 공을{" "}
-                    <InlineMath math='M^{-1}'/>로 보내면 이 고유벡터들을 주축으로 하는 타원체가 된다.
+                    <InlineMath math='M(\theta)'/>의 eigenvector 방향일 때뿐이다. 토크 공간의 단위 공을{" "}
+                    <InlineMath math='M^{-1}'/>로 보내면 이 eigenvector들을 principal axis로 하는 ellipsoid가 된다.
                 </p>}
             />
             <T
@@ -364,7 +364,7 @@ f = \\frac{d}{dt}\\frac{\\partial \\mathcal{L}}{\\partial \\dot x} - \\frac{\\pa
                 </p>}
                 ko={<p>
                     이 효과는 <strong>end-effector</strong>에서 가장 쉽게 이해할 수 있다. 운동 에너지는 어떤 좌표로 쓰든
-                    같아야 하므로, <InlineMath math='V = J(\theta)\dot\theta'/>이고 <InlineMath math='J'/>가 가역이면
+                    같아야 하므로, <InlineMath math='V = J(\theta)\dot\theta'/>이고 <InlineMath math='J'/>가 invertible이면
                     다음이 성립한다.
                 </p>}
             />
@@ -375,20 +375,20 @@ f = \\frac{d}{dt}\\frac{\\partial \\mathcal{L}}{\\partial \\dot x} - \\frac{\\pa
             </div>
             <T
                 en={<p>
-                    <InlineMath math='\Lambda(\theta) = J^{-\mathsf T}M(\theta)J^{-1}'/> is the mass you feel when you
-                    grab the end-effector and move it. In the figure below, drag the handle to push the tip with a fixed
-                    1 N in different directions, and read off the acceleration and the felt mass.
-                    Unless <InlineMath math='\Lambda = cI'/> the arm feels lighter one way and heavier another, and
+                    <InlineMath math='\Lambda(\theta) = J^{-\mathsf T}M(\theta)J^{-1}'/> is the apparent
+                    end-effector mass. In the figure below, drag the handle to push the tip with a fixed
+                    1 N in different directions, and read off the acceleration and the apparent mass.
+                    Unless <InlineMath math='\Lambda = cI'/> the apparent mass depends on the direction, and
                     near a straightened (singular) posture the acceleration ellipse collapses toward a line. This
                     configuration-dependent apparent mass is a problem for haptic devices, which is one reason
                     their links are made light.
                 </p>}
                 ko={<p>
-                    <InlineMath math='\Lambda(\theta) = J^{-\mathsf T}M(\theta)J^{-1}'/>는 end-effector를 손으로 잡고 움직일 때
-                    느껴지는 질량이다. 아래 그림에서 핸들을 끌어 끝점을 여러 방향으로 1 N씩 밀어 보고, 가속도와 느껴지는
-                    질량을 비교해 보라. <InlineMath math='\Lambda = cI'/>가 아닌 한 어떤
-                    방향은 가볍고 어떤 방향은 무겁게 느껴진다. 팔을 곧게 편 singular 자세 근처에서는 가속도 타원이
-                    선으로 납작해진다. 이렇게 configuration에 따라 바뀌는 겉보기 질량은 햅틱 장치에서 문제가 되며, 링크를
+                    <InlineMath math='\Lambda(\theta) = J^{-\mathsf T}M(\theta)J^{-1}'/>는 apparent
+                    end-effector mass다. 아래 그림에서 핸들을 끌어 끝점을 여러 방향으로 1 N씩 밀어 보고, 가속도와
+                    apparent mass를 비교할 수 있다. <InlineMath math='\Lambda = cI'/>가 아닌
+                    한 apparent mass는 방향마다 다르다. 팔을 곧게 편 singular 자세 근처에서는 가속도 타원이
+                    선으로 납작해진다. 이렇게 configuration에 따라 바뀌는 apparent mass는 햅틱 장치에서 문제가 되며, 링크를
                     가볍게 만드는 이유 중 하나다.
                 </p>}
             />
@@ -408,9 +408,9 @@ f = \\frac{d}{dt}\\frac{\\partial \\mathcal{L}}{\\partial \\dot x} - \\frac{\\pa
                     Newton&ndash;Euler 정식화는 강체 하나의 dynamics에서 출발하므로 그것부터 유도한다. 강체를 서로 단단히
                     붙은 점질량 <InlineMath math='m_i'/>들의 모임으로 모델링하고, body frame{" "}
                     <InlineMath math='\{b\}'/>에서 본 위치를 <InlineMath math='r_i'/>라 한다.{" "}
-                    <InlineMath math='\{b\}'/>의 원점은 <strong>질량중심</strong>, 즉{" "}
+                    <InlineMath math='\{b\}'/>의 원점은 <strong>center of mass</strong>, 즉{" "}
                     <InlineMath math='\sum_i m_i r_i = 0'/>이 되는 유일한 점에 둔다. 강체가 body twist{" "}
-                    <InlineMath math='\mathcal{V}_b = (\omega_b, v_b)'/>로 움직인다고 하자.
+                    <InlineMath math='\mathcal{V}_b = (\omega_b, v_b)'/>로 움직인다고 한다.
                 </p>}
             />
             <ol className="list-decimal pl-6 space-y-1">
@@ -429,7 +429,7 @@ f = \\frac{d}{dt}\\frac{\\partial \\mathcal{L}}{\\partial \\dot x} - \\frac{\\pa
                         en={<span>Total force: sum <InlineMath math='f_i = m_i\ddot p_i'/>. Every term containing{" "}
                             <InlineMath math='\sum_i m_i r_i'/> vanishes by the center-of-mass choice, leaving only:</span>}
                         ko={<span>총 힘: <InlineMath math='f_i = m_i\ddot p_i'/>를 모두 더한다. 원점이
-                            질량중심이므로 <InlineMath math='\sum_i m_i r_i'/>가 든 항은 전부 사라지고 다음만
+                            center of mass이므로 <InlineMath math='\sum_i m_i r_i'/>가 든 항은 전부 사라지고 다음만
                             남는다:</span>}
                     />
                     <BlockMath math={`f_b = m(\\dot v_b + [\\omega_b]v_b)`}/>
@@ -449,7 +449,7 @@ f = \\frac{d}{dt}\\frac{\\partial \\mathcal{L}}{\\partial \\dot x} - \\frac{\\pa
                             <InlineMath math='\mathcal{I}_b = -\sum_i m_i [r_i]^2'/>:</span>}
                         ko={<span>총 모멘트: <InlineMath math='r_i \times f_i'/>를 모두 더한다.{" "}
                             <InlineMath math='\sum m_i r_i'/> 항은 이번에도 사라지고, 남는 합이{" "}
-                            <strong>회전 관성 행렬</strong>{" "}
+                            <strong>rotational inertia matrix</strong>{" "}
                             <InlineMath math='\mathcal{I}_b = -\sum_i m_i [r_i]^2'/>을 정의한다:</span>}
                     />
                     <BlockMath math={`m_b = \\mathcal{I}_b\\dot\\omega_b + [\\omega_b]\\mathcal{I}_b\\omega_b`}/>
@@ -480,14 +480,14 @@ f = \\frac{d}{dt}\\frac{\\partial \\mathcal{L}}{\\partial \\dot x} - \\frac{\\pa
                 ko={<p>
                     <InlineMath math='\mathcal{I}_b'/>는 대칭 positive definite이고 회전 운동 에너지는{" "}
                     <InlineMath math='\tfrac12\omega_b^{\mathsf T}\mathcal{I}_b\omega_b'/>이다.{" "}
-                    <InlineMath math='M(\theta)'/>와 달리 상수다. 고유벡터가 <strong>주축</strong>, 고유값이 주 관성
-                    모멘트이고, <InlineMath math='\{b\}'/>를 주축에 맞추면{" "}
+                    <InlineMath math='M(\theta)'/>와 달리 상수다. eigenvector가 <strong>principal axis</strong>, eigenvalue가 principal
+                    moment of inertia이고, <InlineMath math='\{b\}'/>를 principal axis에 맞추면{" "}
                     <InlineMath math='\mathcal{I}_b'/>가 대각행렬이 된다. 다른 frame에서의 값은 두 변환 규칙으로 구한다. 회전된
                     frame <InlineMath math='\{c\}'/>에서는{" "}
                     <InlineMath math='\mathcal{I}_c = R_{bc}^{\mathsf T}\mathcal{I}_b R_{bc}'/> (운동 에너지가 frame과
-                    무관하므로), 점 <InlineMath math='q'/>로 옮긴 frame에서는 <strong>Steiner 정리</strong>{" "}
+                    무관하므로), 점 <InlineMath math='q'/>로 옮긴 frame에서는 <strong>Steiner's theorem</strong>{" "}
                     <InlineMath math='\mathcal{I}_q = \mathcal{I}_b + m(q^{\mathsf T}q I - qq^{\mathsf T})'/>이다.
-                    Steiner 정리를 한 축에 대해 스칼라로 쓴 것이 익숙한 평행축 정리{" "}
+                    Steiner's theorem을 한 축에 대해 스칼라로 쓴 것이 익숙한 parallel-axis theorem{" "}
                     <InlineMath math='I_d = I_{\mathrm{cm}} + md^2'/>다.
                 </p>}
             />
@@ -536,7 +536,7 @@ f = \\frac{d}{dt}\\frac{\\partial \\mathcal{L}}{\\partial \\dot x} - \\frac{\\pa
                 ko={<p>
                     이 형태는 frame을 바꿔도 유지된다. 운동 에너지가 frame과 무관하므로{" "}
                     <InlineMath math='\mathcal{G}_a = [\mathrm{Ad}_{T_{ba}}]^{\mathsf T}\mathcal{G}_b[\mathrm{Ad}_{T_{ba}}]'/>{" "}
-                    (Steiner 정리의 일반화)이고, 아래첨자 <InlineMath math='b'/>를 <InlineMath math='a'/>로 바꾼 같은
+                    (Steiner's theorem의 일반화)이고, 아래첨자 <InlineMath math='b'/>를 <InlineMath math='a'/>로 바꾼 같은
                     방정식이 성립한다.
                 </p>}
             />
@@ -558,9 +558,9 @@ f = \\frac{d}{dt}\\frac{\\partial \\mathcal{L}}{\\partial \\dot x} - \\frac{\\pa
                     2R 팔에서처럼 <InlineMath math='M(\theta)'/>와 <InlineMath math='h(\theta,\dot\theta)'/>를 기호식으로
                     유도하는 방법은 관절이 6~7개인 팔에서는 현실적이지 않다. <strong>Newton&ndash;Euler</strong>{" "}
                     알고리즘은 기호식 없이 재귀 계산을 두 번 돌려 <InlineMath math='O(n)'/> 시간에 inverse dynamics를
-                    구한다. 기호는 모두 링크 <InlineMath math='i'/>의 질량중심에 놓인 링크 frame{" "}
+                    구한다. 기호는 모두 링크 <InlineMath math='i'/>의 center of mass에 놓인 링크 frame{" "}
                     <InlineMath math='\{i\}'/> 기준으로 정의한다. <InlineMath math='\mathcal{A}_i'/>는 관절{" "}
-                    <InlineMath math='i'/>의 screw 축, <InlineMath math='\mathcal{V}_i'/>는 링크 twist,{" "}
+                    <InlineMath math='i'/>의 screw axis, <InlineMath math='\mathcal{V}_i'/>는 링크 twist,{" "}
                     <InlineMath math='\mathcal{G}_i'/>는 spatial inertia,{" "}
                     <InlineMath math='\mathcal{F}_i'/>는 관절 <InlineMath math='i'/>를 통해 링크{" "}
                     <InlineMath math='i'/>로 전달되는 wrench다.
@@ -572,7 +572,7 @@ f = \\frac{d}{dt}\\frac{\\partial \\mathcal{L}}{\\partial \\dot x} - \\frac{\\pa
                         en={<span><strong>Twist recursion (base &rarr; tip)</strong>: link <InlineMath math='i'/>{" "}
                             inherits its parent's twist, re-expressed in <InlineMath math='\{i\}'/>, plus its own
                             joint's contribution:</span>}
-                        ko={<span><strong>Twist 재귀 (베이스 &rarr; 끝단)</strong>: 링크 <InlineMath math='i'/>의 twist는
+                        ko={<span><strong>Twist 재귀 (base &rarr; tip)</strong>: 링크 <InlineMath math='i'/>의 twist는
                             부모 링크의 twist를 <InlineMath math='\{i\}'/>에서 다시 표현하고 자기 관절의 기여를 더한 것이다:</span>}
                     />
                     <BlockMath math={`\\mathcal{V}_i = [\\mathrm{Ad}_{T_{i,i-1}}]\\mathcal{V}_{i-1} + \\mathcal{A}_i\\dot\\theta_i`}/>
@@ -598,7 +598,7 @@ f = \\frac{d}{dt}\\frac{\\partial \\mathcal{L}}{\\partial \\dot x} - \\frac{\\pa
                             <InlineMath math='i'/> minus what link <InlineMath math='i'/> passes on to link{" "}
                             <InlineMath math='i{+}1'/>. Solve for the one unknown{" "}
                             <InlineMath math='\mathcal{F}_i'/>:</span>}
-                        ko={<span><strong>Wrench 재귀 (끝단 &rarr; 베이스)</strong>: 링크{" "}
+                        ko={<span><strong>Wrench 재귀 (tip &rarr; base)</strong>: 링크{" "}
                             <InlineMath math='i'/>에 필요한 총 wrench는 단일 강체 방정식으로 구한다. 이 값은 관절{" "}
                             <InlineMath math='i'/>가 공급하는 wrench에서 링크 <InlineMath math='i{+}1'/>로 넘겨주는
                             wrench를 뺀 것과 같다. 미지수 <InlineMath math='\mathcal{F}_i'/>에 대해 풀면:</span>}
@@ -613,8 +613,8 @@ f = \\frac{d}{dt}\\frac{\\partial \\mathcal{L}}{\\partial \\dot x} - \\frac{\\pa
                         en={<span><strong>Project onto the joint</strong>: the joint structure passively supports five of the
                             six wrench components; the actuator supplies only the component along the screw
                             axis:</span>}
-                        ko={<span><strong>관절 축으로 투영</strong>: wrench의 여섯 성분 중 다섯은 관절 구조가 받쳐 주고,
-                            구동기는 screw 축 방향 성분만 공급하면 된다:</span>}
+                        ko={<span><strong>관절 축으로 projection</strong>: wrench의 여섯 성분 중 다섯은 관절 구조가 받쳐 주고,
+                            actuator는 screw axis 방향 성분만 공급하면 된다:</span>}
                     />
                     <BlockMath math={`\\tau_i = \\mathcal{F}_i^{\\mathsf T}\\mathcal{A}_i`}/>
                 </li>
@@ -629,11 +629,11 @@ f = \\frac{d}{dt}\\frac{\\partial \\mathcal{L}}{\\partial \\dot x} - \\frac{\\pa
                     both passes with numbers for a planar 3R arm:
                 </p>}
                 ko={<p>
-                    중력은 초기값으로 넣는다. 중력 가속도 벡터를 <InlineMath math='g'/>라 할 때 베이스 가속도를{" "}
-                    <InlineMath math='\dot{\mathcal{V}}_0 = (0, -g)'/>로 둔다. 베이스가 위로 가속한다고 보는 셈이며,
-                    이렇게 하면 모든 링크의 무게가 자동으로 반영된다. 역방향 계산은 end-effector wrench{" "}
+                    중력은 초기값으로 넣는다. 중력 가속도 벡터를 <InlineMath math='g'/>라 할 때 base 가속도를{" "}
+                    <InlineMath math='\dot{\mathcal{V}}_0 = (0, -g)'/>로 둔다. base가 위로 가속한다고 보는 셈이며,
+                    이렇게 하면 모든 링크의 무게가 자동으로 반영된다. backward iteration은 end-effector wrench{" "}
                     <InlineMath math='\mathcal{F}_{n+1} = \mathcal{F}_{\mathrm{tip}}'/>에서 시작한다. 아래 그림은 평면
-                    3R 팔에서 두 방향의 계산을 실제 수치로 보여준다:
+                    3R 팔에서 forward iteration과 backward iteration을 실제 수치로 보여준다:
                 </p>}
             />
             <NewtonEulerPasses/>
@@ -646,7 +646,7 @@ f = \\frac{d}{dt}\\frac{\\partial \\mathcal{L}}{\\partial \\dot x} - \\frac{\\pa
                     <InlineMath math='n'/> columns). Summing the link kinetic energies:
                 </p>}
                 ko={<p>
-                    Lagrangian 절에서 미뤄 둔 운동 에너지의 이차형식도 이 재귀로 증명할 수 있다. 각 링크의 twist는 관절
+                    Lagrangian 절에서 미뤄 둔 운동 에너지의 quadratic form도 이 재귀로 증명할 수 있다. 각 링크의 twist는 관절
                     속도의 선형 함수 <InlineMath math='\mathcal{V}_i = J_{ib}(\theta)\dot\theta'/>다. 여기서{" "}
                     <InlineMath math='J_{ib}'/>는 링크 <InlineMath math='i'/>까지의 부분 체인에 대한 body Jacobian이며,
                     나머지 열을 0으로 채워 <InlineMath math='n'/>열로 맞춘 것이다. 링크의 운동 에너지를 모두 더하면:
@@ -670,7 +670,7 @@ M(\\theta) = \\sum_{i=1}^{n}J_{ib}^{\\mathsf T}(\\theta)\\,\\mathcal{G}_i\\,J_{i
                 </p>}
                 ko={<p>
                     따라서 운동 에너지는 <InlineMath math='\tfrac12\dot\theta^{\mathsf T}M\dot\theta'/>이고,{" "}
-                    <InlineMath math='M(\theta)'/>는 각 링크의 spatial inertia를 Jacobian으로 관절 공간에 옮겨 더한
+                    <InlineMath math='M(\theta)'/>는 각 링크의 spatial inertia를 Jacobian으로 joint space에 옮겨 더한
                     것이다. 재귀식 전체를 블록 행렬로 쌓으면{" "}
                     <InlineMath math='M(\theta)'/>, <InlineMath math='c(\theta,\dot\theta)'/>,{" "}
                     <InlineMath math='g(\theta)'/>의 closed form도 얻는다. 실제 계산에는 재귀 알고리즘을 쓰지만,
@@ -714,8 +714,8 @@ M(\\theta) = \\sum_{i=1}^{n}J_{ib}^{\\mathsf T}(\\theta)\\,\\mathcal{G}_i\\,J_{i
                     <InlineMath math='(\theta, \dot\theta)'/>를 한 시간 스텝만큼 적분하고 이를 반복한다. 적분기로는 explicit
                     Euler, semi-implicit Euler, Runge&ndash;Kutta 등을 쓴다. 위의 실시간 시뮬레이션도 같은 루프를 돌리며,
                     2R 팔의 closed form 식과 semi-implicit Euler를 쓴다. <InlineMath math='\tau = 0'/>이고 중력이 켜져
-                    있으면 이 2R 팔은 <strong>이중 진자</strong>다. 이론상 에너지는 보존되지만{" "}
-                    <strong>카오스적</strong>이어서, 거의 같은 두 초기 상태도 몇 번 흔들리고 나면 전혀 다른 trajectory로
+                    있으면 이 2R 팔은 <strong>double pendulum</strong>이다. 이론상 에너지는 보존되지만{" "}
+                    <strong>chaotic</strong>이어서, 거의 같은 두 초기 상태도 몇 번 흔들리고 나면 전혀 다른 trajectory로
                     갈라진다.
                 </p>}
             />
@@ -726,7 +726,7 @@ M(\\theta) = \\sum_{i=1}^{n}J_{ib}^{\\mathsf T}(\\theta)\\,\\mathcal{G}_i\\,J_{i
                     the torques you add on top. Two notes about the numerics:
                 </p>}
                 ko={<p>
-                    매 스텝에서 <InlineMath math='\tau = g(\theta)'/>로 두는 것이 <strong>중력 보상</strong>이다. 가한
+                    매 스텝에서 <InlineMath math='\tau = g(\theta)'/>로 두는 것이 <strong>gravity compensation</strong>이다. 가한
                     토크가 중력 항을 상쇄하므로 팔은 무중력 상태처럼 뜨고, 추가로 가한 토크에만 반응한다. 수치 계산에서
                     유의할 점은 두 가지다:
                 </p>}
@@ -747,12 +747,12 @@ M(\\theta) = \\sum_{i=1}^{n}J_{ib}^{\\mathsf T}(\\theta)\\,\\mathcal{G}_i\\,J_{i
                 </ul>}
                 ko={<ul className="list-disc pl-6 space-y-1">
                     <li>
-                        <strong>에너지 드리프트</strong>: 단순 Euler 적분에서는 에너지가 서서히 늘거나 줄어, 이상적인 이중
-                        진자인데도 흔들림이 눈에 띄게 커지거나 작아진다. 스텝을 줄이거나 symplectic / RK4 적분기를 쓰면
-                        에너지가 훨씬 잘 유지된다. 그림에 표시된 <InlineMath math='E'/>가 얼마나 일정한지 확인해 보라.
+                        <strong>Energy drift</strong>: 단순 Euler 적분에서는 에너지가 서서히 늘거나 줄어, 이상적인 double
+                        pendulum인데도 흔들림이 눈에 띄게 커지거나 작아진다. 스텝을 줄이거나 symplectic / RK4 적분기를 쓰면
+                        에너지가 훨씬 잘 유지된다. 그림에 표시된 <InlineMath math='E'/>가 얼마나 일정한지로 이를 확인할 수 있다.
                     </li>
                     <li>
-                        <strong>프레임률 독립성</strong>: 물리 계산은 화면 프레임률과 무관하게 고정된 작은 시간 간격으로
+                        <strong>Frame-rate independence</strong>: 물리 계산은 화면 frame rate와 무관하게 고정된 작은 시간 간격으로
                         적분한다. 그래서 브라우저가 30 fps로 그리든 120 fps로 그리든 운동은 똑같이 보인다.
                     </li>
                 </ul>}
@@ -767,7 +767,7 @@ M(\\theta) = \\sum_{i=1}^{n}J_{ib}^{\\mathsf T}(\\theta)\\,\\mathcal{G}_i\\,J_{i
                 </p>}
                 ko={<p>
                     관절보다 <strong>end-effector</strong> 좌표로 dynamics를 쓰는 편이 자연스러울 때가 있다. 6관절 팔에서{" "}
-                    <InlineMath math='J(\theta)'/>가 가역이면, 관절 공간의 방정식을 세 단계로 task space 방정식으로 바꿀
+                    <InlineMath math='J(\theta)'/>가 invertible이면, joint space의 방정식을 세 단계로 task space 방정식으로 바꿀
                     수 있다:
                 </p>}
             />
@@ -803,17 +803,17 @@ M(\\theta) = \\sum_{i=1}^{n}J_{ib}^{\\mathsf T}(\\theta)\\,\\mathcal{G}_i\\,J_{i
                     <T
                         en={<span>The result <InlineMath math='\mathcal{F} = \Lambda(\theta)\dot{\mathcal{V}} + \eta(\theta,\mathcal{V})'/>{" "}
                             is the equation of motion of the end-effector itself, with the same{" "}
-                            <InlineMath math='\Lambda'/> we met above as the felt end-effector mass. Both{" "}
+                            <InlineMath math='\Lambda'/> is the apparent end-effector mass introduced above. Both{" "}
                             <InlineMath math='\Lambda'/> and <InlineMath math='\eta'/> still depend on{" "}
-                            <InlineMath math='\theta'/>, not just on the end-effector pose, so the felt mass differs
+                            <InlineMath math='\theta'/>, not just on the end-effector pose, so the apparent mass differs
                             between IK branches.</span>}
                         ko={<span>결과{" "}
                             <InlineMath math='\mathcal{F} = \Lambda(\theta)\dot{\mathcal{V}} + \eta(\theta,\mathcal{V})'/>는
                             end-effector 자체의 운동 방정식이고, <InlineMath math='\Lambda'/>는 앞에서 본,
-                            end-effector에서 느껴지는 질량이다. <InlineMath math='\Lambda'/>와{" "}
+                            apparent end-effector mass다. <InlineMath math='\Lambda'/>와{" "}
                             <InlineMath math='\eta'/>는 end-effector pose만으로 정해지지 않고 여전히{" "}
-                            <InlineMath math='\theta'/>에 의존한다. 같은 pose라도 IK 해가 다르면 느껴지는 질량이
-                            다르다.</span>}
+                            <InlineMath math='\theta'/>에 의존한다. 같은 pose라도 IK 해가 다르면
+                            apparent mass가 다르다.</span>}
                     />
                 </li>
             </ol>
@@ -824,9 +824,9 @@ M(\\theta) = \\sum_{i=1}^{n}J_{ib}^{\\mathsf T}(\\theta)\\,\\mathcal{G}_i\\,J_{i
                     whose constraint forces do no work. The derivation has three steps:
                 </p>}
                 ko={<p>
-                    이제 로봇이 <strong>구속</strong>되어 있다고 하자. 펜으로 종이에 쓰거나 문 손잡이를 잡고 있는
-                    경우다. 이를 <InlineMath math='k'/>개의 Pfaffian 제약{" "}
-                    <InlineMath math='A(\theta)\dot\theta = 0'/>으로 모델링하고, 구속력은 일을 하지 않는다고 가정한다.
+                    로봇이 <strong>constraint</strong>를 받는 경우도 있다. 펜으로 종이에 쓰거나 문 손잡이를 잡고
+                    있는 경우가 그 예다. 이를 <InlineMath math='k'/>개의 Pfaffian constraint{" "}
+                    <InlineMath math='A(\theta)\dot\theta = 0'/>으로 모델링하고, constraint force는 일을 하지 않는다고 가정한다.
                     유도는 세 단계다:
                 </p>}
             />
@@ -839,7 +839,7 @@ M(\\theta) = \\sum_{i=1}^{n}J_{ib}^{\\mathsf T}(\\theta)\\,\\mathcal{G}_i\\,J_{i
                             <InlineMath math='A^{\mathsf T}'/>:{" "}
                             <InlineMath math='\tau_{\mathrm{con}} = A^{\mathsf T}(\theta)\lambda'/>. The equations of
                             motion gain that term:</span>}
-                        ko={<span>일을 하지 않는 구속력은 허용되는 모든 <InlineMath math='\dot\theta'/>에 대해{" "}
+                        ko={<span>일을 하지 않는 constraint force는 허용되는 모든 <InlineMath math='\dot\theta'/>에 대해{" "}
                             <InlineMath math='\tau_{\mathrm{con}}^{\mathsf T}\dot\theta = 0'/>이어야 하므로{" "}
                             <InlineMath math='A^{\mathsf T}'/>의 column space에 속한다. 즉{" "}
                             <InlineMath math='\tau_{\mathrm{con}} = A^{\mathsf T}(\theta)\lambda'/>이고, 운동
@@ -881,7 +881,7 @@ P = I - A^{\\mathsf T}(AM^{-1}A^{\\mathsf T})^{-1}AM^{-1}`}/>
                 ko={<p>
                     Rank <InlineMath math='(n-k)'/>인 projection <InlineMath math='P(\theta)'/>는 로봇에 일을 하는
                     토크 성분만 남기고, 제약을 미는 데만 쓰이는 성분을 버린다. 로봇에는{" "}
-                    <InlineMath math='n-k'/>개의 운동 자유도와 <InlineMath math='k'/>개의 힘 자유도가 남는다. 운동을
+                    <InlineMath math='n-k'/>개의 motion freedom과 <InlineMath math='k'/>개의 wrench freedom이 남는다. 운동을
                     바꾸지 않으면서 임의의 <InlineMath math='A^{\mathsf T}\lambda'/>를 더할 수 있다. 펜을 더 세게 누르는
                     경우가 그렇다. Hybrid motion&ndash;force control은 이 성질을 이용한다.
                 </p>}
@@ -897,10 +897,10 @@ P = I - A^{\\mathsf T}(AM^{-1}A^{\\mathsf T})^{-1}AM^{-1}`}/>
                     losses gives its voltage equation in two steps:
                 </p>}
                 ko={<p>
-                    지금까지 "구동기"는 명령한 <InlineMath math='\tau'/>를 그대로 내는 이상적인 장치로 다뤘다. 실제
+                    지금까지 "actuator"는 명령한 <InlineMath math='\tau'/>를 그대로 내는 이상적인 장치로 다뤘다. 실제
                     관절은 대개 <strong>기어 달린 DC 모터</strong>로 구동되며, 제어기가 다루는 dynamics도 그 특성에 따라
                     달라진다. DC
-                    모터는 전류에 비례하는 토크 <InlineMath math='\tau = k_t I'/>를 낸다. 입력되는 전기 일률은 기계 일률과
+                    모터는 전류에 비례하는 토크 <InlineMath math='\tau = k_t I'/>를 낸다. 입력되는 electrical power는 mechanical power와
                     손실의 합과 같다. 여기서 전압 방정식이 두 단계로 나온다:
                 </p>}
             />
@@ -910,9 +910,9 @@ P = I - A^{\\mathsf T}(AM^{-1}A^{\\mathsf T})^{-1}AM^{-1}`}/>
                         en={<span>Power balance: input <InlineMath math='IV'/> equals mechanical power{" "}
                             <InlineMath math='\tau w = k_t I w'/>, heating <InlineMath math='I^2R'/>, and inductive
                             storage:</span>}
-                        ko={<span>일률의 균형을 쓴다. 입력 <InlineMath math='IV'/>가 기계 일률{" "}
-                            <InlineMath math='\tau w = k_t I w'/>, 발열 <InlineMath math='I^2R'/>, 인덕턴스에 저장되는
-                            일률로 나뉜다:</span>}
+                        ko={<span>power의 균형을 쓴다. 입력 <InlineMath math='IV'/>가 mechanical power{" "}
+                            <InlineMath math='\tau w = k_t I w'/>, 발열 <InlineMath math='I^2R'/>, inductance에 저장되는
+                            power로 나뉜다:</span>}
                     />
                     <BlockMath math={`IV = k_t I w + I^2 R + LI\\frac{dI}{dt}`}/>
                 </li>
@@ -921,7 +921,7 @@ P = I - A^{\\mathsf T}(AM^{-1}A^{\\mathsf T})^{-1}AM^{-1}`}/>
                         en={<span>Divide by <InlineMath math='I'/>, and drop the inductance term (zero at constant
                             current). The <InlineMath math='k_t w'/> term is the <strong>back-emf</strong>, the voltage
                             the spinning motor generates against the supply:</span>}
-                        ko={<span><InlineMath math='I'/>로 나누고 인덕턴스 항을 버린다 (전류가 일정하면 0이다).{" "}
+                        ko={<span><InlineMath math='I'/>로 나누고 inductance 항을 버린다 (전류가 일정하면 0이다).{" "}
                             <InlineMath math='k_t w'/> 항은 <strong>back-emf</strong>로, 회전하는 모터가 입력 전압과
                             반대 방향으로 만드는 전압이다:</span>}
                     />
@@ -943,8 +943,8 @@ w = \\frac{V}{k_t} - \\frac{R}{k_t^2}\\,\\tau`}/>
                     <InlineMath math='w_0 = V_{\max}/k_t'/>에서 stall 토크{" "}
                     <InlineMath math='\tau_{\mathrm{stall}} = k_t V_{\max}/R'/>까지 내려가는 직선{" "}
                     <strong>speed&ndash;torque 선</strong>이고, 사용 가능한 영역은 전류 한계와 열 한계로 더 좁아진다. 모터
-                    토크는 로봇 관절에 쓰기에는 대개 너무 작다. 그래서 기어비 <InlineMath math='G'/>의{" "}
-                    <strong>기어헤드</strong>를 달아 속도를 줄이고 토크를 키운다:
+                    토크는 로봇 관절에 쓰기에는 대개 너무 작다. 그래서 gear ratio <InlineMath math='G'/>의{" "}
+                    <strong>gearhead</strong>를 달아 속도를 줄이고 토크를 키운다:
                 </p>}
             />
             <BlockMath math={`w_{\\mathrm{gear}} = \\frac{w_{\\mathrm{motor}}}{G}, \\qquad
@@ -982,12 +982,12 @@ w = \\frac{V}{k_t} - \\frac{R}{k_t^2}\\,\\tau`}/>
                     <strong>apparent (reflected) inertia</strong>는 <InlineMath math='G'/>가 흔히 쓰는 값인 100 이상이면 링크
                     전체의 관성과 비슷하거나 더 커질 수 있다. 장점도 있다.{" "}
                     <InlineMath math='G^2 I_{\mathrm{rotor}}'/>가 지배적인 관절에서는{" "}
-                    <InlineMath math='M(\theta)'/>의 configuration 의존성과 관절 간 결합의 영향이 작아 제어가 단순해진다.
-                    대신 속도, 효율, back-drivability가 나빠진다. 최적 기어비도 존재한다. 최대 관절 가속도{" "}
+                    <InlineMath math='M(\theta)'/>의 configuration 의존성과 관절 간 coupling의 영향이 작아 제어가 단순해진다.
+                    대신 속도, 효율, back-drivability가 나빠진다. 최적 gear ratio도 존재한다. 최대 관절 가속도{" "}
                     <InlineMath math='\alpha(G) = G\tau_{\max}/(I_{\mathrm{link}} + G^2 I_{\mathrm{rotor}})'/>는
-                    분자가 <InlineMath math='G'/>에 선형, 분모가 이차로 커진다. 그래서 inertia matching 기어비{" "}
+                    분자가 <InlineMath math='G'/>에 선형, 분모가 이차로 커진다. 그래서 inertia matching gear ratio{" "}
                     <InlineMath math='G^* = \sqrt{I_{\mathrm{link}}/I_{\mathrm{rotor}}}'/>에서 최대가 된다. 아래에서{" "}
-                    <InlineMath math='G'/>를 바꾸며 작동 영역, 반영된 관성, 최대 가속도가 어떻게 변하는지 보라:
+                    <InlineMath math='G'/>를 바꾸며 작동 영역, apparent inertia, 최대 가속도가 어떻게 변하는지 볼 수 있다:
                 </p>}
             />
             <GearedMotor/>
@@ -1009,10 +1009,10 @@ w = \\frac{V}{k_t} - \\frac{R}{k_t^2}\\,\\tau`}/>
                     남은 세부 사항을 정리한다. Rotor의 관성은 stator와 다른 링크에 속한다. 기어가 있으면 빠르게 도는 rotor의
                     twist까지 계산하도록 Newton&ndash;Euler 재귀를 확장할 수 있다. 기어와 베어링의 <strong>마찰</strong>은
                     강체 모델에 없는 토크 항을 만든다. 속도와 무관한 Coulomb 항, <InlineMath math='\dot\theta'/>에
-                    비례하는 점성 항이 있고, 정지 마찰은 운동 마찰보다 크며, 하중과 온도에 따라서도 달라진다. 기어비가 큰
-                    관절은 토크의 상당 부분을 마찰로 잃기도 한다. 관절과 링크의 <strong>유연성</strong>은 강체 모델에
-                    없는 진동 모드를 더한다. 끝으로, dynamics 알고리즘이 링크마다 필요로 하는 값은 질량, 질량중심 frame,
-                    대칭 회전 관성 행렬의 여섯 성분이다. 이 값들은 URDF의 <InlineMath math='\texttt{inertial}'/> 요소에
+                    비례하는 viscous 항이 있고, static friction은 kinetic friction보다 크며, 하중과 온도에 따라서도 달라진다. gear ratio가 큰
+                    관절은 토크의 상당 부분을 마찰로 잃기도 한다. 관절과 링크의 <strong>flexibility</strong>는 강체 모델에
+                    없는 vibration mode를 더한다. 끝으로, dynamics 알고리즘이 링크마다 필요로 하는 값은 질량, center of mass frame,
+                    대칭 rotational inertia matrix의 여섯 성분이다. 이 값들은 URDF의 <InlineMath math='\texttt{inertial}'/> 요소에
                     들어 있다. 관절의 origin과 axis는 4장 kinematics에서 이미 사용했다.
                 </p>}
             />

@@ -7,7 +7,7 @@ import Label3D from "../../3d/Label3D";
 import {useTr} from "../../../libs/i18n";
 
 // R·Rsb vs Rsb·R — 같은 R = Rot(축, θ) 인데 곱하는 순서에 따라 회전축의 의미가 달라진다.
-// 왼쪽은 고정 프레임의 수직축(ω̂ in {s}) 둘레로, 오른쪽은 물체 프레임의 같은 수치 축(ω̂ in {b})
+// 왼쪽은 fixed frame의 수직축(ω̂ in {s}) 둘레로, 오른쪽은 body frame의 같은 수치 축(ω̂ in {b})
 // 둘레로 돈다. 씬 그래프의 부모∘자식 합성이 곧 행렬 곱이라 수학과 그림이 1:1 로 대응한다.
 const OFFSET = 5.2;
 // 초기 자세 Rsb: 단일 axis-angle 이라 합성 순서 모호성이 없다.
@@ -53,7 +53,7 @@ const FixedVsBodyScene = ({canvasClassName}: SceneProps) => {
                 initialView={{radius: 26, at: {x: 0, y: 13, z: 20}, to: {x: 0, y: 2, z: 0}}}
                 ground={{opacity: 0.5}}
             >
-                {/* 고정 프레임 회전: R·Rsb — 회전축은 {s} 의 수직축 (θ 가 변해도 축은 세워져 있다) */}
+                {/* fixed frame 회전: R·Rsb — 회전축은 {s} 의 수직축 (θ 가 변해도 축은 세워져 있다) */}
                 <transformNode name="fixed-offset" position={new Vector3(-OFFSET, 0, 0)}>
                     <AxisRod name="fixed-axis"/>
                     <transformNode name="fixed-rot"
@@ -69,7 +69,7 @@ const FixedVsBodyScene = ({canvasClassName}: SceneProps) => {
                 <Label3D text={t("axis in {s}", "{s}의 축")} color="#f2a63a"
                          position={new Vector3(-OFFSET, 7.2, 0)} size={1.4}/>
 
-                {/* 물체 프레임 회전: Rsb·R — 회전축은 {b} 의 같은 수치 축 (Rsb 로 기울어져 있다) */}
+                {/* body frame 회전: Rsb·R — 회전축은 {b} 의 같은 수치 축 (Rsb 로 기울어져 있다) */}
                 <transformNode name="body-offset" position={new Vector3(OFFSET, 0, 0)}>
                     <transformNode name="body-base"
                                    onCreated={(n: TransformNode) => { n.rotationQuaternion = Q_SB.clone(); }}>
@@ -112,7 +112,7 @@ const FixedVsBodyRotation = () => {
     return <CanvasFigure
         label={t(
             "pre-multiply R·Rsb rotates about the fixed-frame axis; post-multiply Rsb·R about the body-frame axis",
-            "앞에 곱한 R·Rsb는 고정 프레임 축, 뒤에 곱한 Rsb·R은 물체 프레임 축 둘레로 돈다",
+            "앞에 곱한 R·Rsb는 fixed frame 축, 뒤에 곱한 Rsb·R은 body frame 축 둘레로 돈다",
         )}
         className="w-full sm:w-4/5 mx-auto"
         bodyClassName="w-[min(100%,104vh)]"

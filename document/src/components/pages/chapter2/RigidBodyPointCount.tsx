@@ -7,17 +7,17 @@ import {globalToMap, mapToGlobal} from "../../../libs/konvaUtils";
 import {circleCircleIntersect, Vec2} from "../../../libs/planarArm";
 import {useCanvasColors} from "../../../libs/useTheme";
 
-// 책 그림 2.2 의 자유도 셈을 그대로 조작하게 한다: 동전 위 세 점 A,B,C 중
+// 책 그림 2.2 의 DoF 셈을 그대로 조작하게 한다: 동전 위 세 점 A,B,C 중
 // A 는 자유(+2), B 는 원 위(+1), C 는 두 원의 교점(+0, heads/tails 두 갈래) —
-// 강체 거리 제약이 6개의 겉보기 자유도를 3개로 줄이는 과정을 손으로 확인한다.
+// 강체 거리 제약이 6개의 겉보기 DoF를 3개로 줄이는 과정을 손으로 확인한다.
 const COIN_R = 1.7;
-// 동전 좌표계에서의 세 점 (heads 기준). 비대칭으로 두어 heads/tails 가 뒤집힘을 드러낸다.
+// 동전 frame에서의 세 점 (heads 기준). 비대칭으로 두어 heads/tails 가 뒤집힘을 드러낸다.
 const A0: Vec2 = {x: -0.8, y: -0.5};
 const B0: Vec2 = {x: 0.9, y: -0.4};
 const C0: Vec2 = {x: 0.1, y: 0.95};
 const dist = (p: Vec2, q: Vec2) => Math.hypot(p.x - q.x, p.y - q.y);
 const D_AB = dist(A0, B0), D_AC = dist(A0, C0), D_BC = dist(B0, C0);
-// 동전 좌표계에서 벡터 A→B 의 기준각. 슬라이더 φAB 와의 차이가 동전의 회전각이 된다.
+// 동전 frame에서 벡터 A→B 의 기준각. 슬라이더 φAB 와의 차이가 동전의 회전각이 된다.
 const PHI0 = Math.atan2(B0.y - A0.y, B0.x - A0.x);
 const RESOLUTION = 0.05;
 
@@ -154,7 +154,7 @@ const RigidBodyPointCount = () => {
     return <CanvasFigure
         label={t(
             "counting the DOF of a planar rigid body · drag A (+2), turn φ_AB (+1); C is pinned by two circles (+0)",
-            "평면 강체의 자유도 세기 · A 드래그(+2), φ_AB 회전(+1), C는 두 원의 교점에 고정(+0)",
+            "평면 강체의 DoF 세기 · A 드래그(+2), φ_AB 회전(+1), C는 두 원의 교점에 고정(+0)",
         )}
         tight
         bodyClassName="w-fit"

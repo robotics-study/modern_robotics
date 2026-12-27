@@ -7,10 +7,10 @@ import {globalToMap} from "../../../libs/konvaUtils";
 import {det2R, jacobian2R, manipulabilityEllipse, planarFk, Vec2} from "../../../libs/planarArm";
 import {CanvasColors, useCanvasColors} from "../../../libs/useTheme";
 
-// "Jacobian = 관절속도 → 팁속도" 를 실제 팔 위에서 체험하게 한다. 왼쪽에서 관절속도 θ̇ 를
-// 고르면, 오른쪽 실제 팔의 팁에 그 결과 속도 J θ̇ 화살표가 붙는다 — 팁에 붙은 평행사변형은
-// |θ̇i| ≤ 1 로 낼 수 있는 모든 팁 속도, 점선 타원은 등노력 원의 상(조작성 타원)이다.
-// ▶ 를 누르면 고른 θ̇ 대로 팔이 실제로 움직여, 팁 자취가 화살표 방향을 그대로 따라간다.
+// "Jacobian = 관절속도 → tip속도" 를 실제 팔 위에서 체험하게 한다. 왼쪽에서 관절속도 θ̇ 를
+// 고르면, 오른쪽 실제 팔의 tip에 그 결과 속도 J θ̇ 화살표가 붙는다 — tip에 붙은 평행사변형은
+// |θ̇i| ≤ 1 로 낼 수 있는 모든 tip 속도, 점선 타원은 iso-effort 원의 상(manipulability ellipse)이다.
+// ▶ 를 누르면 고른 θ̇ 대로 팔이 실제로 움직여, tip 자취가 화살표 방향을 그대로 따라간다.
 const L1 = 2.5, L2 = 2;
 const PANEL = 210, PAD = 16;
 const ARM_W = 300;
@@ -35,7 +35,7 @@ const VelocityMappingScene = ({zoom = 1}: {zoom?: number}) => {
     const liveRef = useRef({theta, qd});
     liveRef.current = {theta, qd};
 
-    // ▶ 동안 θ ← θ + θ̇·dt 로 실제 적분 — 팁 자취가 J θ̇ 방향과 접함을 눈으로 확인한다.
+    // ▶ 동안 θ ← θ + θ̇·dt 로 실제 적분 — tip 자취가 J θ̇ 방향과 접함을 눈으로 확인한다.
     useEffect(() => {
         if (!playing) {
             lastRef.current = null;
@@ -61,7 +61,7 @@ const VelocityMappingScene = ({zoom = 1}: {zoom?: number}) => {
     const world = planarFk(theta, [L1, L2]).points;
     const tip = world[world.length - 1];
 
-    // 팁 자취 누적 (재생 중에만).
+    // tip 자취 누적 (재생 중에만).
     useEffect(() => {
         if (!playing) return;
         setTrail((prev) => {
@@ -71,13 +71,13 @@ const VelocityMappingScene = ({zoom = 1}: {zoom?: number}) => {
         });
     }, [tip.x, tip.y, playing]);
 
-    // 왼쪽(관절속도) 패널 좌표계.
+    // 왼쪽(관절속도) 패널 frame.
     const sL = (pnl / 2 - PAD) / 1.6;
     const pL = (x: number, y: number) => ({x: pnl / 2 + x * sL, y: pnl / 2 - y * sL});
     const originL = pL(0, 0);
     const qdPx = pL(qd.x, qd.y);
 
-    // 오른쪽(작업 공간) 좌표계: 속도 오버레이는 팁 기준으로 VEL_SCALE 배.
+    // 오른쪽(workspace) frame: 속도 오버레이는 tip 기준으로 VEL_SCALE 배.
     const toPx = (p: Vec2) => globalToMap(armW, armW, p.x, p.y, res);
     const armPx = world.map(toPx);
     const tipPx = armPx[armPx.length - 1];
@@ -86,7 +86,7 @@ const VelocityMappingScene = ({zoom = 1}: {zoom?: number}) => {
         y: tipPx.y - w.y * VEL_SCALE / res,
     });
 
-    // |θ̇i| ≤ 1 정사각형의 상: 팁에서 낼 수 있는 속도의 평행사변형 (±J1±J2).
+    // |θ̇i| ≤ 1 정사각형의 상: tip에서 낼 수 있는 속도의 평행사변형 (±J1±J2).
     const corners: Vec2[] = [{x: 1, y: 1}, {x: -1, y: 1}, {x: -1, y: -1}, {x: 1, y: -1}];
     const paraPx = corners.map((c) => velPx({
         x: j1.x * c.x + j2.x * c.y,
@@ -149,7 +149,7 @@ const VelocityMappingScene = ({zoom = 1}: {zoom?: number}) => {
                     →<div className="text-xs font-normal text-center">J(θ)</div>
                 </div>
 
-                {/* 실제 팔 + 팁에 붙은 속도 기하 */}
+                {/* 실제 팔 + tip에 붙은 속도 기하 */}
                 <div className="flex flex-col items-center gap-0.5">
                     <CoordinateSystem
                         width={armW}
@@ -170,7 +170,7 @@ const VelocityMappingScene = ({zoom = 1}: {zoom?: number}) => {
                             <Circle key={`j${i}`} x={p.x} y={p.y} radius={5} fill={colors.surface}
                                     stroke={colors.text} strokeWidth={2}/>
                         ))}
-                        {/* 팁에서 낼 수 있는 속도들: 평행사변형(|θ̇|≤1) + 조작성 타원(등노력 원의 상) */}
+                        {/* tip에서 낼 수 있는 속도들: 평행사변형(|θ̇|≤1) + manipulability ellipse(iso-effort 원의 상) */}
                         <Line points={paraPx.flatMap((m) => [m.x, m.y])} closed stroke={colors.muted}
                               strokeWidth={1.5} dash={[6, 5]}/>
                         <Ellipse x={tipPx.x} y={tipPx.y}
@@ -178,7 +178,7 @@ const VelocityMappingScene = ({zoom = 1}: {zoom?: number}) => {
                                  radiusY={Math.max(ell.minor * VEL_SCALE / res, 1)}
                                  rotation={(-ell.angle * 180) / Math.PI}
                                  stroke={colors.accent} strokeWidth={1.5} dash={[2, 4]} opacity={0.7}/>
-                        {/* J 의 두 열: 관절 1만 / 관절 2만 단위 속도로 돌릴 때의 팁 속도 */}
+                        {/* J 의 두 열: 관절 1만 / 관절 2만 단위 속도로 돌릴 때의 tip 속도 */}
                         <Arrow points={[tipPx.x, tipPx.y, j1Px.x, j1Px.y]} stroke={J1_COLOR} fill={J1_COLOR}
                                strokeWidth={2} pointerLength={6} pointerWidth={6}/>
                         <Arrow points={[tipPx.x, tipPx.y, j2Px.x, j2Px.y]} stroke={J2_COLOR} fill={J2_COLOR}
@@ -187,14 +187,14 @@ const VelocityMappingScene = ({zoom = 1}: {zoom?: number}) => {
                               fill={J1_COLOR}/>
                         <Text x={j2Px.x + 4} y={j2Px.y - 6} text="J₂" fontSize={12} fontStyle="bold"
                               fill={J2_COLOR}/>
-                        {/* 선택한 θ̇ 의 결과: 팁 속도 J θ̇ */}
+                        {/* 선택한 θ̇ 의 결과: tip 속도 J θ̇ */}
                         <Arrow points={[tipPx.x, tipPx.y, vTipPx.x, vTipPx.y]} stroke={colors.accent}
                                fill={colors.accent} strokeWidth={3} pointerLength={8} pointerWidth={8}/>
                         <Circle x={tipPx.x} y={tipPx.y} radius={5} fill={colors.accent}/>
                     </CoordinateSystem>
                     <span className="text-xs text-muted">
                         {t("2. the tip gets velocity J θ̇. Press ▶ to move the arm",
-                            "2. 팁의 속도는 J θ̇이다. ▶를 누르면 팔이 움직인다")}
+                            "2. tip의 속도는 J θ̇이다. ▶를 누르면 팔이 움직인다")}
                     </span>
                 </div>
             </div>
@@ -227,7 +227,7 @@ const VelocityMappingScene = ({zoom = 1}: {zoom?: number}) => {
                     <span>θ̇ = ({qd.x.toFixed(2)}, {qd.y.toFixed(2)})</span>
                     <span>J θ̇ = ({v.x.toFixed(2)}, {v.y.toFixed(2)})</span>
                     <span>det J = {detJ.toFixed(2)}{Math.abs(detJ) < 0.15 &&
-                        <span className="text-[var(--accent)] font-semibold"> · {t("near-singular!", "특이점 부근!")}</span>}
+                        <span className="text-[var(--accent)] font-semibold"> · {t("near-singular", "singularity 근처")}</span>}
                     </span>
                 </div>
             </div>
@@ -239,8 +239,8 @@ const VelocityMapping = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "pick joint speeds on the left and the tip gets velocity J θ̇ · parallelogram: all tip velocities with |θ̇ᵢ| ≤ 1, dashed ellipse: tip velocities at equal effort (‖θ̇‖ = 1)",
-            "왼쪽에서 관절속도를 고르면 팁 속도는 J θ̇ · 평행사변형: |θ̇ᵢ| ≤ 1로 낼 수 있는 속도 전체, 점선 타원: 같은 노력(‖θ̇‖ = 1)으로 낼 수 있는 속도",
+            "pick joint speeds on the left and the tip gets velocity J θ̇ · parallelogram: all tip velocities with |θ̇ᵢ| ≤ 1, dashed ellipse: tip velocities for iso-effort joint velocities (‖θ̇‖ = 1)",
+            "왼쪽에서 관절속도를 고르면 tip 속도는 J θ̇ · 평행사변형: |θ̇ᵢ| ≤ 1로 낼 수 있는 속도 전체, 점선 타원: iso-effort 관절 속도(‖θ̇‖ = 1)로 낼 수 있는 속도",
         )}
         tight
         bodyClassName="w-fit"

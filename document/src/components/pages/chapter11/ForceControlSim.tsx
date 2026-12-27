@@ -8,9 +8,9 @@ import {useTr} from "../../../libs/i18n";
 // 함정: 손끝에는 모델이 모르는 2 N 짜리 공구가 달려 있다.
 //  - "눈금 안 보고 누르기": feedforward 로 Fd 만큼 누른다. 공구 무게 2 N 이 눈금에 그대로
 //    더해져도 알아챌 방법이 없다.
-//  - "눈금 보며 조절": PI 피드백이 눈금과 목표의 차이를 보고 적분기로 밀어낸다. 눈금이
+//  - "눈금 보며 조절": PI feedback이 눈금과 목표의 차이를 보고 적분기로 밀어낸다. 눈금이
 //    Fd 에 정확히 붙는다.
-// "저울이 갑자기 낮아짐" 버튼은 외란이다. 눈금이 뚝 떨어졌다가 어떻게 회복되는지 두 모드에서
+// "저울이 갑자기 낮아짐" 버튼은 disturbance다. 눈금이 뚝 떨어졌다가 어떻게 회복되는지 두 모드에서
 // 비교해 보라.
 const MASS = 1;
 const K_ENV = 800;
@@ -132,13 +132,13 @@ const ForceScene = ({panel = 340}: SceneProps) => {
     return (
         <div className="flex flex-col gap-2 items-center">
             <div className="flex flex-row flex-wrap gap-1.5 justify-center">
-                {modeBtn("ff", t("press blind (feedforward)", "눈금 안 보고 누르기 (feedforward)"))}
-                {modeBtn("ffpi", t("watch the dial and adjust (+ PI)", "눈금 보며 조절 (+ PI)"))}
+                {modeBtn("ff", t("feedforward only", "feedforward만"))}
+                {modeBtn("ffpi", t("feedforward + PI feedback", "feedforward + PI feedback"))}
                 <button onClick={() => {
                     stateRef.current.plateY = stateRef.current.plateY >= 0.51 ? 0.5 : 0.512;
                 }}
                         className="px-2.5 py-1 rounded-md text-xs font-semibold border border-border text-muted hover:text-[var(--text)] transition-colors">
-                    {t("bump the scale", "저울을 툭 건드림")}
+                    {t("apply a disturbance", "disturbance 가하기")}
                 </button>
             </div>
             <Stage width={W} height={H}
@@ -172,7 +172,7 @@ const ForceScene = ({panel = 340}: SceneProps) => {
                     <Rect x={W * 0.5 + fingerW / 2 + 4} y={plateY * 0.45} width={22} height={26}
                           fill="#e0a33d" opacity={0.9} cornerRadius={4}/>
                     <Text x={W * 0.5 + fingerW / 2 + 30} y={plateY * 0.45 + 6}
-                          text={t("tool the model ignores (+2 N)", "모델이 모르는 공구 (+2 N)")}
+                          text={t("unmodeled tool (+2 N)", "모델에 없는 공구 (+2 N)")}
                           fontSize={10} fill="#e0a33d"/>
                     {/* 목표 */}
                     <Text x={12} y={10}
@@ -216,8 +216,8 @@ const ForceScene = ({panel = 340}: SceneProps) => {
                 )}
                 <div>
                     {mode === "ff"
-                        ? t("feedforward never looks at the dial, so it cannot notice the extra 2 N",
-                            "feedforward는 눈금을 보지 않으므로, 더해진 2 N을 알아챌 방법이 없다")
+                        ? t("feedforward uses no measurement, so it cannot compensate for the extra 2 N",
+                            "feedforward는 측정값을 쓰지 않으므로 더해진 2 N을 보상하지 못한다")
                         : t("the integrator keeps correcting until the dial matches the goal",
                             "적분기가 눈금이 목표와 같아질 때까지 계속 보정한다")}
                 </div>
@@ -230,8 +230,8 @@ const ForceControlSim = () => {
     const t = useTr();
     return <CanvasFigure
         label={t(
-            "force control on a scale: pressing blind leaves the unmodeled 2 N on the dial, watching the dial with PI removes it",
-            "저울로 본 force 제어: 눈금을 안 보고 누르면 모델에 없던 2 N이 눈금에 그대로 남고, 눈금을 보며 PI로 조절하면 사라진다",
+            "force control on a scale: feedforward alone leaves the unmodeled 2 N as a force error, and PI feedback removes it",
+            "저울을 누르는 force control: feedforward만 쓰면 모델에 없는 2 N이 force error로 남고, PI feedback을 더하면 사라진다",
         )}
         tight
         bodyClassName="w-fit"

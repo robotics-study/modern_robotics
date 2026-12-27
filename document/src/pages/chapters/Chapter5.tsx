@@ -19,7 +19,7 @@ const Chapter5 = () => {
                     Forward Kinematics는 관절 위치가 주어졌을 때 end-effector가 <em>어디</em>에 있는지 구한다. Velocity Kinematics는
                     관절 <em>속도</em> <InlineMath math='\dot\theta'/>가 주어졌을 때 end-effector가
                     얼마나 빠르게, 어느 방향으로 움직이는지 구한다. Forward Kinematics를 <InlineMath math='x = f(\theta)'/>로 쓰고
-                    연쇄 법칙으로 미분하면 다음과 같다
+                    chain rule로 미분하면 다음과 같다
                 </p>}
             />
             <BlockMath math={`\\dot{x} = \\frac{\\partial f(\\theta)}{\\partial \\theta}\\,\\dot\\theta = J(\\theta)\\,\\dot\\theta`}/>
@@ -60,11 +60,11 @@ const Chapter5 = () => {
                     zero, and the arm is at a <strong>singularity</strong>.
                 </p>}
                 ko={<p>
-                    따라서 팁 속도는 <InlineMath math='v_\text{tip} = J_1(\theta)\dot\theta_1 + J_2(\theta)\dot\theta_2'/>이다.
+                    따라서 tip 속도는 <InlineMath math='v_\text{tip} = J_1(\theta)\dot\theta_1 + J_2(\theta)\dot\theta_2'/>이다.
                     각 열 <InlineMath math='J_i(\theta)'/>에는 물리적 의미가 있다. 관절 <InlineMath math='i'/>만
-                    단위 속도로 회전하고 나머지는 멈춰 있을 때의 팁 속도다. 아래 슬라이더를 드래그해 보자.
+                    단위 속도로 회전하고 나머지는 멈춰 있을 때의 tip 속도다. 아래 그림의
                     두 화살표가 <InlineMath math='J_1'/>과 <InlineMath math='J_2'/>다. 둘이 나란해지면
-                    (<InlineMath math='\theta_2 = 0'/> 또는 <InlineMath math='\pm\pi'/>) 팁은 팔에 수직인 방향으로만 움직일 수
+                    (<InlineMath math='\theta_2 = 0'/> 또는 <InlineMath math='\pm\pi'/>) tip은 팔에 수직인 방향으로만 움직일 수
                     있고 팔이 뻗은 방향으로는 움직이지 못한다. 이때 <InlineMath math='\det J = L_1 L_2 \sin\theta_2'/>가 0이 되며,
                     이런 자세를 <strong>Singularity</strong>라 한다.
                 </p>}
@@ -83,13 +83,13 @@ const Chapter5 = () => {
                     tip velocities collapse onto a line. This is a singularity.
                 </p>}
                 ko={<p>
-                    다음 그림에서 직접 해 보자. 왼쪽에서 각 관절을 얼마나 빨리 돌릴지 드래그로 고르면 오른쪽 팁에 그
+                    다음 그림의 왼쪽에서 각 관절을 얼마나 빨리 돌릴지 드래그로 고르면 오른쪽 tip에 그
                     결과 속도 <InlineMath math='J\dot\theta'/>가 나타난다. <strong>▶</strong>를
-                    누르면 고른 <InlineMath math='\dot\theta'/>로 팔이 움직이고, 팁의 자취가 화살표를
-                    따라간다. 팁에 그려진 점선 평행사변형은 <InlineMath math='|\dot\theta_i| \le 1'/>일 때 팁이 낼
-                    수 있는 속도 전체다. 점선 타원은 "같은 노력"(iso-effort) 원을 Jacobian으로 보낸 것으로, 아래에서 다룰{" "}
-                    <strong>manipulability 타원</strong>이다. 팔꿈치를 펴면(<InlineMath math='\theta_2 \to 0'/>)
-                    팁이 낼 수 있는 속도가 직선 하나로 줄어든다. 이것이 singularity다.
+                    누르면 고른 <InlineMath math='\dot\theta'/>로 팔이 움직이고, tip의 자취가 화살표를
+                    따라간다. tip에 그려진 점선 평행사변형은 <InlineMath math='|\dot\theta_i| \le 1'/>일 때 tip이 낼
+                    수 있는 속도 전체다. 점선 타원은 iso-effort 원을 Jacobian으로 보낸 것으로, 아래에서 다룰{" "}
+                    <strong>manipulability ellipse</strong>다. 팔꿈치를 펴면(<InlineMath math='\theta_2 \to 0'/>)
+                    tip이 낼 수 있는 속도가 직선 하나로 줄어든다. 이것이 singularity다.
                 </p>}
             />
             <VelocityMapping/>
@@ -101,9 +101,9 @@ const Chapter5 = () => {
                     configuration rather than the zero configuration used by the product-of-exponentials formula.
                 </p>}
                 ko={<p>
-                    일반적인 공간 로봇에서는 팁 속도가 6차원 twist <InlineMath math='\mathcal{V}'/>가 되고, 열의 의미도
-                    비슷하다. Jacobian의 <InlineMath math='i'/>번째 열은 관절 <InlineMath math='i'/>의 screw 축이다.
-                    다만 Product of Exponentials(PoE) 공식은 영 configuration의 축을 쓰지만, Jacobian은 <em>현재</em> configuration의
+                    일반적인 공간 로봇에서는 tip 속도가 6차원 twist <InlineMath math='\mathcal{V}'/>가 되고, 열의 의미도
+                    비슷하다. Jacobian의 <InlineMath math='i'/>번째 열은 관절 <InlineMath math='i'/>의 screw axis다.
+                    다만 Product of Exponentials(PoE) 공식은 zero position의 축을 쓰지만, Jacobian은 <em>현재</em> configuration의
                     축을 쓴다.
                 </p>}
             />
@@ -120,10 +120,10 @@ const Chapter5 = () => {
                     by <InlineMath math='T^{-1}'/> on the right. The trailing factors cancel in each term:
                 </p>}
                 ko={<p>
-                    twist를 고정 프레임(<InlineMath math='\mathcal{V}_s'/>)으로도, end-effector 프레임(<InlineMath
+                    twist를 fixed frame(<InlineMath math='\mathcal{V}_s'/>)으로도, end-effector frame(<InlineMath
                     math='\mathcal{V}_b'/>)으로도 쓸 수 있듯이 Jacobian도 두 가지다. 둘 다 PoE 공식에서 유도한다.{" "}
                     <InlineMath math='T = e^{[\mathcal{S}_1]\theta_1}\cdots e^{[\mathcal{S}_n]\theta_n}M'/>을
-                    곱의 미분법으로 미분하면 각 인자에서{" "}
+                    product rule로 미분하면 각 인자에서{" "}
                     <InlineMath math='[\mathcal{S}_i]\dot\theta_i\,e^{[\mathcal{S}_i]\theta_i}'/>가 나온다.
                     오른쪽에 <InlineMath math='T^{-1}'/>을 곱하면 항마다 뒤쪽 인자들이 소거된다:
                 </p>}
@@ -158,7 +158,7 @@ const Chapter5 = () => {
                     the spatial RRRP chain (all revolute axes vertical, prismatic last):
                 </p>}
                 ko={<p>
-                    물리적으로 <InlineMath math='J_{si}'/>는 관절 <InlineMath math='i'/>의 screw 축을 앞의{" "}
+                    물리적으로 <InlineMath math='J_{si}'/>는 관절 <InlineMath math='i'/>의 screw axis를 앞의{" "}
                     <InlineMath math='i-1'/>개 관절이 현재 configuration까지 옮겨 놓은 것이다.{" "}
                     <InlineMath math='i'/> <em>뒤의</em> 관절들은 축 <InlineMath math='i'/>를 움직일 수 없으므로
                     식에 나타나지 않는다. 4장에서 <InlineMath math='\mathcal{S}_i'/>를 읽던 방법을{" "}
@@ -194,7 +194,7 @@ const Chapter5 = () => {
                     <InlineMath math='v = 0'/>이다. 2열과 3열도 수직축 둘레의 회전이지만, 앞의 관절들이 축을 각각{" "}
                     <InlineMath math='q_2 = (L_1c_1, L_1s_1, 0)'/>와{" "}
                     <InlineMath math='q_3 = (L_1c_1 + L_2c_{12}, L_1s_1 + L_2s_{12}, 0)'/>으로 옮겨 놓았다. 그래서{" "}
-                    <InlineMath math='v = -\omega\times q'/> 성분이 생긴다. 4열의 prismatic 관절은 팁을
+                    <InlineMath math='v = -\omega\times q'/> 성분이 생긴다. 4열의 prismatic 관절은 tip을
                     위로 밀기만 하므로 순수 병진 <InlineMath math='(0, 0, 0, 0, 0, 1)'/>이다. <strong>Body Jacobian</strong>{" "}
                     <InlineMath math='J_b(\theta)'/>는 body-form PoE로{" "}
                     <InlineMath math='[\mathcal{V}_b] = T^{-1}\dot T'/>를 계산하면 나온다. 이번에는 관절{" "}
@@ -209,8 +209,8 @@ const Chapter5 = () => {
                     the adjoint map:
                 </p>}
                 ko={<p>
-                    즉 <em>움직인 end-effector 프레임</em>에서 본 관절 <InlineMath math='i'/>의 screw 축이며,
-                    베이스에 더 가까운 관절들의 영향을 받지 않는다. 두 Jacobian은 adjoint map으로
+                    즉 <em>움직인 end-effector frame</em>에서 본 관절 <InlineMath math='i'/>의 screw axis며,
+                    base에 더 가까운 관절들의 영향을 받지 않는다. 두 Jacobian은 adjoint map으로
                     변환된다:
                 </p>}
             />
@@ -221,9 +221,9 @@ const Chapter5 = () => {
                     <InlineMath math='J_b(\theta)'/> always have the <strong>same rank</strong>. Whether a configuration is singular does not depend on the frame used to describe it.
                 </p>}
                 ko={<p>
-                    adjoint map은 항상 가역이므로, <InlineMath math='J_s(\theta)'/>와{" "}
-                    <InlineMath math='J_b(\theta)'/>는 항상 <strong>같은 랭크</strong>를 갖는다. 따라서 어떤 configuration이 singularity인지는
-                    어느 프레임으로 기술하든 달라지지 않는다.
+                    adjoint map은 항상 invertible하므로, <InlineMath math='J_s(\theta)'/>와{" "}
+                    <InlineMath math='J_b(\theta)'/>는 항상 <strong>같은 rank</strong>를 갖는다. 따라서 어떤 configuration이 singularity인지는
+                    어느 frame으로 기술하든 달라지지 않는다.
                 </p>}
             />
             <T
@@ -238,7 +238,7 @@ const Chapter5 = () => {
                 ko={<p>
                     두 가지를 덧붙인다. 첫째, task를 twist 대신 최소 좌표 벡터{" "}
                     <InlineMath math='q'/>로 기술할 수도 있다. 평면이면 <InlineMath math='(x, y, \theta)'/>, 공간이면
-                    exponential 좌표 <InlineMath math='r = \hat\omega\theta'/>와 위치를 차례로 쌓은 벡터다. 이때{" "}
+                    exponential coordinates <InlineMath math='r = \hat\omega\theta'/>와 위치를 차례로 쌓은 벡터다. 이때{" "}
                     <InlineMath math='\dot q = J_a(\theta)\dot\theta'/>의 <strong>analytic Jacobian</strong>{" "}
                     <InlineMath math='J_a'/>는 geometric Jacobian에 좌표 변환을 곱한 것이다. 예컨대
                 </p>}
@@ -264,7 +264,7 @@ const Chapter5 = () => {
                     <InlineMath math='J'/>가 full rank면{" "}
                     <InlineMath math='\dot\theta = J^{-1}\mathcal{V}'/>다. <InlineMath math='n < 6'/>이면 낼 수 없는
                     twist가 있다. <InlineMath math='n > 6'/>이면{" "}
-                    <strong>redundant</strong> 로봇(여유자유도가 있는 로봇)이고, 제약 여섯 개를 빼고도 <InlineMath math='n - 6'/>자유도의{" "}
+                    <strong>redundant</strong> 로봇이고, 제약 여섯 개를 빼고도 <InlineMath math='n - 6'/> DoF의{" "}
                     <em>내부 운동</em>이 남는다. 손바닥을 탁자에 붙인 채로도 팔꿈치를 움직일 수 있는 것이 그 예다.
                     이 문제는 6장에서 자세히 다룬다.
                 </p>}
@@ -280,8 +280,8 @@ const Chapter5 = () => {
                     <InlineMath math='\dot\theta'/> gives
                 </p>}
                 ko={<p>
-                    Jacobian은 정역학에도 쓰인다. 일률(power) 보존에 따라, 정적 평형에서 관절 토크가 전달하는 일률은
-                    end-effector가 환경에 가하는 일률과 같다. 즉{" "}
+                    Jacobian은 statics에도 쓰인다. power 보존에 따라, static equilibrium에서 관절 토크가 전달하는 power는
+                    end-effector가 환경에 가하는 power와 같다. 즉{" "}
                     <InlineMath math='\tau^{\mathsf T}\dot\theta = \mathcal{F}^{\mathsf T}\mathcal{V}'/>다. 여기에{" "}
                     <InlineMath math='\mathcal{V} = J(\theta)\dot\theta'/>를 대입하면, 모든{" "}
                     <InlineMath math='\dot\theta'/>에 대해 성립해야 하므로 다음 식이 나온다
@@ -319,13 +319,13 @@ const Chapter5 = () => {
                 </p>}
                 ko={<p>
                     여기서도 관절 수에 따라 상황이 달라진다. <InlineMath math='n = 6'/>이고{" "}
-                    <InlineMath math='J^{\mathsf T}'/>가 가역이면 어떤 wrench 든 만들 수 있다:{" "}
+                    <InlineMath math='J^{\mathsf T}'/>가 invertible이면 어떤 wrench든 만들 수 있다:{" "}
                     <InlineMath math='\mathcal{F} = J^{-\mathsf T}\tau'/>. <InlineMath math='n < 6'/>이면
                     로봇이 <em>능동적으로</em> 낼 수 있는 wrench는 <InlineMath math='n'/>차원 부분공간에 한정된다.
                     나머지 <InlineMath math='6-n'/>개 방향의 wrench는 관절 토크 없이 <em>버틴다</em>. 모터 달린 문(<InlineMath
                     math='n = 1'/>)은 손잡이를 운동 원호 방향으로만 밀 수 있지만, 다른 방향의 wrench는
                     힘들이지 않고 견딘다. <InlineMath math='n > 6'/>이면 end-effector를 콘크리트에
-                    박아도 내부 운동이 남는다. 이때는 정역학만으로 부족하고 동역학까지 고려해야 한다.
+                    박아도 내부 운동이 남는다. 이때는 statics만으로 부족하고 dynamics까지 고려해야 한다.
                 </p>}
             />
 
@@ -337,9 +337,9 @@ const Chapter5 = () => {
                     For a spatial 6R arm, the following geometric conditions, among others, make the rank drop:
                 </p>}
                 ko={<p>
-                    <strong>Kinematic Singularity</strong>는 <InlineMath math='J(\theta)'/>의 랭크가 떨어지는 configuration이다.
+                    <strong>Kinematic Singularity</strong>는 <InlineMath math='J(\theta)'/>의 rank가 떨어지는 configuration이다.
                     이때 end-effector가 순간적으로 움직일 수 없는 방향이 하나 이상 생긴다. 공간 6R 팔에서는 예를 들어
-                    다음과 같은 경우에 랭크가 떨어진다:
+                    다음과 같은 경우에 rank가 떨어진다:
                 </p>}
             />
             <T
@@ -350,8 +350,8 @@ const Chapter5 = () => {
                     <li>six revolute axes all <strong>intersect a common line</strong>.</li>
                 </ul>}
                 ko={<ul className="list-disc pl-6 space-y-1">
-                    <li>두 Revolute Joint 축이 <strong>공선(collinear)</strong>이 된다.</li>
-                    <li>세 회전 축이 <strong>평행하면서 한 평면에 놓인다(coplanar)</strong>.</li>
+                    <li>두 Revolute Joint 축이 <strong>collinear</strong>가 된다.</li>
+                    <li>세 회전 축이 <strong>parallel하면서 coplanar</strong>하다.</li>
                     <li>네 회전 축이 <strong>한 점에서 만난다</strong>.</li>
                     <li>여섯 회전 축이 모두 <strong>한 직선과 만난다</strong>.</li>
                 </ul>}
@@ -364,7 +364,7 @@ const Chapter5 = () => {
                     <InlineMath math='\omega_{s1}\times(q_1 - q_2) = 0'/>, so
                 </p>}
                 ko={<p>
-                    모든 경우에 Jacobian의 열들이 선형 종속이 된다. 공선인 경우를 증명해 보자.{" "}
+                    모든 경우에 Jacobian의 열들이 linearly dependent해진다. collinear인 경우의 증명은 다음과 같다.{" "}
                     <InlineMath math='\omega_{s1} = \omega_{s2}'/>이고 <InlineMath math='q_1, q_2'/>가 모두
                     같은 축 위에 있으므로 <InlineMath math='\omega_{s1}\times(q_1 - q_2) = 0'/>이다. 따라서
                 </p>}
@@ -383,10 +383,10 @@ const Chapter5 = () => {
                     the same rank.
                 </p>}
                 ko={<p>
-                    Singularity는 베이스 프레임과 end-effector 프레임을 어디에 두는지와도 무관하다. 베이스
-                    이동(<InlineMath math="T' = PT"/>)은 <InlineMath math='T^{-1}\dot T'/>에서 소거되고, end-effector 프레임
+                    Singularity는 base frame과 end-effector frame을 어디에 두는지와도 무관하다. base
+                    이동(<InlineMath math="T' = PT"/>)은 <InlineMath math='T^{-1}\dot T'/>에서 소거되고, end-effector frame
                     이동(<InlineMath math="T' = TQ"/>)은 <InlineMath math='\dot TT^{-1}'/>에서 소거된다. 그리고{" "}
-                    <InlineMath math='J_s'/>와 <InlineMath math='J_b'/>의 랭크는 같다.
+                    <InlineMath math='J_s'/>와 <InlineMath math='J_b'/>의 rank는 같다.
                 </p>}
             />
 
@@ -398,8 +398,8 @@ const Chapter5 = () => {
                     through the Jacobian. Substituting <InlineMath math='\dot\theta = J^{-1}\dot q'/>,
                 </p>}
                 ko={<p>
-                    어떤 자세가 Singularity에 얼마나 가까운지, 팔이 어느 방향으로 잘 움직이는지 재 보자.
-                    "같은 노력"(iso-effort) 관절 속도의 단위 구 <InlineMath math='\|\dot\theta\| = 1'/>을 Jacobian으로
+                    어떤 자세가 Singularity에 얼마나 가까운지, 팔이 어느 방향으로 잘 움직이는지는 다음과 같이 잰다.
+                    Iso-effort 관절 속도의 단위 구 <InlineMath math='\|\dot\theta\| = 1'/>을 Jacobian으로
                     보낸다. <InlineMath math='\dot\theta = J^{-1}\dot q'/>를 대입하면 다음과 같다
                 </p>}
             />
@@ -420,10 +420,10 @@ const Chapter5 = () => {
                     segment.
                 </p>}
                 ko={<p>
-                    이것은 타원체(ellipsoid)의 방정식이며, 이 타원체를 <strong>Manipulability Ellipsoid</strong>라 한다. 주축은{" "}
-                    <InlineMath math='A'/>의 고유벡터, 반축 길이는 <InlineMath math='\sqrt{\lambda_i}'/>{" "}
-                    (<InlineMath math='J'/>의 특이값 <InlineMath math='\ell_i'/>), 부피는{" "}
-                    <InlineMath math='\sqrt{\det A}'/>에 비례한다. 타원이 둥글면 팁이 모든 방향으로 똑같이 잘
+                    이것은 ellipsoid의 방정식이며, 이 ellipsoid를 <strong>Manipulability Ellipsoid</strong>라 한다. principal axis는{" "}
+                    <InlineMath math='A'/>의 eigenvector, 반축 길이는 <InlineMath math='\sqrt{\lambda_i}'/>{" "}
+                    (<InlineMath math='J'/>의 singular value <InlineMath math='\ell_i'/>), 부피는{" "}
+                    <InlineMath math='\sqrt{\det A}'/>에 비례한다. 타원이 둥글면 tip이 모든 방향으로 똑같이 잘
                     움직인다. 타원이 가늘면 singularity에 가깝고, singularity에서는 선분이 된다.
                 </p>}
             />
@@ -438,7 +438,7 @@ const Chapter5 = () => {
                 ko={<p>
                     이를 숫자 하나로 요약하는 지표로는 보통 세 가지를 쓴다. 긴 축 ÷ 짧은 축 비율{" "}
                     <InlineMath math='\mu_1 = \sqrt{\lambda_\text{max}/\lambda_\text{min}} \ge 1'/> (1에 가까울수록 모든 방향이 고르게 쉽다), 그 제곱 <InlineMath math='\mu_2'/> (<InlineMath math='A'/>의{" "}
-                    <em>condition number</em>), 그리고 부피 지표{" "}
+                    <em>condition number</em>), 그리고 ellipsoid 부피에 비례하는 지표{" "}
                     <InlineMath math='\mu_3 = \sqrt{\det A}'/> (클수록 좋다).
                 </p>}
             />
@@ -453,11 +453,11 @@ const Chapter5 = () => {
                     orthogonal direction.
                 </p>}
                 ko={<p>
-                    슬라이더를 움직이며 타원의 모양이 어떻게 변하는지 보자. 비율{" "}
+                    슬라이더를 움직이면 타원의 모양이 변한다. 비율{" "}
                     <InlineMath math='\ell_\text{max}/\ell_\text{min}'/>은 Singularity에 얼마나 가까운지 나타내며,{" "}
-                    <InlineMath math='\theta_2 \to 0'/>이면 무한대로 커진다. <strong>Force Ellipsoid</strong>도 켜 보자.
-                    반축 길이가 Manipulability Ellipsoid의 <em>역수</em>이므로, 빠르게 움직이는 방향으로는 미는 힘이 약하고 느린 방향으로는 강하다.
-                    Singularity에서 Manipulability 타원은 선분이 되고, Force 타원은 그와 직교하는 방향으로 한없이 커진다.
+                    <InlineMath math='\theta_2 \to 0'/>이면 무한대로 커진다. <strong>Force Ellipsoid</strong>도
+                    표시할 수 있다. 반축 길이가 Manipulability Ellipsoid의 <em>역수</em>이므로, 빠르게 움직이는 방향으로는 미는 힘이 약하고 느린 방향으로는 강하다.
+                    Singularity에서 Manipulability ellipse는 선분이 되고, Force ellipse는 그와 직교하는 방향으로 한없이 커진다.
                 </p>}
             />
             <ManipulabilityEllipse/>
@@ -477,9 +477,9 @@ const Chapter5 = () => {
                     <InlineMath math='\|\tau\| = 1'/>은 force ellipsoid{" "}
                     <InlineMath math='f^{\mathsf T}B^{-1}f = 1'/>로 옮겨지고,{" "}
                     <InlineMath math='B = (JJ^{\mathsf T})^{-1} = A^{-1}'/>이다.{" "}
-                    <InlineMath math='A'/>와 고유벡터는 같고 반축은 역수 <InlineMath math='1/\sqrt{\lambda_i}'/>다.
+                    <InlineMath math='A'/>와 eigenvector는 같고 반축은 역수 <InlineMath math='1/\sqrt{\lambda_i}'/>다.
                     따라서 두 ellipsoid 부피의 곱은 어떤 자세에서도 <em>일정</em>하다. 속도 manipulability가 큰 자세에서는 낼 수 있는 힘이 작고,
-                    그 반대도 마찬가지다. 정역학 절의 여행 가방도 이런 trade-off의 예다.
+                    그 반대도 마찬가지다. statics 절의 여행 가방도 이런 trade-off의 예다.
                 </p>}
             />
         </>

@@ -8,8 +8,8 @@ import {planarFk} from "../../../libs/planarArm";
 import {useCanvasColors} from "../../../libs/useTheme";
 
 // 책 그림 2.12(a)(b): 링크 (3,3) 의 2R 팔과 링크 (2,2,2) 의 3R 팔은 C-space 가 T² 와 T³ 로
-// 서로 다르지만, tip 이 닿는 작업 공간은 똑같은 반지름 6 의 원판이다 — C-space, task 공간,
-// 작업 공간이 서로 다른 개념임을 손으로 확인한다.
+// 서로 다르지만, tip 이 닿는 workspace는 똑같은 반지름 6 의 원판이다 — C-space, task space,
+// workspace가 서로 다른 개념임을 손으로 확인한다.
 const RESOLUTION = 0.05;
 
 interface ArmPanelProps {
@@ -40,7 +40,7 @@ const ArmPanel = ({links, label, width}: ArmPanelProps) => {
                 resolution={res}
                 className="bg-surface border border-border rounded-lg"
             >
-                {/* 작업 공간: 도달 가능한 tip 위치 전체 (등길이 링크라 원판) */}
+                {/* workspace: 도달 가능한 tip 위치 전체 (등길이 링크라 원판) */}
                 <Circle x={origin.x} y={origin.y} radius={reach / res} fill={colors.accent}
                         opacity={0.13} stroke={colors.accent} strokeWidth={1.5} dash={[7, 6]}/>
                 {px.slice(0, -1).map((p, i) => (
@@ -92,7 +92,7 @@ const WorkspaceComparison = () => {
     return <CanvasFigure
         label={t(
             "different C-spaces, same workspace · both tips reach the same disk of radius 6",
-            "다른 C-space, 같은 작업 공간 · 두 팔의 tip은 모두 반지름 6인 같은 원판에 닿는다",
+            "다른 C-space, 같은 workspace · 두 팔의 tip은 모두 반지름 6인 같은 원판에 닿는다",
         )}
         tight
         bodyClassName="w-fit"

@@ -9,7 +9,7 @@ import {T, useTr} from "../../../libs/i18n";
 import {HOUSING_DARK, Housing, LINK_GRAY, Metal, TOOL_RED, Tube} from "../../3d/CobotParts";
 
 // URDF 가 기술하는 것: link(질량·형상) 들이 joint(타입·축·부모/자식) 로 이어진 트리.
-// base → joint → link 를 3단 중첩 부모관계로 세우고 관절을 회전시켜 정방향 기구학을 보인다.
+// base → joint → link 를 3단 중첩 부모관계로 세우고 관절을 회전시켜 정방향 kinematics를 보인다.
 // 산업용 협동로봇 스타일로 렌더한다: 밝은 회색 튜브 = link, 파란 링을 두른 어두운 하우징 = joint.
 const oscillation = (property: "rotation.y" | "rotation.z", amplitude: number): Animation => {
     const anim = new Animation("joint", property, 30, Animation.ANIMATIONTYPE_FLOAT, Animation.ANIMATIONLOOPMODE_CYCLE);
@@ -85,7 +85,7 @@ const Joint = ({name, property, amplitude, children}: JointProps) => {
     );
 };
 
-// 3관절 협동로봇 팔: 받침대 → J1(요) → 어깨 J2(피치) → 상완 → 팔꿈치 J3(피치) → 전완 →
+// 3관절 협동로봇 팔: 받침대 → J1(요) → 어깨 J2(pitch) → 상완 → 팔꿈치 J3(pitch) → 전완 →
 // 손목 뭉치(마지막 link 에 고정된 플랜지)와 공구 표식.
 const Arm = () => (
     <>

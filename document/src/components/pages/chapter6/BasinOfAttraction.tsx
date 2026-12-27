@@ -7,8 +7,8 @@ import {globalToMap, mapToGlobal} from "../../../libs/konvaUtils";
 import {ik2R, jacobian2R, planarFk, Vec2} from "../../../libs/planarArm";
 import {useCanvasColors} from "../../../libs/useTheme";
 
-// "Newton–Raphson 은 초기 추정이 속한 basin 의 해로 수렴한다"를 직접 체험하게 한다.
-// 오른쪽 지도의 각 픽셀은 초기 추정 (θ1, θ2) 하나이고, 색은 거기서 출발한 반복이 도달하는 해다
+// "Newton–Raphson 은 initial guess가 속한 basin 의 해로 수렴한다"를 직접 체험하게 한다.
+// 오른쪽 지도의 각 픽셀은 initial guess (θ1, θ2) 하나이고, 색은 거기서 출발한 반복이 도달하는 해다
 // (righty 파랑 / lefty 주황 / 회색 실패). 지도 위의 ✛ 점을 끌면 그 자리에서 출발한 반복 경로가
 // 지도에 그려지고, 왼쪽 팔이 그 반복을 한 스텝씩 따라가며 실제로 해에 붙는 모습을 보여준다.
 const L1 = 2, L2 = 1.5;
@@ -28,7 +28,7 @@ const poseDist = (a: [number, number], b: {theta1: number; theta2: number}) =>
 
 interface NRResult {
     kind: number;                     // 0 righty / 1 lefty / -1 실패
-    trace: Array<[number, number]>;   // 초기 추정부터의 반복 경로
+    trace: Array<[number, number]>;   // initial guess부터의 반복 경로
 }
 
 // 위치 전용 2×2 Newton–Raphson. 경로를 함께 돌려준다.
@@ -76,7 +76,7 @@ const BasinScene = ({panel = 250}: {panel?: number}) => {
 
     const sol = useMemo(() => ik2R(goal.x, goal.y, L1, L2), [goal]);
 
-    // 선택한 초기 추정에서의 반복 경로.
+    // 선택한 initial guess에서의 반복 경로.
     const nr = useMemo(() => {
         if (!sol.reachable || !sol.righty || !sol.lefty) return null;
         return solveNR(guess, goal, sol.righty, sol.lefty);
@@ -232,7 +232,7 @@ const BasinScene = ({panel = 250}: {panel?: number}) => {
                             )}
                             {/* 반복의 현재 위치 */}
                             <Circle x={donePx.x} y={donePx.y} radius={4} fill={colors.text}/>
-                            {/* 초기 추정 ✛ (드래그) */}
+                            {/* initial guess ✛ (드래그) */}
                             <Circle
                                 x={guessPx.x} y={guessPx.y} radius={9}
                                 fill={colors.surface} stroke={colors.text} strokeWidth={2.5}
@@ -254,7 +254,7 @@ const BasinScene = ({panel = 250}: {panel?: number}) => {
                         </Layer>
                     </Stage>
                     <span className="text-xs text-muted">
-                        {t("drag ✛ to pick the initial guess", "✛를 끌어 초기 추정을 고른다")}
+                        {t("drag ✛ to pick the initial guess", "✛를 끌어 initial guess를 고른다")}
                     </span>
                 </div>
             </div>

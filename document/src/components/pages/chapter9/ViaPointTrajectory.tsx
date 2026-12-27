@@ -7,14 +7,14 @@ import {globalToMap, mapToGlobal} from "../../../libs/konvaUtils";
 import {useCanvasColors} from "../../../libs/useTheme";
 import {useTr} from "../../../libs/i18n";
 
-// via point 궤적: 정해진 시각에 네 점을 지나는 곡선을 x(t)·y(t) 각각 piecewise cubic 으로 보간한다.
+// via point trajectory: 정해진 시각에 네 점을 지나는 곡선을 x(t)·y(t) 각각 piecewise cubic 으로 보간한다.
 // "via 를 지정한 속도 방향으로 찍고 지나간다"를 체감시키는 것이 목적: 내부 via 의 주황 접선
 // 화살표를 드래그해 통과 방향을 정하고 ▶ 를 누르면, 움직이는 점의 실제 속도(빨강 화살표)가
 // via 를 지나는 순간 지정한 화살표와 정확히 겹친다. 통과 순간에는 해당 via 가 켜진다.
 const XS = [0, 0, 1, 1] as const;      // 네 via 점의 x 좌표
 const YS = [0, 1, 1, 0] as const;      // 네 via 점의 y 좌표
 const DT = 1;                          // 각 구간 지속 시간 (시각 T=0,1,2,3)
-const TOTAL = DT * (XS.length - 1);    // 궤적 전체 시간
+const TOTAL = DT * (XS.length - 1);    // trajectory 전체 시간
 const RESOLUTION = 0.013;
 const CX = 0.5, CY = 0.5;              // via 점 bounding box 중심을 원점에 맞춘다
 const ARROW_SCALE = 0.35;              // 속도(데이터 단위) → 표시 길이 배율
@@ -97,7 +97,7 @@ const ViaScene = ({width, height}: SceneProps) => {
         return {x: g.x + CX, y: g.y + CY};
     };
 
-    // 곡선을 촘촘히 샘플해 폴리라인으로.
+    // 곡선을 촘촘히 sample해 폴리라인으로.
     const path = useMemo(() => {
         const N = 120;
         const flat: number[] = [];
