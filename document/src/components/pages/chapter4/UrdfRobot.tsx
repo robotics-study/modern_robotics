@@ -186,7 +186,7 @@ const NOTES: {tag: string; body: ReactNode}[] = [
         tag: "xacro:macro",
         body: <T
             en={<>a parameterized, reusable block: one <code>bar_link</code> definition generates all three links.</>}
-            ko={<>매개변수를 받는 재사용 블록. <code>bar_link</code> 정의 하나로 세 링크를 모두 만든다.</>}
+            ko={<>parameter를 받는 재사용 블록. <code>bar_link</code> 정의 하나로 세 링크를 모두 만든다.</>}
         />,
     },
     {

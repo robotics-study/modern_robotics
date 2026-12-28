@@ -1,4 +1,6 @@
 import {BlockMath, InlineMath} from "../../components/math/Tex";
+import {Example, Proof, Theorem} from "../../components/math/Statement";
+import Terms, {Term} from "../../components/math/Terms";
 import JacobianColumns from "../../components/pages/chapter5/JacobianColumns";
 import ManipulabilityEllipse from "../../components/pages/chapter5/ManipulabilityEllipse";
 import VelocityMapping from "../../components/pages/chapter5/VelocityMapping";
@@ -23,6 +25,17 @@ const Chapter5 = () => {
                 </p>}
             />
             <BlockMath math={`\\dot{x} = \\frac{\\partial f(\\theta)}{\\partial \\theta}\\,\\dot\\theta = J(\\theta)\\,\\dot\\theta`}/>
+            <Terms>
+                <Term math='x'
+                      en={<>coordinates of the end-effector</>}
+                      ko={<>end-effector의 좌표</>}/>
+                <Term math='f'
+                      en={<>forward kinematics</>}
+                      ko={<>forward kinematics</>}/>
+                <Term math='J(\theta)'
+                      en={<>new term: Jacobian, the matrix of partial derivatives <InlineMath math='\partial f/\partial\theta'/></>}
+                      ko={<>새로 추가된 항. Jacobian. 편미분 행렬 <InlineMath math='\partial f/\partial\theta'/></>}/>
+            </Terms>
             <T
                 en={<p>
                     The matrix <InlineMath math='J(\theta)'/> is the <strong>Jacobian</strong>. It is the linear map
@@ -49,6 +62,20 @@ const Chapter5 = () => {
 \end{bmatrix}}_{J(\theta) \,=\, [J_1(\theta)\;\; J_2(\theta)]}
 \begin{bmatrix} \dot\theta_1 \\ \dot\theta_2 \end{bmatrix}'/>
             </div>
+            <Terms>
+                <Term math='x_1, x_2'
+                      en={<>position of the tip</>}
+                      ko={<>tip의 위치</>}/>
+                <Term math='L_1, L_2'
+                      en={<>link lengths</>}
+                      ko={<>링크 길이</>}/>
+                <Term math='\theta_1, \theta_2'
+                      en={<>joint angles, <InlineMath math='\theta_2'/> measured from link 1</>}
+                      ko={<>관절각. <InlineMath math='\theta_2'/>는 링크 1을 기준으로 잰다</>}/>
+                <Term math='J_i(\theta)'
+                      en={<>new term: column <InlineMath math='i'/> of the Jacobian</>}
+                      ko={<>새로 추가된 항. Jacobian의 <InlineMath math='i'/>번째 열</>}/>
+            </Terms>
             <T
                 en={<p>
                     The tip velocity is then <InlineMath math='v_\text{tip} = J_1(\theta)\dot\theta_1 + J_2(\theta)\dot\theta_2'/>.
@@ -70,6 +97,22 @@ const Chapter5 = () => {
                 </p>}
             />
             <JacobianColumns/>
+            <T
+                en={<p>
+                    The determinant is worth computing once. Column operations do not change it, so subtract the second
+                    column from the first, which leaves <InlineMath math='L_1(-\sin\theta_1, \cos\theta_1)'/>. Then{" "}
+                    <InlineMath math='\det J = L_1L_2\big(-\sin\theta_1\cos(\theta_1{+}\theta_2) + \cos\theta_1\sin(\theta_1{+}\theta_2)\big) = L_1L_2\sin\theta_2'/>.
+                    It does not contain <InlineMath math='\theta_1'/>, because turning the whole arm about its base
+                    cannot change how freely the tip moves.
+                </p>}
+                ko={<p>
+                    행렬식은 다음과 같이 계산한다. 한 열에서 다른 열을 빼도 행렬식은 변하지 않으므로, 첫째 열에서 둘째
+                    열을 빼서 <InlineMath math='L_1(-\sin\theta_1, \cos\theta_1)'/>로 만든다. 그러면{" "}
+                    <InlineMath math='\det J = L_1L_2\big(-\sin\theta_1\cos(\theta_1{+}\theta_2) + \cos\theta_1\sin(\theta_1{+}\theta_2)\big) = L_1L_2\sin\theta_2'/>다.{" "}
+                    <InlineMath math='\theta_1'/>은 들어 있지 않다. 팔 전체를 base 둘레로 돌려도 tip이 얼마나 자유롭게
+                    움직이는지는 달라지지 않기 때문이다.
+                </p>}
+            />
             <T
                 en={<p>
                     In the next figure, drag on the left to choose how fast each joint spins. On the
@@ -134,6 +177,14 @@ const Chapter5 = () => {
 + e^{[\mathcal{S}_1]\theta_1}[\mathcal{S}_2]e^{-[\mathcal{S}_1]\theta_1}\dot\theta_2
 + e^{[\mathcal{S}_1]\theta_1}e^{[\mathcal{S}_2]\theta_2}[\mathcal{S}_3]e^{-[\mathcal{S}_2]\theta_2}e^{-[\mathcal{S}_1]\theta_1}\dot\theta_3 + \cdots'/>
             </div>
+            <Terms>
+                <Term math='[\mathcal{V}_s]'
+                      en={<>matrix form of the spatial twist</>}
+                      ko={<>spatial twist의 행렬 표현</>}/>
+                <Term math='\mathcal{S}_i, \dot\theta_i'
+                      en={<>screw axis and rate of joint <InlineMath math='i'/></>}
+                      ko={<>관절 <InlineMath math='i'/>의 screw axis와 관절 속도</>}/>
+            </Terms>
             <T
                 en={<p>
                     Each term is a conjugation <InlineMath math='T[\mathcal{S}]T^{-1}'/>, which is the adjoint
@@ -147,6 +198,70 @@ const Chapter5 = () => {
                 </p>}
             />
             <BlockMath math={`J_{si}(\\theta) = \\big[\\mathrm{Ad}_{e^{[\\mathcal{S}_1]\\theta_1}\\cdots e^{[\\mathcal{S}_{i-1}]\\theta_{i-1}}}\\big]\\,\\mathcal{S}_i, \\qquad J_{s1} = \\mathcal{S}_1`}/>
+            <Terms>
+                <Term math='J_{si}'
+                      en={<>new term: column <InlineMath math='i'/> of the space Jacobian <InlineMath math='J_s'/></>}
+                      ko={<>새로 추가된 항. space Jacobian <InlineMath math='J_s'/>의 <InlineMath math='i'/>번째 열</>}/>
+                <Term math='\mathcal{S}_i'
+                      en={<>screw axis of joint <InlineMath math='i'/> at the home position, in the space frame</>}
+                      ko={<>home position에서 space frame으로 표현한 관절 <InlineMath math='i'/>의 screw axis</>}/>
+                <Term math='[\mathrm{Ad}_T]'
+                      en={<>adjoint map of <InlineMath math='T'/>, with <InlineMath math='[\,[\mathrm{Ad}_T]\mathcal{S}\,] = T[\mathcal{S}]T^{-1}'/></>}
+                      ko={<><InlineMath math='T'/>의 adjoint map. <InlineMath math='[\,[\mathrm{Ad}_T]\mathcal{S}\,] = T[\mathcal{S}]T^{-1}'/></>}/>
+                <Term math='\theta_i'
+                      en={<>value of joint <InlineMath math='i'/></>}
+                      ko={<>관절 <InlineMath math='i'/>의 값</>}/>
+            </Terms>
+            <Proof title={<T en={<>columns of the space Jacobian</>} ko={<>space Jacobian의 열</>}/>}>
+                <T
+                    en={<p>
+                        Two facts are used. From the series,{" "}
+                        <InlineMath math='\frac{d}{dt}e^{[\mathcal{S}]\theta} = [\mathcal{S}]\,e^{[\mathcal{S}]\theta}\,\dot\theta'/>{" "}
+                        for constant <InlineMath math='\mathcal{S}'/>, and <InlineMath math='[\mathcal{S}]'/> commutes with
+                        its own exponential. Write <InlineMath math='E_i = e^{[\mathcal{S}_i]\theta_i}'/> and{" "}
+                        <InlineMath math='P_{i-1} = E_1\cdots E_{i-1}'/>, with <InlineMath math='P_0 = I'/>. In the
+                        derivative of <InlineMath math='T = E_1\cdots E_nM'/>, the term in which factor{" "}
+                        <InlineMath math='i'/> is differentiated is
+                    </p>}
+                    ko={<p>
+                        두 가지 사실을 쓴다. 상수 <InlineMath math='\mathcal{S}'/>에 대해 급수를 미분하면{" "}
+                        <InlineMath math='\frac{d}{dt}e^{[\mathcal{S}]\theta} = [\mathcal{S}]\,e^{[\mathcal{S}]\theta}\,\dot\theta'/>이고,{" "}
+                        <InlineMath math='[\mathcal{S}]'/>는 자신의 exponential과 교환된다.{" "}
+                        <InlineMath math='E_i = e^{[\mathcal{S}_i]\theta_i}'/>,{" "}
+                        <InlineMath math='P_{i-1} = E_1\cdots E_{i-1}'/>로 쓰고 <InlineMath math='P_0 = I'/>라 한다.{" "}
+                        <InlineMath math='T = E_1\cdots E_nM'/>의 미분에서 <InlineMath math='i'/>번째 인자를 미분한 항은
+                        다음과 같다.
+                    </p>}
+                />
+                <div className="overflow-x-auto">
+                    <BlockMath math='P_{i-1}\,[\mathcal{S}_i]\,E_iE_{i+1}\cdots E_nM\;\dot\theta_i = P_{i-1}[\mathcal{S}_i]P_{i-1}^{-1}\,\underbrace{P_{i-1}E_i\cdots E_nM}_{T}\;\dot\theta_i'/>
+                </div>
+                <Terms>
+                    <Term math='E_i'
+                          en={<>new term: exponential factor of joint <InlineMath math='i'/></>}
+                          ko={<>새로 추가된 항. 관절 <InlineMath math='i'/>의 exponential 인자</>}/>
+                    <Term math='P_{i-1}'
+                          en={<>new term: product of the factors before joint <InlineMath math='i'/></>}
+                          ko={<>새로 추가된 항. 관절 <InlineMath math='i'/> 앞에 있는 인자들의 곱</>}/>
+                </Terms>
+                <T
+                    en={<p>
+                        The inserted <InlineMath math='P_{i-1}^{-1}P_{i-1}'/> is the identity. Multiplying by{" "}
+                        <InlineMath math='T^{-1}'/> on the right leaves{" "}
+                        <InlineMath math='P_{i-1}[\mathcal{S}_i]P_{i-1}^{-1}\dot\theta_i'/>, which is the matrix form of{" "}
+                        <InlineMath math='[\mathrm{Ad}_{P_{i-1}}]\mathcal{S}_i\,\dot\theta_i'/>. Summing over{" "}
+                        <InlineMath math='i'/> gives <InlineMath math='\mathcal{V}_s = \sum_i J_{si}\dot\theta_i'/>.
+                    </p>}
+                    ko={<p>
+                        사이에 넣은 <InlineMath math='P_{i-1}^{-1}P_{i-1}'/>은 단위행렬이다. 오른쪽에{" "}
+                        <InlineMath math='T^{-1}'/>을 곱하면{" "}
+                        <InlineMath math='P_{i-1}[\mathcal{S}_i]P_{i-1}^{-1}\dot\theta_i'/>가 남고, 이것은{" "}
+                        <InlineMath math='[\mathrm{Ad}_{P_{i-1}}]\mathcal{S}_i\,\dot\theta_i'/>의 행렬 표현이다. 모든{" "}
+                        <InlineMath math='i'/>에 대해 더하면{" "}
+                        <InlineMath math='\mathcal{V}_s = \sum_i J_{si}\dot\theta_i'/>가 된다.
+                    </p>}
+                />
+            </Proof>
             <T
                 en={<p>
                     Physically, <InlineMath math='J_{si}'/> is the screw axis of joint{" "}
@@ -174,6 +289,17 @@ const Chapter5 = () => {
 0 & 0 & 0 & 1
 \end{bmatrix}'/>
             </div>
+            <Terms>
+                <Term math='s_1, c_1'
+                      en={<><InlineMath math='\sin\theta_1'/> and <InlineMath math='\cos\theta_1'/></>}
+                      ko={<><InlineMath math='\sin\theta_1'/>과 <InlineMath math='\cos\theta_1'/></>}/>
+                <Term math='s_{12}, c_{12}'
+                      en={<><InlineMath math='\sin(\theta_1 + \theta_2)'/> and <InlineMath math='\cos(\theta_1 + \theta_2)'/></>}
+                      ko={<><InlineMath math='\sin(\theta_1 + \theta_2)'/>와 <InlineMath math='\cos(\theta_1 + \theta_2)'/></>}/>
+                <Term math='L_1, L_2'
+                      en={<>link lengths</>}
+                      ko={<>링크 길이</>}/>
+            </Terms>
             <T
                 en={<p>
                     Each column is the twist produced when only that joint moves at unit speed. Column 1: rotation about the base's
@@ -202,6 +328,39 @@ const Chapter5 = () => {
                 </p>}
             />
             <BlockMath math={`J_{bi}(\\theta) = \\big[\\mathrm{Ad}_{e^{-[\\mathcal{B}_n]\\theta_n}\\cdots e^{-[\\mathcal{B}_{i+1}]\\theta_{i+1}}}\\big]\\,\\mathcal{B}_i, \\qquad J_{bn} = \\mathcal{B}_n`}/>
+            <Terms>
+                <Term math='J_{bi}'
+                      en={<>new term: column <InlineMath math='i'/> of the body Jacobian <InlineMath math='J_b'/></>}
+                      ko={<>새로 추가된 항. body Jacobian <InlineMath math='J_b'/>의 <InlineMath math='i'/>번째 열</>}/>
+                <Term math='\mathcal{B}_i'
+                      en={<>screw axis of joint <InlineMath math='i'/> at the home position, in the end-effector frame</>}
+                      ko={<>home position에서 end-effector frame으로 표현한 관절 <InlineMath math='i'/>의 screw axis</>}/>
+            </Terms>
+            <Proof title={<T en={<>columns of the body Jacobian</>} ko={<>body Jacobian의 열</>}/>}>
+                <T
+                    en={<p>
+                        Now <InlineMath math='T = MF_1\cdots F_n'/> with{" "}
+                        <InlineMath math='F_i = e^{[\mathcal{B}_i]\theta_i}'/>. Let{" "}
+                        <InlineMath math='Q_i = F_{i+1}\cdots F_n'/>, with <InlineMath math='Q_n = I'/>. The term with
+                        factor <InlineMath math='i'/> differentiated is{" "}
+                        <InlineMath math='MF_1\cdots F_i[\mathcal{B}_i]Q_i\,\dot\theta_i = T\,Q_i^{-1}[\mathcal{B}_i]Q_i\,\dot\theta_i'/>.
+                        Multiplying by <InlineMath math='T^{-1}'/> on the left leaves{" "}
+                        <InlineMath math='Q_i^{-1}[\mathcal{B}_i]Q_i'/>, the matrix form of{" "}
+                        <InlineMath math='[\mathrm{Ad}_{Q_i^{-1}}]\mathcal{B}_i'/>, and{" "}
+                        <InlineMath math='Q_i^{-1} = e^{-[\mathcal{B}_n]\theta_n}\cdots e^{-[\mathcal{B}_{i+1}]\theta_{i+1}}'/>.
+                    </p>}
+                    ko={<p>
+                        이번에는 <InlineMath math='T = MF_1\cdots F_n'/>,{" "}
+                        <InlineMath math='F_i = e^{[\mathcal{B}_i]\theta_i}'/>이다.{" "}
+                        <InlineMath math='Q_i = F_{i+1}\cdots F_n'/>, <InlineMath math='Q_n = I'/>라 한다.{" "}
+                        <InlineMath math='i'/>번째 인자를 미분한 항은{" "}
+                        <InlineMath math='MF_1\cdots F_i[\mathcal{B}_i]Q_i\,\dot\theta_i = T\,Q_i^{-1}[\mathcal{B}_i]Q_i\,\dot\theta_i'/>다.
+                        왼쪽에 <InlineMath math='T^{-1}'/>을 곱하면 <InlineMath math='Q_i^{-1}[\mathcal{B}_i]Q_i'/>가
+                        남는다. 이것은 <InlineMath math='[\mathrm{Ad}_{Q_i^{-1}}]\mathcal{B}_i'/>의 행렬 표현이고,{" "}
+                        <InlineMath math='Q_i^{-1} = e^{-[\mathcal{B}_n]\theta_n}\cdots e^{-[\mathcal{B}_{i+1}]\theta_{i+1}}'/>이다.
+                    </p>}
+                />
+            </Proof>
             <T
                 en={<p>
                     This is the screw axis of joint <InlineMath math='i'/> seen from the <em>displaced
@@ -215,6 +374,35 @@ const Chapter5 = () => {
                 </p>}
             />
             <BlockMath math={`J_b(\\theta) = \\big[\\mathrm{Ad}_{T_{bs}}\\big] J_s(\\theta), \\qquad J_s(\\theta) = \\big[\\mathrm{Ad}_{T_{sb}}\\big] J_b(\\theta)`}/>
+            <Terms>
+                <Term math='T_{sb}, T_{bs}'
+                      en={<>pose of the end-effector frame in the space frame, and its inverse</>}
+                      ko={<>space frame에서 본 end-effector frame의 자세와 그 역</>}/>
+                <Term math='J_s, J_b'
+                      en={<>space and body Jacobian, both <InlineMath math='6\times n'/></>}
+                      ko={<>space Jacobian과 body Jacobian. 모두 <InlineMath math='6\times n'/> 행렬</>}/>
+            </Terms>
+            <Proof>
+                <T
+                    en={<p>
+                        For every <InlineMath math='\dot\theta'/>,{" "}
+                        <InlineMath math='J_b\dot\theta = \mathcal{V}_b = [\mathrm{Ad}_{T_{bs}}]\mathcal{V}_s = [\mathrm{Ad}_{T_{bs}}]J_s\dot\theta'/>,
+                        where the middle step is the change of frame of a twist from Chapter 3. Two matrices that agree on
+                        every vector are equal. The second relation follows from{" "}
+                        <InlineMath math='[\mathrm{Ad}_{T_{bs}}]^{-1} = [\mathrm{Ad}_{T_{sb}}]'/>. The determinant of{" "}
+                        <InlineMath math='[\mathrm{Ad}_T]'/> is <InlineMath math='\det R\cdot\det R = 1'/>, because the
+                        matrix is block triangular, so it is invertible.
+                    </p>}
+                    ko={<p>
+                        모든 <InlineMath math='\dot\theta'/>에 대해{" "}
+                        <InlineMath math='J_b\dot\theta = \mathcal{V}_b = [\mathrm{Ad}_{T_{bs}}]\mathcal{V}_s = [\mathrm{Ad}_{T_{bs}}]J_s\dot\theta'/>다.
+                        가운데 등식은 3장에서 본 twist의 frame 변환이다. 모든 벡터에 대해 같은 값을 주는 두 행렬은 같다.
+                        둘째 관계식은 <InlineMath math='[\mathrm{Ad}_{T_{bs}}]^{-1} = [\mathrm{Ad}_{T_{sb}}]'/>에서 나온다.{" "}
+                        <InlineMath math='[\mathrm{Ad}_T]'/>는 블록 삼각 행렬이므로 행렬식이{" "}
+                        <InlineMath math='\det R\cdot\det R = 1'/>이고, 따라서 invertible이다.
+                    </p>}
+                />
+            </Proof>
             <T
                 en={<p>
                     Since the adjoint map is always invertible, <InlineMath math='J_s(\theta)'/> and{" "}
@@ -226,6 +414,78 @@ const Chapter5 = () => {
                     어느 frame으로 기술하든 달라지지 않는다.
                 </p>}
             />
+            <Example title={<T en={<>both Jacobians of the planar 3R arm</>} ko={<>평면 3R 팔의 두 Jacobian</>}/>}>
+                <T
+                    en={<p>
+                        Continue the example of Chapter 4: <InlineMath math='L = (2.5, 2, 1.5)'/>,{" "}
+                        <InlineMath math='\theta = (30^\circ, 60^\circ, -90^\circ)'/>. The joints are at{" "}
+                        <InlineMath math='q_1 = (0, 0)'/>, <InlineMath math='q_2 = (2.165, 1.25)'/>,{" "}
+                        <InlineMath math='q_3 = (2.165, 3.25)'/>, and the tip is at <InlineMath math='p = (3.665, 3.25)'/>{" "}
+                        with heading <InlineMath math='0^\circ'/>. Only the rows <InlineMath math='\omega_z'/>,{" "}
+                        <InlineMath math='v_x'/>, <InlineMath math='v_y'/> are nonzero. For the space Jacobian{" "}
+                        <InlineMath math='v_i = -\omega_i\times q_i = (q_{iy}, -q_{ix})'/>. For the body Jacobian the frame
+                        is at <InlineMath math='p'/> with the same orientation as <InlineMath math='\{s\}'/>, so{" "}
+                        <InlineMath math='q_i'/> is replaced by <InlineMath math='q_i - p'/>:
+                    </p>}
+                    ko={<p>
+                        4장의 예제 <InlineMath math='L = (2.5, 2, 1.5)'/>,{" "}
+                        <InlineMath math='\theta = (30^\circ, 60^\circ, -90^\circ)'/>를 이어서 쓴다. 관절은{" "}
+                        <InlineMath math='q_1 = (0, 0)'/>, <InlineMath math='q_2 = (2.165, 1.25)'/>,{" "}
+                        <InlineMath math='q_3 = (2.165, 3.25)'/>에 있고, tip은 <InlineMath math='p = (3.665, 3.25)'/>에
+                        있으며 방향은 <InlineMath math='0^\circ'/>다. 0이 아닌 행은 <InlineMath math='\omega_z'/>,{" "}
+                        <InlineMath math='v_x'/>, <InlineMath math='v_y'/>뿐이다. space Jacobian에서는{" "}
+                        <InlineMath math='v_i = -\omega_i\times q_i = (q_{iy}, -q_{ix})'/>다. body Jacobian에서는 frame이{" "}
+                        <InlineMath math='p'/>에 있고 방향이 <InlineMath math='\{s\}'/>와 같으므로 <InlineMath math='q_i'/>{" "}
+                        대신 <InlineMath math='q_i - p'/>를 쓴다.
+                    </p>}
+                />
+                <div className="overflow-x-auto">
+                    <BlockMath math='J_s = \begin{bmatrix} 1 & 1 & 1 \\ 0 & 1.25 & 3.25 \\ 0 & -2.165 & -2.165 \end{bmatrix}, \qquad J_b = \begin{bmatrix} 1 & 1 & 1 \\ -3.25 & -2 & 0 \\ 3.665 & 1.5 & 1.5 \end{bmatrix} \qquad \text{rows } (\omega_z, v_x, v_y)'/>
+                </div>
+                <Terms>
+                    <Term math='\omega_z'
+                          en={<>angular velocity about the axis normal to the plane</>}
+                          ko={<>평면에 수직인 축 둘레의 각속도</>}/>
+                    <Term math='v_x, v_y'
+                          en={<>linear part of the twist, in <InlineMath math='\{s\}'/> for <InlineMath math='J_s'/> and in <InlineMath math='\{b\}'/> for <InlineMath math='J_b'/></>}
+                          ko={<>twist의 선속도 부분. <InlineMath math='J_s'/>에서는 <InlineMath math='\{s\}'/>, <InlineMath math='J_b'/>에서는 <InlineMath math='\{b\}'/>로 표현한다</>}/>
+                </Terms>
+                <T
+                    en={<p>
+                        With <InlineMath math='\dot\theta = (1, -1, 0.5)'/> rad/s the twists are{" "}
+                        <InlineMath math='\mathcal{V}_s = (0.5;\ 0.375, 1.083)'/> and{" "}
+                        <InlineMath math='\mathcal{V}_b = (0.5;\ -1.25, 2.915)'/>. The linear parts differ because they
+                        belong to different points of the body. <InlineMath math='v_b'/> is the velocity of the tip.{" "}
+                        <InlineMath math='v_s'/> is the velocity of the body point that coincides with the origin of{" "}
+                        <InlineMath math='\{s\}'/>, and{" "}
+                        <InlineMath math='v_s + \omega\times p = (0.375 - 0.5\cdot 3.25,\ 1.083 + 0.5\cdot 3.665) = (-1.25, 2.915)'/>{" "}
+                        recovers <InlineMath math='v_b'/>.
+                    </p>}
+                    ko={<p>
+                        <InlineMath math='\dot\theta = (1, -1, 0.5)'/> rad/s이면 twist는{" "}
+                        <InlineMath math='\mathcal{V}_s = (0.5;\ 0.375, 1.083)'/>,{" "}
+                        <InlineMath math='\mathcal{V}_b = (0.5;\ -1.25, 2.915)'/>다. 선속도 부분이 다른 것은 서로 다른 점의
+                        속도이기 때문이다. <InlineMath math='v_b'/>는 tip의 속도다. <InlineMath math='v_s'/>는{" "}
+                        <InlineMath math='\{s\}'/>의 원점과 겹쳐 있는 물체 점의 속도이고,{" "}
+                        <InlineMath math='v_s + \omega\times p = (0.375 - 0.5\cdot 3.25,\ 1.083 + 0.5\cdot 3.665) = (-1.25, 2.915)'/>로{" "}
+                        <InlineMath math='v_b'/>와 맞는다.
+                    </p>}
+                />
+                <T
+                    en={<p>
+                        The lower two rows of <InlineMath math='J_b'/> are the ordinary Jacobian{" "}
+                        <InlineMath math='\partial(x, y)/\partial\theta'/> here only because the heading is{" "}
+                        <InlineMath math='0^\circ'/>. In general <InlineMath math='\dot p = R_{sb}v_b'/>, and the rows have
+                        to be rotated by <InlineMath math='R_{sb}'/> first.
+                    </p>}
+                    ko={<p>
+                        여기서 <InlineMath math='J_b'/>의 아래 두 행이 좌표로 미분한 Jacobian{" "}
+                        <InlineMath math='\partial(x, y)/\partial\theta'/>와 같은 것은 방향이{" "}
+                        <InlineMath math='0^\circ'/>이기 때문이다. 일반적으로는{" "}
+                        <InlineMath math='\dot p = R_{sb}v_b'/>이므로 먼저 <InlineMath math='R_{sb}'/>로 회전시켜야 한다.
+                    </p>}
+                />
+            </Example>
             <T
                 en={<p>
                     Two more points. First, the task may be described by a minimal coordinate
@@ -247,6 +507,101 @@ const Chapter5 = () => {
                 <BlockMath math='J_a(\theta) = \begin{bmatrix} A^{-1}(r) & 0 \\ 0 & R_{sb}(\theta) \end{bmatrix} J_b(\theta),
 \qquad \omega_b = A(r)\,\dot r'/>
             </div>
+            <Terms>
+                <Term math='J_a'
+                      en={<>new term: analytic Jacobian, mapping <InlineMath math='\dot\theta'/> to the rates of the chosen coordinates</>}
+                      ko={<>새로 추가된 항. analytic Jacobian. <InlineMath math='\dot\theta'/>를 선택한 좌표의 변화율로 보낸다</>}/>
+                <Term math='r'
+                      en={<>exponential coordinates <InlineMath math='\hat\omega\theta'/> of the orientation <InlineMath math='R_{sb}'/></>}
+                      ko={<>방향 <InlineMath math='R_{sb}'/>의 exponential coordinates <InlineMath math='\hat\omega\theta'/></>}/>
+                <Term math='A(r)'
+                      en={<>new term: matrix relating <InlineMath math='\dot r'/> to the body angular velocity</>}
+                      ko={<>새로 추가된 항. <InlineMath math='\dot r'/>을 body 각속도로 바꾸는 행렬</>}/>
+                <Term math='\omega_b'
+                      en={<>angular velocity in the body frame, the upper half of <InlineMath math='\mathcal{V}_b'/></>}
+                      ko={<>body frame에서 본 각속도. <InlineMath math='\mathcal{V}_b'/>의 위쪽 절반</>}/>
+            </Terms>
+            <Theorem title={<T en={<>the matrix A(r)</>} ko={<>행렬 A(r)</>}/>}>
+                <div className="overflow-x-auto">
+                    <BlockMath math='A(r) = I - \frac{1 - \cos\|r\|}{\|r\|^2}[r] + \frac{\|r\| - \sin\|r\|}{\|r\|^3}[r]^2, \qquad \det A(r) = \frac{2(1 - \cos\|r\|)}{\|r\|^2}'/>
+                </div>
+                <Terms>
+                    <Term math='[r]'
+                          en={<>skew-symmetric matrix of <InlineMath math='r'/></>}
+                          ko={<><InlineMath math='r'/>의 skew-symmetric 행렬</>}/>
+                    <Term math='\|r\|'
+                          en={<>rotation angle</>}
+                          ko={<>회전각</>}/>
+                </Terms>
+            </Theorem>
+            <Proof>
+                <T
+                    en={<p>
+                        Scale the rotation by <InlineMath math='\sigma \in [0, 1]'/>:{" "}
+                        <InlineMath math='R(\sigma) = e^{[r]\sigma}'/>, so{" "}
+                        <InlineMath math='\partial R/\partial\sigma = R[r]'/>. Let{" "}
+                        <InlineMath math='[w(\sigma)] = R^{\mathsf T}\dot R'/> be the body angular velocity caused by the
+                        time variation of <InlineMath math='r'/>. Differentiating with respect to{" "}
+                        <InlineMath math='\sigma'/> and using{" "}
+                        <InlineMath math='\partial\dot R/\partial\sigma = \dot R[r] + R[\dot r]'/>,
+                    </p>}
+                    ko={<p>
+                        회전을 <InlineMath math='\sigma \in [0, 1]'/>로 나누어{" "}
+                        <InlineMath math='R(\sigma) = e^{[r]\sigma}'/>라 하면{" "}
+                        <InlineMath math='\partial R/\partial\sigma = R[r]'/>이다. <InlineMath math='r'/>이 시간에 따라
+                        변해서 생기는 body 각속도를 <InlineMath math='[w(\sigma)] = R^{\mathsf T}\dot R'/>로 둔다.{" "}
+                        <InlineMath math='\sigma'/>로 미분하고{" "}
+                        <InlineMath math='\partial\dot R/\partial\sigma = \dot R[r] + R[\dot r]'/>을 쓰면
+                    </p>}
+                />
+                <div className="overflow-x-auto">
+                    <BlockMath math='\begin{gathered} \frac{\partial[w]}{\partial\sigma} = [w][r] - [r][w] + [\dot r] = [\dot r - r\times w], \qquad w(0) = 0 \\[8pt] \Longrightarrow\quad w(1) = \int_0^1 e^{-[r]\sigma}\,d\sigma\;\dot r \end{gathered}'/>
+                </div>
+                <Terms>
+                    <Term math='\sigma'
+                          en={<>new term: fraction of the rotation, between 0 and 1</>}
+                          ko={<>새로 추가된 항. 회전을 나눈 비율. 0과 1 사이의 값</>}/>
+                    <Term math='w(\sigma)'
+                          en={<>new term: body angular velocity of <InlineMath math='R(\sigma)'/>, equal to <InlineMath math='\omega_b'/> at <InlineMath math='\sigma = 1'/></>}
+                          ko={<>새로 추가된 항. <InlineMath math='R(\sigma)'/>의 body 각속도. <InlineMath math='\sigma = 1'/>이면 <InlineMath math='\omega_b'/>다</>}/>
+                </Terms>
+                <T
+                    en={<p>
+                        The last step solves a linear equation with constant coefficient matrix <InlineMath math='-[r]'/>.
+                        Inserting Rodrigues' formula,{" "}
+                        <InlineMath math='e^{-[r]\sigma} = I - \frac{\sin(\|r\|\sigma)}{\|r\|}[r] + \frac{1-\cos(\|r\|\sigma)}{\|r\|^2}[r]^2'/>,
+                        and integrating term by term gives <InlineMath math='A(r)'/>. The eigenvalues of{" "}
+                        <InlineMath math='[r]'/> are <InlineMath math='0'/> and <InlineMath math='\pm i\|r\|'/>, so those of{" "}
+                        <InlineMath math='A'/> are <InlineMath math='1'/> and{" "}
+                        <InlineMath math='(1 - e^{\mp i\|r\|})/(\pm i\|r\|)'/>, and their product is the stated determinant.
+                    </p>}
+                    ko={<p>
+                        마지막 단계는 계수 행렬이 상수 <InlineMath math='-[r]'/>인 선형 미분방정식을 푼 것이다. Rodrigues'
+                        formula{" "}
+                        <InlineMath math='e^{-[r]\sigma} = I - \frac{\sin(\|r\|\sigma)}{\|r\|}[r] + \frac{1-\cos(\|r\|\sigma)}{\|r\|^2}[r]^2'/>을
+                        대입해 항별로 적분하면 <InlineMath math='A(r)'/>이 나온다. <InlineMath math='[r]'/>의 eigenvalue는{" "}
+                        <InlineMath math='0'/>, <InlineMath math='\pm i\|r\|'/>이므로 <InlineMath math='A'/>의 eigenvalue는{" "}
+                        <InlineMath math='1'/>과 <InlineMath math='(1 - e^{\mp i\|r\|})/(\pm i\|r\|)'/>이고, 이들의 곱이
+                        위의 행렬식이다.
+                    </p>}
+                />
+            </Proof>
+            <T
+                en={<p>
+                    <InlineMath math='A(r)'/> is singular at <InlineMath math='\|r\| = 2\pi'/>. The coordinates{" "}
+                    <InlineMath math='r'/> fail there although the arm itself has no difficulty. A singularity of{" "}
+                    <InlineMath math='J_a'/> that is not one of <InlineMath math='J_b'/> is a singularity of the
+                    representation in the sense of Chapter 2. For this reason the geometric Jacobians{" "}
+                    <InlineMath math='J_s'/> and <InlineMath math='J_b'/> are preferred in computation.
+                </p>}
+                ko={<p>
+                    <InlineMath math='A(r)'/>은 <InlineMath math='\|r\| = 2\pi'/>에서 singular다. 팔에는 아무 문제가
+                    없는데 좌표 <InlineMath math='r'/>이 역할을 하지 못하는 것이다. <InlineMath math='J_b'/>에는 없고{" "}
+                    <InlineMath math='J_a'/>에만 있는 singularity는 2장에서 말한 singularity of the representation이다.
+                    그래서 계산에는 주로 geometric Jacobian인 <InlineMath math='J_s'/>와 <InlineMath math='J_b'/>를
+                    쓴다.
+                </p>}
+            />
             <T
                 en={<p>
                     Second, consider the inverse problem of finding the <InlineMath math='\dot\theta'/> that produces a
@@ -269,6 +624,56 @@ const Chapter5 = () => {
                     이 문제는 6장에서 자세히 다룬다.
                 </p>}
             />
+            <T
+                en={<p>
+                    The rank–nullity theorem summarizes the cases. With{" "}
+                    <InlineMath math='\rho = \operatorname{rank}J(\theta)'/>, the twists the arm can produce form a{" "}
+                    <InlineMath math='\rho'/>-dimensional subspace, the range of <InlineMath math='J'/>, and the joint
+                    velocities that leave the end-effector at rest form the null space, of dimension{" "}
+                    <InlineMath math='n - \rho'/>.
+                </p>}
+                ko={<p>
+                    이 경우들은 rank–nullity theorem으로 정리된다.{" "}
+                    <InlineMath math='\rho = \operatorname{rank}J(\theta)'/>라 하면 팔이 낼 수 있는 twist는{" "}
+                    <InlineMath math='J'/>의 range인 <InlineMath math='\rho'/>차원 부분공간을 이루고, end-effector를
+                    움직이지 않는 관절 속도는 <InlineMath math='n - \rho'/>차원의 null space를 이룬다.
+                </p>}
+            />
+            <Example title={<T en={<>an internal motion</>} ko={<>internal motion</>}/>}>
+                <T
+                    en={<p>
+                        Ask the 3R arm of the previous example to hold only the position of its tip. The{" "}
+                        <InlineMath math='2\times 3'/> Jacobian consists of the rows <InlineMath math='v_x'/> and{" "}
+                        <InlineMath math='v_y'/> of <InlineMath math='J_b'/>, and a null vector{" "}
+                        <InlineMath math='n = (1, n_2, n_3)'/> satisfies
+                    </p>}
+                    ko={<p>
+                        앞 예제의 3R 팔이 tip의 위치만 유지하면 된다고 한다. <InlineMath math='2\times 3'/> Jacobian은{" "}
+                        <InlineMath math='J_b'/>의 <InlineMath math='v_x'/>, <InlineMath math='v_y'/> 행이고, null vector{" "}
+                        <InlineMath math='n = (1, n_2, n_3)'/>은 다음을 만족한다.
+                    </p>}
+                />
+                <div className="overflow-x-auto">
+                    <BlockMath math='\begin{aligned} -3.25 - 2n_2 &= 0 \\ 3.665 + 1.5n_2 + 1.5n_3 &= 0 \end{aligned} \qquad\Longrightarrow\qquad n = (1,\ -1.625,\ -0.818)'/>
+                </div>
+                <Terms>
+                    <Term math='n'
+                          en={<>new term: joint velocity with <InlineMath math='Jn = 0'/>, scaled so that its first entry is 1</>}
+                          ko={<>새로 추가된 항. <InlineMath math='Jn = 0'/>인 관절 속도. 첫째 성분이 1이 되게 맞춘다</>}/>
+                </Terms>
+                <T
+                    en={<p>
+                        Moving the joints in this ratio leaves the tip at rest while the hand turns at{" "}
+                        <InlineMath math='1 - 1.625 - 0.818 = -1.443'/> rad/s. The ratio holds only at this instant. As the
+                        arm moves, <InlineMath math='J'/> changes and <InlineMath math='n'/> has to be recomputed.
+                    </p>}
+                    ko={<p>
+                        관절을 이 비율로 움직이면 tip은 멈춰 있고 손은 <InlineMath math='1 - 1.625 - 0.818 = -1.443'/>{" "}
+                        rad/s로 돈다. 이 비율은 이 순간에만 맞는다. 팔이 움직이면 <InlineMath math='J'/>가 변하므로{" "}
+                        <InlineMath math='n'/>을 다시 계산해야 한다.
+                    </p>}
+                />
+            </Example>
 
             <T en={<h2>Statics of Open Chains</h2>} ko={<h2>Open Chain의 Statics</h2>}/>
             <T
@@ -288,6 +693,79 @@ const Chapter5 = () => {
                 </p>}
             />
             <BlockMath math={`\\tau = J^{\\mathsf T}(\\theta)\\,\\mathcal{F}`}/>
+            <Terms>
+                <Term math='\tau'
+                      en={<>new term: joint torques (forces for prismatic joints)</>}
+                      ko={<>새로 추가된 항. 관절 토크. prismatic 관절이면 힘</>}/>
+                <Term math='\mathcal{F}'
+                      en={<>new term: wrench <InlineMath math='(m, f)'/> that the end-effector applies to the environment</>}
+                      ko={<>새로 추가된 항. end-effector가 환경에 가하는 wrench <InlineMath math='(m, f)'/></>}/>
+                <Term math='J(\theta)'
+                      en={<><InlineMath math='J_s'/> or <InlineMath math='J_b'/>, in the same frame as <InlineMath math='\mathcal{F}'/></>}
+                      ko={<><InlineMath math='\mathcal{F}'/>와 같은 frame에서 표현한 <InlineMath math='J_s'/> 또는 <InlineMath math='J_b'/></>}/>
+            </Terms>
+            <T
+                en={<p>
+                    The assumptions deserve to be listed. The arm is at rest or moves so slowly that no power goes into
+                    kinetic energy. Friction in the joints is neglected. The weight of the links is not included, so{" "}
+                    <InlineMath math='\tau'/> is only the part of the torque that balances{" "}
+                    <InlineMath math='\mathcal{F}'/>. With gravity, the actuators must supply{" "}
+                    <InlineMath math='\tau = g(\theta) + J^{\mathsf T}(\theta)\mathcal{F}'/>, where{" "}
+                    <InlineMath math='g(\theta)'/> is the gravity vector of Chapter 8. The argument uses <em>every</em>{" "}
+                    <InlineMath math='\dot\theta'/>. Since{" "}
+                    <InlineMath math='(\tau - J^{\mathsf T}\mathcal{F})^{\mathsf T}\dot\theta = 0'/> holds for all of
+                    them, choosing <InlineMath math='\dot\theta = \tau - J^{\mathsf T}\mathcal{F}'/> shows that this
+                    vector has zero length.
+                </p>}
+                ko={<p>
+                    이 식에는 몇 가지 가정이 있다. 팔은 멈춰 있거나, 운동 에너지로 들어가는 power를 무시할 만큼 느리게
+                    움직인다. 관절 마찰은 무시한다. 링크의 무게도 넣지 않았으므로 <InlineMath math='\tau'/>는 전체 토크
+                    중 <InlineMath math='\mathcal{F}'/>와 평형을 이루는 부분이다. 중력까지 고려하면 actuator는{" "}
+                    <InlineMath math='\tau = g(\theta) + J^{\mathsf T}(\theta)\mathcal{F}'/>를 내야 하고,{" "}
+                    <InlineMath math='g(\theta)'/>는 8장의 중력 벡터다. 유도에는 <em>모든</em>{" "}
+                    <InlineMath math='\dot\theta'/>에 대해 성립한다는 조건을 썼다.{" "}
+                    <InlineMath math='(\tau - J^{\mathsf T}\mathcal{F})^{\mathsf T}\dot\theta = 0'/>이 항상 성립하므로{" "}
+                    <InlineMath math='\dot\theta = \tau - J^{\mathsf T}\mathcal{F}'/>를 넣으면 이 벡터의 크기가 0이다.
+                </p>}
+            />
+            <Example title={<T en={<>torques of a 2R arm</>} ko={<>2R 팔의 토크</>}/>}>
+                <T
+                    en={<p>
+                        Take <InlineMath math='L = (2.5, 2)'/> and <InlineMath math='\theta = (30^\circ, 60^\circ)'/>. The
+                        elbow is at <InlineMath math='(2.165, 1.25)'/> and the tip directly above it at{" "}
+                        <InlineMath math='(2.165, 3.25)'/>. Force only is of interest, so the <InlineMath math='2\times 2'/>{" "}
+                        Jacobian of the tip position is used:
+                    </p>}
+                    ko={<p>
+                        <InlineMath math='L = (2.5, 2)'/>, <InlineMath math='\theta = (30^\circ, 60^\circ)'/>라 한다.
+                        팔꿈치는 <InlineMath math='(2.165, 1.25)'/>에, tip은 그 바로 위 <InlineMath math='(2.165, 3.25)'/>에
+                        있다. 힘만 고려하므로 tip 위치의 <InlineMath math='2\times 2'/> Jacobian을 쓴다.
+                    </p>}
+                />
+                <div className="overflow-x-auto">
+                    <BlockMath math='\begin{gathered} J = \begin{bmatrix} -3.25 & -2 \\ 2.165 & 0 \end{bmatrix} \\[8pt] f = \begin{bmatrix} 0 \\ -10 \end{bmatrix} \Rightarrow \tau = J^{\mathsf T}f = \begin{bmatrix} -21.65 \\ 0 \end{bmatrix}, \qquad f = \begin{bmatrix} 10 \\ 0 \end{bmatrix} \Rightarrow \tau = \begin{bmatrix} -32.5 \\ -20 \end{bmatrix} \end{gathered}'/>
+                </div>
+                <Terms>
+                    <Term math='f'
+                          en={<>force applied by the tip to the environment, in newtons</>}
+                          ko={<>tip이 환경에 가하는 힘. 단위 N</>}/>
+                    <Term math='\tau'
+                          en={<>joint torques in N·m, with lengths in metres</>}
+                          ko={<>관절 토크. 길이를 m로 재면 단위는 N·m</>}/>
+                </Terms>
+                <T
+                    en={<p>
+                        Each entry is a force times a moment arm. Pushing down with 10 N needs no torque at joint 2, because
+                        the line of action passes through the elbow, and <InlineMath math='10 \cdot 2.165'/> N·m at joint 1.
+                        Pushing sideways has moment arms 3.25 and 2 about the two joints.
+                    </p>}
+                    ko={<p>
+                        각 성분은 힘에 모멘트 팔을 곱한 값이다. 10 N으로 아래로 밀 때는 힘의 작용선이 팔꿈치를 지나므로 관절
+                        2에 토크가 필요 없고, 관절 1에는 <InlineMath math='10 \cdot 2.165'/> N·m가 필요하다. 옆으로 밀 때의
+                        모멘트 팔은 두 관절에 대해 각각 3.25와 2다.
+                    </p>}
+                />
+            </Example>
             <T
                 en={<p>
                     The Jacobian maps joint velocities to a twist, and its transpose maps an end-effector wrench{" "}
@@ -358,6 +836,16 @@ const Chapter5 = () => {
             />
             <T
                 en={<p>
+                    The conditions are geometric because the rank does not depend on the frame. Each can be proved by
+                    choosing the frame that makes the columns simple.
+                </p>}
+                ko={<p>
+                    rank는 frame에 의존하지 않으므로 이 조건들은 기하적으로 쓸 수 있다. 열이 간단해지는 frame을 고르면
+                    각각을 증명할 수 있다.
+                </p>}
+            />
+            <T
+                en={<p>
                     In every case the Jacobian columns become linearly dependent. Take the collinear case
                     as an example. With <InlineMath math='\omega_{s1} = \omega_{s2}'/> and both{" "}
                     <InlineMath math='q_1, q_2'/> on the shared axis,{" "}
@@ -374,6 +862,178 @@ const Chapter5 = () => {
 = \begin{bmatrix} \omega_{s2} \\ -\omega_{s2}\times q_2 \end{bmatrix} = J_{s2}
 \quad\Longrightarrow\quad \operatorname{rank} J_s < 6'/>
             </div>
+            <Terms>
+                <Term math='\omega_{si}, q_i'
+                      en={<>direction of joint axis <InlineMath math='i'/> and a point on it, at the current configuration</>}
+                      ko={<>현재 configuration에서 관절 축 <InlineMath math='i'/>의 방향과 축 위의 한 점</>}/>
+            </Terms>
+            <Proof title={<T en={<>the other three conditions</>} ko={<>나머지 세 조건</>}/>}>
+                <T
+                    en={<ul className="list-disc pl-6 space-y-1">
+                        <li>
+                            <strong>Three axes parallel and coplanar.</strong> Put the origin on the first axis,{" "}
+                            <InlineMath math='\hat{\mathrm{z}}'/> along the axes and <InlineMath math='\hat{\mathrm{x}}'/>{" "}
+                            in their common plane. The axes pass through <InlineMath math='x = 0, a, b'/>, and the columns
+                            are <InlineMath math='(0,0,1,0,0,0)'/>, <InlineMath math='(0,0,1,0,-a,0)'/>,{" "}
+                            <InlineMath math='(0,0,1,0,-b,0)'/>. Then <InlineMath math='b(J_2 - J_1) - a(J_3 - J_1) = 0'/>{" "}
+                            is a nontrivial combination.
+                        </li>
+                        <li>
+                            <strong>Four axes through one point.</strong> Put the origin at that point. Every{" "}
+                            <InlineMath math='v_i = -\omega_i\times 0 = 0'/>, so the four columns lie in the
+                            three-dimensional subspace <InlineMath math='(\omega, 0)'/> and are dependent.
+                        </li>
+                        <li>
+                            <strong>Six axes meeting one line.</strong> Let the line be{" "}
+                            <InlineMath math='\hat{\mathrm{z}}'/> and take <InlineMath math='q_i = (0, 0, z_i)'/> at the
+                            intersections. Then <InlineMath math='v_i = -\omega_i\times q_i'/> is orthogonal to{" "}
+                            <InlineMath math='q_i'/>, so its <InlineMath math='z'/> component is zero for every{" "}
+                            <InlineMath math='i'/>. The sixth row of <InlineMath math='J_s'/> vanishes and the rank is at
+                            most 5. By statics, a pure force along the line needs no joint torque.
+                        </li>
+                    </ul>}
+                    ko={<ul className="list-disc pl-6 space-y-1">
+                        <li>
+                            <strong>세 축이 parallel하고 coplanar인 경우.</strong> 원점을 첫째 축 위에 두고,{" "}
+                            <InlineMath math='\hat{\mathrm{z}}'/>를 축 방향, <InlineMath math='\hat{\mathrm{x}}'/>를 세 축이
+                            놓인 평면 안으로 잡는다. 축은 <InlineMath math='x = 0, a, b'/>를 지나고, 열은{" "}
+                            <InlineMath math='(0,0,1,0,0,0)'/>, <InlineMath math='(0,0,1,0,-a,0)'/>,{" "}
+                            <InlineMath math='(0,0,1,0,-b,0)'/>이다. <InlineMath math='b(J_2 - J_1) - a(J_3 - J_1) = 0'/>은
+                            계수가 모두 0이지는 않은 결합이다.
+                        </li>
+                        <li>
+                            <strong>네 축이 한 점을 지나는 경우.</strong> 원점을 그 점에 둔다. 모든{" "}
+                            <InlineMath math='v_i = -\omega_i\times 0 = 0'/>이므로 네 열은 3차원 부분공간{" "}
+                            <InlineMath math='(\omega, 0)'/> 안에 있고, 따라서 linearly dependent다.
+                        </li>
+                        <li>
+                            <strong>여섯 축이 한 직선과 만나는 경우.</strong> 그 직선을{" "}
+                            <InlineMath math='\hat{\mathrm{z}}'/>로 두고 교점을 <InlineMath math='q_i = (0, 0, z_i)'/>로
+                            잡는다. <InlineMath math='v_i = -\omega_i\times q_i'/>는 <InlineMath math='q_i'/>와 직교하므로
+                            모든 <InlineMath math='i'/>에서 <InlineMath math='z'/> 성분이 0이다. <InlineMath math='J_s'/>의
+                            여섯째 행이 0이 되어 rank는 5 이하다. statics로 보면 이 직선 방향의 순수한 힘은 관절 토크 없이
+                            버틴다.
+                        </li>
+                    </ul>}
+                />
+            </Proof>
+            <Example title={<T en={<>rank computation by hand: a spherical wrist</>} ko={<>손으로 하는 rank 계산: spherical wrist</>}/>}>
+                <T
+                    en={<p>
+                        Three revolute axes intersect at the wrist center, with the origin placed there. At zero angles they
+                        point along <InlineMath math='\hat{\mathrm{z}}'/>, <InlineMath math='\hat{\mathrm{y}}'/>,{" "}
+                        <InlineMath math='\hat{\mathrm{z}}'/>. The linear parts vanish, and the angular parts are the axes
+                        after the preceding joints have moved them, <InlineMath math='\omega_4 = \hat{\mathrm{z}}'/>,{" "}
+                        <InlineMath math='\omega_5 = \operatorname{Rot}(\hat{\mathrm{z}}, \theta_4)\hat{\mathrm{y}}'/>,{" "}
+                        <InlineMath math='\omega_6 = \operatorname{Rot}(\hat{\mathrm{z}}, \theta_4)\operatorname{Rot}(\hat{\mathrm{y}}, \theta_5)\hat{\mathrm{z}}'/>:
+                    </p>}
+                    ko={<p>
+                        revolute 축 세 개가 wrist center에서 만나고, 원점을 그곳에 둔다. 모든 각이 0일 때 축 방향은{" "}
+                        <InlineMath math='\hat{\mathrm{z}}'/>, <InlineMath math='\hat{\mathrm{y}}'/>,{" "}
+                        <InlineMath math='\hat{\mathrm{z}}'/>다. 선속도 부분은 0이고, 각속도 부분은 앞의 관절들이 옮겨 놓은
+                        축이다. 즉 <InlineMath math='\omega_4 = \hat{\mathrm{z}}'/>,{" "}
+                        <InlineMath math='\omega_5 = \operatorname{Rot}(\hat{\mathrm{z}}, \theta_4)\hat{\mathrm{y}}'/>,{" "}
+                        <InlineMath math='\omega_6 = \operatorname{Rot}(\hat{\mathrm{z}}, \theta_4)\operatorname{Rot}(\hat{\mathrm{y}}, \theta_5)\hat{\mathrm{z}}'/>이다.
+                    </p>}
+                />
+                <div className="overflow-x-auto">
+                    <BlockMath math='J_\omega = \begin{bmatrix} 0 & -s_4 & c_4s_5 \\ 0 & c_4 & s_4s_5 \\ 1 & 0 & c_5 \end{bmatrix}, \qquad \det J_\omega = -s_4^2s_5 - c_4^2s_5 = -\sin\theta_5'/>
+                </div>
+                <Terms>
+                    <Term math='J_\omega'
+                          en={<>new term: angular part of the wrist Jacobian</>}
+                          ko={<>새로 추가된 항. 손목 Jacobian의 각속도 부분</>}/>
+                    <Term math='s_i, c_i'
+                          en={<><InlineMath math='\sin\theta_i'/> and <InlineMath math='\cos\theta_i'/></>}
+                          ko={<><InlineMath math='\sin\theta_i'/>와 <InlineMath math='\cos\theta_i'/></>}/>
+                </Terms>
+                <T
+                    en={<p>
+                        The determinant is expanded along the last row. The wrist is singular exactly when{" "}
+                        <InlineMath math='\theta_5 = 0'/> or <InlineMath math='\pi'/>, where the sixth axis is collinear
+                        with the fourth. Then columns 1 and 3 coincide up to sign, joints 4 and 6 produce the same rotation,
+                        and the instantaneous rotation about{" "}
+                        <InlineMath math='\operatorname{Rot}(\hat{\mathrm{z}}, \theta_4)\hat{\mathrm{x}}'/> is lost. This
+                        configuration can occur anywhere in the workspace, so it cannot be avoided by staying away from the
+                        boundary.
+                    </p>}
+                    ko={<p>
+                        행렬식은 마지막 행을 따라 전개했다. 손목은 <InlineMath math='\theta_5 = 0'/> 또는{" "}
+                        <InlineMath math='\pi'/>일 때만 singular이고, 이때 여섯째 축이 넷째 축과 collinear가 된다. 그러면
+                        1열과 3열이 부호를 빼면 같고, 관절 4와 관절 6이 같은 회전을 만들며,{" "}
+                        <InlineMath math='\operatorname{Rot}(\hat{\mathrm{z}}, \theta_4)\hat{\mathrm{x}}'/> 둘레로는
+                        순간적으로 회전할 수 없다. 이 configuration은 workspace 안 어디에서나 생길 수 있어, 경계에서 떨어져
+                        있는 것만으로는 피할 수 없다.
+                    </p>}
+                />
+            </Example>
+            <T
+                en={<p>
+                    It is useful to separate two situations. At the <em>boundary</em> of the workspace the arm is
+                    stretched out or folded back, and the lost direction points out of the reachable set. In the{" "}
+                    <em>interior</em>, two or more axes line up, as in the wrist above. Interior singularities are the
+                    more troublesome ones, because a path through the middle of the workspace can pass close to them.
+                </p>}
+                ko={<p>
+                    singularity는 두 상황으로 나누어 보는 것이 좋다. workspace의 <em>경계</em>에서는 팔이 완전히
+                    펴지거나 접혀 있고, 잃어버린 방향은 도달할 수 없는 쪽을 향한다. workspace <em>안쪽</em>에서는 위의
+                    손목처럼 축 두 개 이상이 한 줄로 놓인다. workspace 가운데를 지나는 경로도 가까이 지나갈 수 있으므로
+                    안쪽의 singularity가 더 다루기 어렵다.
+                </p>}
+            />
+            <T
+                en={<p>
+                    Being near a singularity already causes trouble. Let the 2R arm with{" "}
+                    <InlineMath math='L = (2.5, 2)'/> move its tip toward the base at 0.1 m/s. The required joint speeds
+                    follow from <InlineMath math='\dot\theta = J^{-1}v'/>, which divides by{" "}
+                    <InlineMath math='\det J = 5\sin\theta_2'/>:
+                </p>}
+                ko={<p>
+                    singularity에 정확히 놓이지 않고 가까이만 가도 문제가 생긴다. <InlineMath math='L = (2.5, 2)'/>인 2R
+                    팔의 tip을 base와 tip을 잇는 직선 방향으로 0.1 m/s로 움직인다고 한다. 필요한 관절 속도는{" "}
+                    <InlineMath math='\dot\theta = J^{-1}v'/>이고, <InlineMath math='\det J = 5\sin\theta_2'/>로 나누게
+                    된다.
+                </p>}
+            />
+            <div className="overflow-x-auto">
+                <table className="table-center text-sm">
+                    <thead>
+                        <tr className="border-b border-border text-muted">
+                            <th className="px-3 py-1.5"><InlineMath math='\theta_2'/></th>
+                            <th className="px-3 py-1.5"><InlineMath math='|\dot\theta_1|'/> (rad/s)</th>
+                            <th className="px-3 py-1.5"><InlineMath math='|\dot\theta_2|'/> (rad/s)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr className="border-b border-border">
+                            <td className="px-3 py-1.5"><InlineMath math='30^\circ'/></td>
+                            <td className="px-3 py-1.5">0.077</td>
+                            <td className="px-3 py-1.5">0.174</td>
+                        </tr>
+                        <tr className="border-b border-border">
+                            <td className="px-3 py-1.5"><InlineMath math='5^\circ'/></td>
+                            <td className="px-3 py-1.5">0.458</td>
+                            <td className="px-3 py-1.5">1.032</td>
+                        </tr>
+                        <tr className="border-b border-border">
+                            <td className="px-3 py-1.5"><InlineMath math='1^\circ'/></td>
+                            <td className="px-3 py-1.5">2.292</td>
+                            <td className="px-3 py-1.5">5.157</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <T
+                en={<p>
+                    The tip speed is the same in every row. A Cartesian path planned without regard to this can exceed
+                    the joint speed limits close to a singularity. Chapter 6 treats the numerical side of the problem
+                    and Chapter 9 the timing.
+                </p>}
+                ko={<p>
+                    모든 행에서 tip의 속력은 같다. 이를 고려하지 않고 계획한 Cartesian 경로는 singularity 근처에서 관절
+                    속도 한계를 넘을 수 있다. 수치적인 처리는 6장에서, 시간 배분은 9장에서 다룬다.
+                </p>}
+            />
             <T
                 en={<p>
                     Singularities also do not depend on where the base and end-effector frames are placed.
@@ -409,6 +1069,33 @@ const Chapter5 = () => {
 = \dot q^{\mathsf T}A^{-1}\dot q,
 \qquad A = JJ^{\mathsf T}'/>
             </div>
+            <Terms>
+                <Term math='\dot q'
+                      en={<>new term: task-space velocity, <InlineMath math='\dot q = J\dot\theta'/></>}
+                      ko={<>새로 추가된 항. task space의 속도. <InlineMath math='\dot q = J\dot\theta'/></>}/>
+                <Term math='A'
+                      en={<>new term: symmetric positive definite matrix <InlineMath math='JJ^{\mathsf T}'/> away from singularities</>}
+                      ko={<>새로 추가된 항. <InlineMath math='JJ^{\mathsf T}'/>. singularity가 아니면 symmetric positive definite 행렬이다</>}/>
+                <Term math='\dot\theta'
+                      en={<>joint velocity on the unit sphere</>}
+                      ko={<>단위 구 위의 관절 속도</>}/>
+            </Terms>
+            <T
+                en={<p>
+                    The derivation assumes a square invertible <InlineMath math='J'/>. For a redundant arm,{" "}
+                    <InlineMath math='J^{-1}'/> is replaced by the minimum-norm solution{" "}
+                    <InlineMath math='\dot\theta = J^{\mathsf T}(JJ^{\mathsf T})^{-1}\dot q'/> of Chapter 6. Then{" "}
+                    <InlineMath math='\dot\theta^{\mathsf T}\dot\theta = \dot q^{\mathsf T}(JJ^{\mathsf T})^{-1}\dot q'/>{" "}
+                    again, so the same ellipsoid bounds the velocities that joint velocities of norm 1 can produce.
+                </p>}
+                ko={<p>
+                    이 유도에서는 <InlineMath math='J'/>가 정사각이고 invertible이라고 가정했다. redundant 팔에서는{" "}
+                    <InlineMath math='J^{-1}'/> 대신 6장의 최소 노름 해{" "}
+                    <InlineMath math='\dot\theta = J^{\mathsf T}(JJ^{\mathsf T})^{-1}\dot q'/>를 쓴다. 그러면 이번에도{" "}
+                    <InlineMath math='\dot\theta^{\mathsf T}\dot\theta = \dot q^{\mathsf T}(JJ^{\mathsf T})^{-1}\dot q'/>가
+                    되므로, 같은 ellipsoid가 크기 1의 관절 속도로 낼 수 있는 속도의 경계를 나타낸다.
+                </p>}
+            />
             <T
                 en={<p>
                     This is the equation of an ellipsoid: the <strong>manipulability ellipsoid</strong>. Its
@@ -440,6 +1127,155 @@ const Chapter5 = () => {
                     <InlineMath math='\mu_1 = \sqrt{\lambda_\text{max}/\lambda_\text{min}} \ge 1'/> (1에 가까울수록 모든 방향이 고르게 쉽다), 그 제곱 <InlineMath math='\mu_2'/> (<InlineMath math='A'/>의{" "}
                     <em>condition number</em>), 그리고 ellipsoid 부피에 비례하는 지표{" "}
                     <InlineMath math='\mu_3 = \sqrt{\det A}'/> (클수록 좋다).
+                </p>}
+            />
+            <T
+                en={<p>
+                    <InlineMath math='\mu_3'/> is the manipulability measure of Yoshikawa
+                    (<em>Manipulability of Robotic Mechanisms</em>, International Journal of Robotics Research 4(2),
+                    1985). For a square Jacobian it equals <InlineMath math='|\det J|'/>, because{" "}
+                    <InlineMath math='\det(JJ^{\mathsf T}) = (\det J)^2'/>.
+                </p>}
+                ko={<p>
+                    <InlineMath math='\mu_3'/>은 Yoshikawa가 제안한 manipulability
+                    measure다(<em>Manipulability of Robotic Mechanisms</em>, International Journal of Robotics Research
+                    4(2), 1985). Jacobian이 정사각이면 <InlineMath math='\det(JJ^{\mathsf T}) = (\det J)^2'/>이므로{" "}
+                    <InlineMath math='|\det J|'/>와 같다.
+                </p>}
+            />
+            <Example title={<T en={<>the measures of a 2R arm</>} ko={<>2R 팔의 지표 계산</>}/>}>
+                <T
+                    en={<p>
+                        For <InlineMath math='L = (2.5, 2)'/> and <InlineMath math='\theta = (30^\circ, 60^\circ)'/>, with
+                        the Jacobian of the statics example,
+                    </p>}
+                    ko={<p>
+                        <InlineMath math='L = (2.5, 2)'/>, <InlineMath math='\theta = (30^\circ, 60^\circ)'/>에서 statics
+                        예제의 Jacobian을 쓰면
+                    </p>}
+                />
+                <div className="overflow-x-auto">
+                    <BlockMath math='\begin{gathered} A = JJ^{\mathsf T} = \begin{bmatrix} 14.563 & -7.036 \\ -7.036 & 4.688 \end{bmatrix} \\[8pt] \lambda = \frac{19.25 \pm \sqrt{19.25^2 - 4\cdot 18.75}}{2} = 18.22,\ 1.029 \end{gathered}'/>
+                </div>
+                <Terms>
+                    <Term math='\lambda'
+                          en={<>eigenvalues of <InlineMath math='A'/>, from its trace 19.25 and determinant 18.75</>}
+                          ko={<><InlineMath math='A'/>의 eigenvalue. trace 19.25와 행렬식 18.75에서 구한다</>}/>
+                </Terms>
+                <T
+                    en={<p>
+                        The semi-axes are <InlineMath math='\sqrt{18.22} = 4.269'/> and{" "}
+                        <InlineMath math='\sqrt{1.029} = 1.014'/>. The measures are <InlineMath math='\mu_1 = 4.21'/>,{" "}
+                        <InlineMath math='\mu_2 = 17.7'/> and{" "}
+                        <InlineMath math='\mu_3 = \sqrt{18.75} = 4.33 = L_1L_2\sin 60^\circ'/>. The force ellipsoid has
+                        semi-axes <InlineMath math='0.234'/> and <InlineMath math='0.986'/>. The dependence on the elbow
+                        angle is
+                    </p>}
+                    ko={<p>
+                        반축은 <InlineMath math='\sqrt{18.22} = 4.269'/>와 <InlineMath math='\sqrt{1.029} = 1.014'/>다.
+                        지표는 <InlineMath math='\mu_1 = 4.21'/>, <InlineMath math='\mu_2 = 17.7'/>,{" "}
+                        <InlineMath math='\mu_3 = \sqrt{18.75} = 4.33 = L_1L_2\sin 60^\circ'/>이고, force ellipsoid의 반축은{" "}
+                        <InlineMath math='0.234'/>와 <InlineMath math='0.986'/>이다. 팔꿈치 각에 따른 값은 다음과 같다.
+                    </p>}
+                />
+                <div className="overflow-x-auto">
+                    <table className="table-center text-sm">
+                        <thead>
+                            <tr className="border-b border-border text-muted">
+                                <th className="px-3 py-1.5"><InlineMath math='\theta_2'/></th>
+                                <th className="px-3 py-1.5"><InlineMath math='\ell_{\max}'/></th>
+                                <th className="px-3 py-1.5"><InlineMath math='\ell_{\min}'/></th>
+                                <th className="px-3 py-1.5"><InlineMath math='\mu_1'/></th>
+                                <th className="px-3 py-1.5"><InlineMath math='\mu_3'/></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr className="border-b border-border">
+                                <td className="px-3 py-1.5"><InlineMath math='90^\circ'/></td>
+                                <td className="px-3 py-1.5">3.493</td>
+                                <td className="px-3 py-1.5">1.431</td>
+                                <td className="px-3 py-1.5">2.44</td>
+                                <td className="px-3 py-1.5">5.00</td>
+                            </tr>
+                            <tr className="border-b border-border">
+                                <td className="px-3 py-1.5"><InlineMath math='60^\circ'/></td>
+                                <td className="px-3 py-1.5">4.269</td>
+                                <td className="px-3 py-1.5">1.014</td>
+                                <td className="px-3 py-1.5">4.21</td>
+                                <td className="px-3 py-1.5">4.33</td>
+                            </tr>
+                            <tr className="border-b border-border">
+                                <td className="px-3 py-1.5"><InlineMath math='30^\circ'/></td>
+                                <td className="px-3 py-1.5">4.757</td>
+                                <td className="px-3 py-1.5">0.526</td>
+                                <td className="px-3 py-1.5">9.05</td>
+                                <td className="px-3 py-1.5">2.50</td>
+                            </tr>
+                            <tr className="border-b border-border">
+                                <td className="px-3 py-1.5"><InlineMath math='5^\circ'/></td>
+                                <td className="px-3 py-1.5">4.920</td>
+                                <td className="px-3 py-1.5">0.0886</td>
+                                <td className="px-3 py-1.5">55.5</td>
+                                <td className="px-3 py-1.5">0.436</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <T
+                    en={<p>
+                        Near the singularity the long axis hardly changes. Only the short one goes to zero, and it carries
+                        the information about the distance to the singularity.
+                    </p>}
+                    ko={<p>
+                        singularity에 가까워져도 긴 축은 거의 변하지 않는다. 짧은 축만 0으로 가며, singularity까지의 거리에
+                        대한 정보는 여기에 들어 있다.
+                    </p>}
+                />
+            </Example>
+            <T
+                en={<p>
+                    The measures rank postures differently. For a 2R arm{" "}
+                    <InlineMath math='\mu_3 = L_1L_2|\sin\theta_2|'/> is largest at{" "}
+                    <InlineMath math='\theta_2 = \pm 90^\circ'/> for any link lengths. The ellipse is a circle,{" "}
+                    <InlineMath math='\mu_1 = 1'/>, only if the two columns of <InlineMath math='J'/> are orthogonal and
+                    equally long. Orthogonality requires <InlineMath math='L_2^2 + L_1L_2\cos\theta_2 = 0'/>, so{" "}
+                    <InlineMath math='\cos\theta_2 = -L_2/L_1'/>. The squared length of the first column is then{" "}
+                    <InlineMath math='L_1^2 - L_2^2'/>, which equals <InlineMath math='L_2^2'/> only for{" "}
+                    <InlineMath math='L_1 = \sqrt2\,L_2'/>. A 2R arm with this ratio is isotropic at{" "}
+                    <InlineMath math='\theta_2 = \pm 135^\circ'/>, and no other ratio has an isotropic posture.
+                </p>}
+                ko={<p>
+                    지표마다 좋은 자세가 다르다. 2R 팔에서 <InlineMath math='\mu_3 = L_1L_2|\sin\theta_2|'/>는 링크
+                    길이와 관계없이 <InlineMath math='\theta_2 = \pm 90^\circ'/>에서 가장 크다. 타원이 원이 되어{" "}
+                    <InlineMath math='\mu_1 = 1'/>이려면 <InlineMath math='J'/>의 두 열이 직교하고 길이가 같아야 한다.
+                    직교 조건은 <InlineMath math='L_2^2 + L_1L_2\cos\theta_2 = 0'/>, 즉{" "}
+                    <InlineMath math='\cos\theta_2 = -L_2/L_1'/>이다. 이때 첫째 열의 길이의 제곱은{" "}
+                    <InlineMath math='L_1^2 - L_2^2'/>이고, 이것이 <InlineMath math='L_2^2'/>과 같으려면{" "}
+                    <InlineMath math='L_1 = \sqrt2\,L_2'/>여야 한다. 이 비율의 2R 팔은{" "}
+                    <InlineMath math='\theta_2 = \pm 135^\circ'/>에서 isotropic이고, 다른 비율에서는 isotropic 자세가
+                    없다.
+                </p>}
+            />
+            <T
+                en={<p>
+                    <strong>Units.</strong> For a spatial arm the first three rows of <InlineMath math='J'/> are in
+                    rad/s per unit joint speed and the last three in m/s. Adding their squares in{" "}
+                    <InlineMath math='JJ^{\mathsf T}'/> has no physical meaning, and the result changes when metres are
+                    replaced by millimetres. The usual remedy is to split <InlineMath math='J_b'/> into{" "}
+                    <InlineMath math='J_\omega'/> and <InlineMath math='J_v'/>, each <InlineMath math='3\times n'/>, and
+                    to draw one ellipsoid for the angular velocity and one for the linear velocity.{" "}
+                    <InlineMath math='J_b'/> is used so that <InlineMath math='v_b'/> is the velocity of the tip. If the
+                    joints have different speed limits, the columns are first scaled by those limits, so that the unit
+                    sphere represents equal use of each actuator.
+                </p>}
+                ko={<p>
+                    <strong>단위.</strong> 공간 팔에서 <InlineMath math='J'/>의 위쪽 세 행은 각속도, 아래쪽 세 행은
+                    선속도에 대한 것이라 단위가 다르다. <InlineMath math='JJ^{\mathsf T}'/>에서 이들의 제곱을 더한
+                    값에는 물리적 의미가 없고, m를 mm로 바꾸면 결과도 달라진다. 보통은 <InlineMath math='J_b'/>를{" "}
+                    <InlineMath math='3\times n'/> 행렬 <InlineMath math='J_\omega'/>와 <InlineMath math='J_v'/>로
+                    나누어 각속도와 선속도의 ellipsoid를 따로 그린다. <InlineMath math='J_b'/>를 쓰는 것은{" "}
+                    <InlineMath math='v_b'/>가 tip의 속도이기 때문이다. 관절마다 속도 한계가 다르면 먼저 각 열에
+                    한계값을 곱해, 단위 구가 모든 actuator를 같은 정도로 쓰는 상태를 나타내게 한다.
                 </p>}
             />
             <T

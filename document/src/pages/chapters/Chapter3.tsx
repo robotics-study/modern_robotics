@@ -1,4 +1,6 @@
 import {BlockMath, InlineMath} from "../../components/math/Tex";
+import {Example, Proof} from "../../components/math/Statement";
+import Terms, {Term} from "../../components/math/Terms";
 import {T} from "../../libs/i18n";
 import RotatingFrame from "../../components/pages/chapter3/RotatingFrame";
 import ExponentialRotation from "../../components/pages/chapter3/ExponentialRotation";
@@ -51,6 +53,17 @@ const Chapter3 = () => {
                 <BlockMath math='P = [\hat{\mathrm{x}}_b \;\; \hat{\mathrm{y}}_b] =
 \begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix}'/>
             </div>
+            <Terms>
+                <Term math='P'
+                      en={<>orientation of <InlineMath math='\{b\}'/> in <InlineMath math='\{s\}'/></>}
+                      ko={<><InlineMath math='\{s\}'/>에서 본 <InlineMath math='\{b\}'/>의 방향</>}/>
+                <Term math='\hat{\mathrm{x}}_b, \hat{\mathrm{y}}_b'
+                      en={<>unit axes of <InlineMath math='\{b\}'/> expressed in <InlineMath math='\{s\}'/></>}
+                      ko={<><InlineMath math='\{s\}'/>에서 표현한 <InlineMath math='\{b\}'/>의 단위 축</>}/>
+                <Term math='\theta'
+                      en={<>angle of the frame <InlineMath math='\{b\}'/></>}
+                      ko={<>frame <InlineMath math='\{b\}'/>의 각</>}/>
+            </Terms>
             <T
                 en={<p>
                     There are four numbers and three constraints (unit columns, orthogonality), so one DoF remains,
@@ -108,6 +121,11 @@ const Chapter3 = () => {
                 </p>}
             />
             <BlockMath math='R^TR=I \ \text{and}\ \det R = 1'/>
+            <Terms>
+                <Term math='R'
+                      en={<><InlineMath math='3\times3'/> matrix whose columns are the axes of the body frame</>}
+                      ko={<>body frame의 축을 열로 갖는 <InlineMath math='3\times3'/> 행렬</>}/>
+            </Terms>
             <T
                 en={<p>
                     <strong>Group properties</strong>, each a one-line check: the inverse is{" "}
@@ -148,6 +166,11 @@ const Chapter3 = () => {
                 <BlockMath math='\operatorname{Rot}(\hat{\mathrm{z}}, \theta) =
 \begin{bmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{bmatrix}'/>
             </div>
+            <Terms>
+                <Term math='\operatorname{Rot}(\hat{\mathrm{z}}, \theta)'
+                      en={<>rotation about the <InlineMath math='\hat{\mathrm{z}}'/>-axis by <InlineMath math='\theta'/></>}
+                      ko={<><InlineMath math='\hat{\mathrm{z}}'/>축 둘레로 <InlineMath math='\theta'/>만큼의 회전</>}/>
+            </Terms>
             <T
                 en={<p>
                     The multiplication order decides in which frame the axis is read.{" "}
@@ -176,6 +199,14 @@ const Chapter3 = () => {
                 <BlockMath math='[x] = \begin{bmatrix} 0 & -x_3 & x_2 \\ x_3 & 0 & -x_1 \\ -x_2 & x_1 & 0 \end{bmatrix},
 \qquad [x]\,y = x \times y'/>
             </div>
+            <Terms>
+                <Term math='[x]'
+                      en={<>skew-symmetric matrix built from <InlineMath math='x'/></>}
+                      ko={<><InlineMath math='x'/>로 만든 skew-symmetric 행렬</>}/>
+                <Term math='y'
+                      en={<>any vector in <InlineMath math='\mathbb{R}^3'/></>}
+                      ko={<><InlineMath math='\mathbb{R}^3'/>의 임의의 벡터</>}/>
+            </Terms>
             <T
                 en={<p>
                     The bracket turns cross products into matrix products. The set of all such matrices is{" "}
@@ -190,6 +221,44 @@ const Chapter3 = () => {
                 </p>}
             />
             <BlockMath math='R[\omega]R^T = [R\omega]'/>
+            <Terms>
+                <Term math='[\omega]'
+                      en={<>skew-symmetric matrix of <InlineMath math='\omega'/></>}
+                      ko={<><InlineMath math='\omega'/>의 skew-symmetric 행렬</>}/>
+                <Term math='R'
+                      en={<>any rotation matrix</>}
+                      ko={<>임의의 회전 행렬</>}/>
+            </Terms>
+            <Proof>
+                <T
+                    en={<p>
+                        A rotation preserves lengths, angles and handedness, so it maps a cross product to the cross product
+                        of the rotated vectors: <InlineMath math='R(x \times y) = (Rx)\times(Ry)'/>. Apply the left-hand
+                        side of the identity to an arbitrary vector <InlineMath math='y'/>:
+                    </p>}
+                    ko={<p>
+                        회전은 길이, 각, 방향(handedness)을 보존하므로 외적을 회전한 벡터들의 외적으로 보낸다. 즉{" "}
+                        <InlineMath math='R(x \times y) = (Rx)\times(Ry)'/>다. 항등식의 좌변을 임의의 벡터{" "}
+                        <InlineMath math='y'/>에 적용하면
+                    </p>}
+                />
+                <div className="overflow-x-auto">
+                    <BlockMath math='R[\omega]R^{\mathsf T}y = R\big(\omega\times(R^{\mathsf T}y)\big) = (R\omega)\times(RR^{\mathsf T}y) = (R\omega)\times y = [R\omega]\,y'/>
+                </div>
+                <Terms>
+                    <Term math='y'
+                          en={<>arbitrary vector in <InlineMath math='\mathbb{R}^3'/></>}
+                          ko={<><InlineMath math='\mathbb{R}^3'/>의 임의의 벡터</>}/>
+                </Terms>
+                <T
+                    en={<p>
+                        Two matrices that act equally on every vector are equal.
+                    </p>}
+                    ko={<p>
+                        모든 벡터에 똑같이 작용하는 두 행렬은 같다.
+                    </p>}
+                />
+            </Proof>
 
             <T en={<h2>Angular velocities</h2>} ko={<h2>각속도</h2>}/>
             <T
@@ -238,6 +307,14 @@ const Chapter3 = () => {
                     \\quad\\Longrightarrow\\quad
                     [\\omega_s] = \\dot{R} R^{-1}
                     \\end{gathered}`}/>
+            <Terms>
+                <Term math='\omega_s'
+                      en={<>angular velocity expressed in the fixed frame</>}
+                      ko={<>fixed frame에서 표현한 각속도</>}/>
+                <Term math='r_1, r_2, r_3'
+                      en={<>columns of <InlineMath math='R'/>, the body axes in <InlineMath math='\{s\}'/></>}
+                      ko={<><InlineMath math='R'/>의 열. <InlineMath math='\{s\}'/>에서 본 물체의 축</>}/>
+            </Terms>
             <T
                 en={<p>
                     For the body-frame version, write <InlineMath math='R'/> explicitly as{" "}
@@ -255,10 +332,18 @@ const Chapter3 = () => {
                     = R^T [\\omega_s] R
                     = R^T (\\dot{R} R^{-1}) R = R^T \\dot{R}
                     = R^{-1} \\dot{R} `}/>
+            <Terms>
+                <Term math='\omega_b'
+                      en={<>the same angular velocity expressed in the body frame</>}
+                      ko={<>같은 각속도를 body frame에서 표현한 것</>}/>
+                <Term math='R'
+                      en={<>orientation <InlineMath math='R_{sb}'/> of the body</>}
+                      ko={<>물체의 방향 <InlineMath math='R_{sb}'/></>}/>
+            </Terms>
             <T
                 en={<p>
                     The two results are symmetric: <InlineMath math='\dot RR^{-1} = [\omega_s]'/> and{" "}
-                    <InlineMath math='R^{-1}\dot R = [\omega_b]'/>. Note that{" "}
+                    <InlineMath math='R^{-1}\dot R = [\omega_b]'/>. The vector{" "}
                     <InlineMath math='\omega_b'/> is not the angular velocity relative to a
                     moving frame. It is the same physical angular velocity <InlineMath math='\mathrm{w}'/>, expressed
                     in the stationary frame that momentarily coincides with the body frame.
@@ -285,7 +370,7 @@ const Chapter3 = () => {
                 </p>}
                 ko={<p><strong>정의</strong> : Exponential Coordinates는 회전 행렬을 회전축(단위 벡터 <InlineMath
                         math='\hat{\omega}'/>로 표현)과
-                    그 축 둘레의 회전각 <InlineMath math='\theta'/>로 매개변수화한다. 이때 벡터 <InlineMath
+                    그 축 둘레의 회전각 <InlineMath math='\theta'/>로 parameterize한다. 이때 벡터 <InlineMath
                         math='\hat{\omega}\theta \in \mathbb{R}^3'/>가
                     회전의 세 파라미터 Exponential Coordinate 표현이 된다.
                 </p>}
@@ -310,6 +395,14 @@ const Chapter3 = () => {
                 <BlockMath math='e^{At} = I + At + \frac{(At)^2}{2!} + \frac{(At)^3}{3!} + \cdots
 \quad\Longrightarrow\quad p(\theta) = e^{[\hat\omega]\theta} p(0)'/>
             </div>
+            <Terms>
+                <Term math='A'
+                      en={<>any square matrix, here <InlineMath math='[\hat\omega]'/></>}
+                      ko={<>임의의 정사각 행렬. 여기서는 <InlineMath math='[\hat\omega]'/></>}/>
+                <Term math='p(\theta)'
+                      en={<>vector <InlineMath math='p(0)'/> after rotation by <InlineMath math='\theta'/></>}
+                      ko={<>벡터 <InlineMath math='p(0)'/>을 <InlineMath math='\theta'/>만큼 회전한 것</>}/>
+            </Terms>
             <T
                 en={<p>
                     The series is infinite, but the powers of <InlineMath math='[\hat\omega]'/> repeat. A
@@ -329,6 +422,34 @@ const Chapter3 = () => {
 \underbrace{\left(\theta - \frac{\theta^3}{3!} + \frac{\theta^5}{5!} - \cdots\right)}_{\sin\theta}[\hat\omega] +
 \underbrace{\left(\frac{\theta^2}{2!} - \frac{\theta^4}{4!} + \cdots\right)}_{1 - \cos\theta}[\hat\omega]^2'/>
             </div>
+            <Proof title={<T en={<>the cube of the skew-symmetric matrix</>} ko={<>skew-symmetric 행렬의 세제곱</>}/>}>
+                <T
+                    en={<p>
+                        For a unit vector <InlineMath math='\hat\omega'/> the vector identity{" "}
+                        <InlineMath math='a\times(b\times c) = b(a^{\mathsf T}c) - c(a^{\mathsf T}b)'/> gives{" "}
+                        <InlineMath math='[\hat\omega]^2p = \hat\omega\times(\hat\omega\times p) = \hat\omega(\hat\omega^{\mathsf T}p) - p'/>,
+                        that is, <InlineMath math='[\hat\omega]^2 = \hat\omega\hat\omega^{\mathsf T} - I'/>. Multiplying by{" "}
+                        <InlineMath math='[\hat\omega]'/> and using{" "}
+                        <InlineMath math='[\hat\omega]\hat\omega = \hat\omega\times\hat\omega = 0'/> leaves{" "}
+                        <InlineMath math='[\hat\omega]^3 = -[\hat\omega]'/>. Geometrically,{" "}
+                        <InlineMath math='-[\hat\omega]^2'/> projects onto the plane normal to the axis, and{" "}
+                        <InlineMath math='[\hat\omega]'/> turns vectors in this plane by <InlineMath math='90^\circ'/>, so
+                        three turns equal minus one.
+                    </p>}
+                    ko={<p>
+                        단위 벡터 <InlineMath math='\hat\omega'/>에 벡터 항등식{" "}
+                        <InlineMath math='a\times(b\times c) = b(a^{\mathsf T}c) - c(a^{\mathsf T}b)'/>를 쓰면{" "}
+                        <InlineMath math='[\hat\omega]^2p = \hat\omega\times(\hat\omega\times p) = \hat\omega(\hat\omega^{\mathsf T}p) - p'/>,
+                        즉 <InlineMath math='[\hat\omega]^2 = \hat\omega\hat\omega^{\mathsf T} - I'/>다. 여기에{" "}
+                        <InlineMath math='[\hat\omega]'/>를 곱하고{" "}
+                        <InlineMath math='[\hat\omega]\hat\omega = \hat\omega\times\hat\omega = 0'/>을 쓰면{" "}
+                        <InlineMath math='[\hat\omega]^3 = -[\hat\omega]'/>가 남는다. 기하적으로{" "}
+                        <InlineMath math='-[\hat\omega]^2'/>은 축에 수직인 평면으로의 projection이고,{" "}
+                        <InlineMath math='[\hat\omega]'/>는 이 평면의 벡터를 <InlineMath math='90^\circ'/> 돌린다. 세 번
+                        돌리면 반대 방향으로 한 번 돌린 것과 같다.
+                    </p>}
+                />
+            </Proof>
             <T
                 en={<p>
                     The two parenthesized series are <InlineMath math='\sin\theta'/> and{" "}
@@ -342,6 +463,14 @@ const Chapter3 = () => {
                 </p>}
             />
             <BlockMath math='R = e^{[\hat{\omega}]\theta} = I + \sin\theta\,[\hat\omega] + (1 - \cos\theta)\,[\hat\omega]^2 \in SO(3)'/>
+            <Terms>
+                <Term math='\hat\omega'
+                      en={<>unit vector along the rotation axis</>}
+                      ko={<>회전축 방향의 단위 벡터</>}/>
+                <Term math='\theta'
+                      en={<>rotation angle</>}
+                      ko={<>회전각</>}/>
+            </Terms>
             <T
                 en={<p>
                     Drag the slider to sweep the angle <InlineMath math='\theta'/> about a fixed axis{" "}
@@ -355,6 +484,54 @@ const Chapter3 = () => {
                 </p>}
             />
             <ExponentialRotation/>
+            <Example title={<T en={<>Rodrigues' formula by hand</>} ko={<>손으로 계산하는 Rodrigues' formula</>}/>}>
+                <T
+                    en={<p>
+                        Rotate by <InlineMath math='\theta = 90^\circ'/> about{" "}
+                        <InlineMath math='\hat\omega = \tfrac13(1, 2, 2)'/>, a unit vector since{" "}
+                        <InlineMath math='1 + 4 + 4 = 9'/>. With <InlineMath math='\sin\theta = 1'/> and{" "}
+                        <InlineMath math='1 - \cos\theta = 1'/> the formula is{" "}
+                        <InlineMath math='R = I + [\hat\omega] + [\hat\omega]^2'/>:
+                    </p>}
+                    ko={<p>
+                        <InlineMath math='\hat\omega = \tfrac13(1, 2, 2)'/> 둘레로 <InlineMath math='\theta = 90^\circ'/>{" "}
+                        회전한다. <InlineMath math='1 + 4 + 4 = 9'/>이므로 단위 벡터다. <InlineMath math='\sin\theta = 1'/>,{" "}
+                        <InlineMath math='1 - \cos\theta = 1'/>이므로 공식은{" "}
+                        <InlineMath math='R = I + [\hat\omega] + [\hat\omega]^2'/>이다.
+                    </p>}
+                />
+                <div className="overflow-x-auto">
+                    <BlockMath math='\begin{gathered} {[\hat\omega]} = \frac13\begin{bmatrix} 0 & -2 & 2 \\ 2 & 0 & -1 \\ -2 & 1 & 0 \end{bmatrix}, \qquad [\hat\omega]^2 = \hat\omega\hat\omega^{\mathsf T} - I = \frac19\begin{bmatrix} -8 & 2 & 2 \\ 2 & -5 & 4 \\ 2 & 4 & -5 \end{bmatrix} \\[6pt] R = \frac19\begin{bmatrix} 1 & -4 & 8 \\ 8 & 4 & 1 \\ -4 & 7 & 4 \end{bmatrix} \end{gathered}'/>
+                </div>
+                <Terms>
+                    <Term math='\hat\omega'
+                          en={<>unit vector along the rotation axis</>}
+                          ko={<>회전축 방향의 단위 벡터</>}/>
+                    <Term math='R'
+                          en={<>resulting rotation matrix</>}
+                          ko={<>결과로 나온 회전 행렬</>}/>
+                </Terms>
+                <T
+                    en={<p>
+                        Checks: the columns have length <InlineMath math='\sqrt{1 + 64 + 16}/9 = 1'/> and are orthogonal,
+                        and <InlineMath math='R\hat\omega = \hat\omega'/>, because the axis does not move. The logarithm
+                        described next recovers the input. The trace is <InlineMath math='(1 + 4 + 4)/9 = 1'/>, so{" "}
+                        <InlineMath math='\cos\theta = 0'/>, and <InlineMath math='\tfrac12(R - R^{\mathsf T})'/> has the
+                        entries <InlineMath math='r_{32} - r_{23} = 6/9'/>, <InlineMath math='r_{13} - r_{31} = 12/9'/>,{" "}
+                        <InlineMath math='r_{21} - r_{12} = 12/9'/> divided by 2, which is{" "}
+                        <InlineMath math='\tfrac13(1, 2, 2)'/>.
+                    </p>}
+                    ko={<p>
+                        검산: 첫째 열의 길이는 <InlineMath math='\sqrt{1 + 64 + 16}/9 = 1'/>이고 열들은 서로 직교하며, 축은
+                        움직이지 않으므로 <InlineMath math='R\hat\omega = \hat\omega'/>다. 다음에 설명하는 matrix
+                        logarithm으로 처음 값을 되찾을 수 있다. trace가 <InlineMath math='(1 + 4 + 4)/9 = 1'/>이므로{" "}
+                        <InlineMath math='\cos\theta = 0'/>이다. <InlineMath math='\tfrac12(R - R^{\mathsf T})'/>의 성분은{" "}
+                        <InlineMath math='r_{32} - r_{23} = 6/9'/>, <InlineMath math='r_{13} - r_{31} = 12/9'/>,{" "}
+                        <InlineMath math='r_{21} - r_{12} = 12/9'/>를 2로 나눈 값이고, 이것이{" "}
+                        <InlineMath math='\tfrac13(1, 2, 2)'/>다.
+                    </p>}
+                />
+            </Example>
             <T
                 en={<p>
                     <strong>Matrix logarithm</strong> is the inverse problem: given <InlineMath math='R'/>,
@@ -438,6 +615,14 @@ const Chapter3 = () => {
                 </p>}
             />
             <BlockMath math={`T = \\begin{bmatrix} R & p \\\\ 0 & 1 \\end{bmatrix}, \\quad R \\in SO(3), \\ p \\in \\mathbb{R}^3`}/>
+            <Terms>
+                <Term math='T'
+                      en={<>configuration of the body frame</>}
+                      ko={<>body frame의 configuration</>}/>
+                <Term math='R, p'
+                      en={<>orientation and position of the frame</>}
+                      ko={<>frame의 방향과 위치</>}/>
+            </Terms>
             <T
                 en={<p>
                     In the figure below the body frame moves as a rigid body. At every instant it has a position{" "}
@@ -467,6 +652,14 @@ const Chapter3 = () => {
             />
             <BlockMath math={`T^{-1} = \\begin{bmatrix} R^T & -R^T p \\\\ 0 & 1 \\end{bmatrix},
 \\qquad T_{ab}T_{bc} = T_{ac}, \\qquad T_{ab}\\,v_b = v_a`}/>
+            <Terms>
+                <Term math='T_{ab}'
+                      en={<>pose of frame <InlineMath math='\{b\}'/> in frame <InlineMath math='\{a\}'/></>}
+                      ko={<>frame <InlineMath math='\{a\}'/>에서 본 frame <InlineMath math='\{b\}'/>의 자세</>}/>
+                <Term math='v_a, v_b'
+                      en={<>the same point in homogeneous coordinates of <InlineMath math='\{a\}'/> and <InlineMath math='\{b\}'/></>}
+                      ko={<>같은 점을 <InlineMath math='\{a\}'/>와 <InlineMath math='\{b\}'/>의 homogeneous coordinates로 쓴 것</>}/>
+            </Terms>
             <T
                 en={<p>
                     <InlineMath math='T'/> preserves distances and angles, which is what
@@ -488,6 +681,14 @@ const Chapter3 = () => {
 \qquad
 T_{sb}T\;(\text{body frame})'/>
             </div>
+            <Terms>
+                <Term math='T'
+                      en={<>displacement operator</>}
+                      ko={<>이동 연산자</>}/>
+                <Term math='T_{sb}'
+                      en={<>pose of the body frame before the displacement</>}
+                      ko={<>이동하기 전 body frame의 자세</>}/>
+            </Terms>
             <T
                 en={<p>
                     A typical use is chaining frames. A camera <InlineMath math='\{d\}'/> sees a wheeled base{" "}
@@ -508,16 +709,24 @@ T_{sb}T\;(\text{body frame})'/>
                 <BlockMath math='T_{ce} = T_{bc}^{-1} T_{db}^{-1} T_{de}
 = (T_{ad}T_{db}T_{bc})^{-1}\,T_{ad}T_{de}'/>
             </div>
+            <Terms>
+                <Term math='T_{ce}'
+                      en={<>pose of the object in the hand frame</>}
+                      ko={<>손 frame에서 본 물체의 자세</>}/>
+                <Term math='a, b, c, d, e'
+                      en={<>fixed frame, mobile base, hand, camera, object</>}
+                      ko={<>fixed frame, mobile base, 손, 카메라, 물체</>}/>
+            </Terms>
 
             <T en={<h2>Rigid-Body Motions and Twists</h2>} ko={<h2>Rigid-Body Motion과 Twist</h2>}/>
             <T
                 en={<p>
-                    For rotations, <InlineMath math='R^{-1}\dot R'/> was the angular velocity. What is{" "}
-                    <InlineMath math='T^{-1}\dot T'/>? Multiply the blocks:
+                    For rotations, <InlineMath math='R^{-1}\dot R'/> was the angular velocity. The
+                    corresponding product for poses is <InlineMath math='T^{-1}\dot T'/>. Multiplying the blocks gives
                 </p>}
                 ko={<p>
                     회전에서는 <InlineMath math='R^{-1}\dot R'/>이 각속도였다.{" "}
-                    <InlineMath math='T^{-1}\dot T'/>는 무엇일까? 블록끼리 곱하면 다음과 같다:
+                    자세에서 이에 대응하는 곱은 <InlineMath math='T^{-1}\dot T'/>이고, 블록끼리 곱하면 다음과 같다:
                 </p>}
             />
             <div className="overflow-x-auto">
@@ -527,6 +736,14 @@ T_{sb}T\;(\text{body frame})'/>
 \begin{bmatrix} R^T\dot R & R^T\dot p \\ 0 & 0 \end{bmatrix} =
 \begin{bmatrix} [\omega_b] & v_b \\ 0 & 0 \end{bmatrix} = [\mathcal{V}_b] \in \mathfrak{se}(3)'/>
             </div>
+            <Terms>
+                <Term math='[\mathcal{V}_b]'
+                      en={<>matrix form of the body twist</>}
+                      ko={<>body twist의 행렬 표현</>}/>
+                <Term math='\omega_b, v_b'
+                      en={<>angular velocity and velocity of the frame origin, in <InlineMath math='\{b\}'/></>}
+                      ko={<><InlineMath math='\{b\}'/>에서 표현한 각속도와 frame 원점의 속도</>}/>
+            </Terms>
             <T
                 en={<p>
                     The top-left block is the body angular velocity we already know, and{" "}
@@ -547,9 +764,17 @@ T_{sb}T\;(\text{body frame})'/>
 \begin{bmatrix} [\omega_s] & v_s \\ 0 & 0 \end{bmatrix} = [\mathcal{V}_s],
 \qquad v_s = \dot p - \omega_s \times p = \dot p + \omega_s \times (-p)'/>
             </div>
+            <Terms>
+                <Term math='\omega_s, v_s'
+                      en={<>components of the spatial twist, in <InlineMath math='\{s\}'/></>}
+                      ko={<><InlineMath math='\{s\}'/>에서 표현한 spatial twist의 성분</>}/>
+                <Term math='p, \dot p'
+                      en={<>position and velocity of the body-frame origin in <InlineMath math='\{s\}'/></>}
+                      ko={<><InlineMath math='\{s\}'/>에서 본 body frame 원점의 위치와 속도</>}/>
+            </Terms>
             <T
                 en={<p>
-                    Note that <InlineMath math='v_s'/> is <em>not</em>{" "}
+                    The vector <InlineMath math='v_s'/> is <em>not</em>{" "}
                     <InlineMath math='\dot p'/>. Imagine the moving body extended to fill all of space;{" "}
                     <InlineMath math='v_s'/> is the velocity of the body point <em>currently passing through
                     the <InlineMath math='\{s\}'/> origin</em>. In the planar demo below, a
@@ -585,6 +810,52 @@ T_{sb}T\;(\text{body frame})'/>
 \qquad [\mathrm{Ad}_T] = \begin{bmatrix} R & 0 \\ [p]R & R \end{bmatrix} \in \mathbb{R}^{6\times 6},
 \qquad [\mathrm{Ad}_{T_1}][\mathrm{Ad}_{T_2}] = [\mathrm{Ad}_{T_1T_2}]'/>
             </div>
+            <Terms>
+                <Term math='\mathcal{V}_s, \mathcal{V}_b'
+                      en={<>spatial and body twist of the same motion</>}
+                      ko={<>같은 운동의 spatial twist와 body twist</>}/>
+                <Term math='[\mathrm{Ad}_T]'
+                      en={<>new term: adjoint representation of <InlineMath math='T = (R, p)'/></>}
+                      ko={<>새로 추가된 항. <InlineMath math='T = (R, p)'/>의 adjoint representation</>}/>
+                <Term math='R, p'
+                      en={<>rotation and translation of <InlineMath math='T'/></>}
+                      ko={<><InlineMath math='T'/>의 회전과 병진</>}/>
+            </Terms>
+            <Proof>
+                <T
+                    en={<p>
+                        Multiply out <InlineMath math='T[\mathcal{V}_b]T^{-1}'/> with{" "}
+                        <InlineMath math='T^{-1} = (R^{\mathsf T}, -R^{\mathsf T}p)'/>:
+                    </p>}
+                    ko={<p>
+                        <InlineMath math='T^{-1} = (R^{\mathsf T}, -R^{\mathsf T}p)'/>를 써서{" "}
+                        <InlineMath math='T[\mathcal{V}_b]T^{-1}'/>을 전개한다.
+                    </p>}
+                />
+                <div className="overflow-x-auto">
+                    <BlockMath math='\begin{bmatrix} R & p \\ 0 & 1 \end{bmatrix}\begin{bmatrix} [\omega_b] & v_b \\ 0 & 0 \end{bmatrix}\begin{bmatrix} R^{\mathsf T} & -R^{\mathsf T}p \\ 0 & 1 \end{bmatrix} = \begin{bmatrix} R[\omega_b]R^{\mathsf T} & -R[\omega_b]R^{\mathsf T}p + Rv_b \\ 0 & 0 \end{bmatrix}'/>
+                </div>
+                <T
+                    en={<p>
+                        The upper left block is <InlineMath math='[R\omega_b]'/>, so{" "}
+                        <InlineMath math='\omega_s = R\omega_b'/>. The upper right block is{" "}
+                        <InlineMath math='-(R\omega_b)\times p + Rv_b = p\times(R\omega_b) + Rv_b = [p]R\omega_b + Rv_b'/>.
+                        These are the two rows of <InlineMath math='[\mathrm{Ad}_T]'/>. The product rule follows without
+                        computation, since{" "}
+                        <InlineMath math='T_1(T_2[\mathcal{V}]T_2^{-1})T_1^{-1} = (T_1T_2)[\mathcal{V}](T_1T_2)^{-1}'/> for
+                        every <InlineMath math='\mathcal{V}'/>.
+                    </p>}
+                    ko={<p>
+                        왼쪽 위 블록은 <InlineMath math='[R\omega_b]'/>이므로 <InlineMath math='\omega_s = R\omega_b'/>다.
+                        오른쪽 위 블록은{" "}
+                        <InlineMath math='-(R\omega_b)\times p + Rv_b = p\times(R\omega_b) + Rv_b = [p]R\omega_b + Rv_b'/>다.
+                        이 둘이 <InlineMath math='[\mathrm{Ad}_T]'/>의 두 행이다. 곱의 성질은 계산 없이 나온다. 모든{" "}
+                        <InlineMath math='\mathcal{V}'/>에 대해{" "}
+                        <InlineMath math='T_1(T_2[\mathcal{V}]T_2^{-1})T_1^{-1} = (T_1T_2)[\mathcal{V}](T_1T_2)^{-1}'/>이기
+                        때문이다.
+                    </p>}
+                />
+            </Proof>
             <T
                 en={<p>
                     <strong>Screws.</strong> Just as <InlineMath math='\omega = \hat\omega\dot\theta'/>, every
@@ -607,6 +878,20 @@ T_{sb}T\;(\text{body frame})'/>
                 <BlockMath math='\mathcal{V} = \begin{bmatrix} \omega \\ v \end{bmatrix} =
 \begin{bmatrix} \hat s\dot\theta \\ -\hat s\dot\theta \times q + h\hat s\dot\theta \end{bmatrix}'/>
             </div>
+            <Terms>
+                <Term math='q'
+                      en={<>any point on the screw axis</>}
+                      ko={<>screw axis 위의 임의의 점</>}/>
+                <Term math='\hat s'
+                      en={<>unit vector along the axis</>}
+                      ko={<>축 방향의 단위 벡터</>}/>
+                <Term math='h'
+                      en={<>pitch: advance along the axis per radian</>}
+                      ko={<>pitch. 1 rad 회전할 때 축 방향으로 나아가는 거리</>}/>
+                <Term math='\dot\theta'
+                      en={<>rate of rotation</>}
+                      ko={<>회전 속도</>}/>
+            </Terms>
             <T
                 en={<p>
                     The form <InlineMath math='\{q, \hat s, h\}'/> needs{" "}
@@ -626,6 +911,48 @@ T_{sb}T\;(\text{body frame})'/>
                 </p>}
             />
             <ScrewMotion/>
+            <T
+                en={<p>
+                    In the other direction, the axis can be read off any twist with <InlineMath math='\omega \ne 0'/>.
+                    After normalization to <InlineMath math='\|\omega\| = 1'/>,
+                </p>}
+                ko={<p>
+                    거꾸로 <InlineMath math='\omega \ne 0'/>인 모든 twist에서 축을 구할 수 있다.{" "}
+                    <InlineMath math='\|\omega\| = 1'/>로 정규화하면 다음과 같다.
+                </p>}
+            />
+            <div className="overflow-x-auto">
+                <BlockMath math='h = \omega^{\mathsf T}v, \qquad q = \omega \times v \qquad\text{satisfy}\qquad v = -\omega\times q + h\,\omega'/>
+            </div>
+            <Terms>
+                <Term math='h'
+                      en={<>pitch of the screw axis</>}
+                      ko={<>screw axis의 pitch</>}/>
+                <Term math='q'
+                      en={<>point of the axis closest to the origin</>}
+                      ko={<>축 위에서 원점에 가장 가까운 점</>}/>
+                <Term math='\omega, v'
+                      en={<>components of the normalized twist <InlineMath math='\mathcal{S}'/></>}
+                      ko={<>정규화된 twist <InlineMath math='\mathcal{S}'/>의 성분</>}/>
+            </Terms>
+            <Proof>
+                <T
+                    en={<p>
+                        <InlineMath math='-\omega\times(\omega\times v) = -[\omega]^2v = v - \omega(\omega^{\mathsf T}v)'/>{" "}
+                        by the identity <InlineMath math='[\omega]^2 = \omega\omega^{\mathsf T} - I'/>. Adding{" "}
+                        <InlineMath math='h\omega = \omega(\omega^{\mathsf T}v)'/> gives <InlineMath math='v'/>. The point{" "}
+                        <InlineMath math='q'/> is orthogonal to <InlineMath math='\omega'/>, so it is the foot of the
+                        perpendicular from the origin.
+                    </p>}
+                    ko={<p>
+                        <InlineMath math='[\omega]^2 = \omega\omega^{\mathsf T} - I'/>이므로{" "}
+                        <InlineMath math='-\omega\times(\omega\times v) = -[\omega]^2v = v - \omega(\omega^{\mathsf T}v)'/>다.
+                        여기에 <InlineMath math='h\omega = \omega(\omega^{\mathsf T}v)'/>를 더하면 <InlineMath math='v'/>가
+                        된다. <InlineMath math='q'/>는 <InlineMath math='\omega'/>와 직교하므로 원점에서 축에 내린 수선의
+                        발이다.
+                    </p>}
+                />
+            </Proof>
             <T
                 en={<p>
                     <strong>Exponential coordinates of rigid-body motions.</strong> The{" "}
@@ -652,6 +979,53 @@ T_{sb}T\;(\text{body frame})'/>
 \begin{bmatrix} e^{[\omega]\theta} & G(\theta)v \\ 0 & 1 \end{bmatrix},
 \qquad G(\theta) = I\theta + (1 - \cos\theta)[\omega] + (\theta - \sin\theta)[\omega]^2'/>
             </div>
+            <Terms>
+                <Term math='\mathcal{S} = (\omega, v)'
+                      en={<>screw axis with <InlineMath math='\|\omega\| = 1'/></>}
+                      ko={<><InlineMath math='\|\omega\| = 1'/>인 screw axis</>}/>
+                <Term math='\theta'
+                      en={<>angle of rotation about the axis</>}
+                      ko={<>축 둘레의 회전각</>}/>
+                <Term math='G(\theta)'
+                      en={<>new term: matrix that turns <InlineMath math='v'/> into the translation</>}
+                      ko={<>새로 추가된 항. <InlineMath math='v'/>를 병진으로 바꾸는 행렬</>}/>
+            </Terms>
+            <Proof>
+                <T
+                    en={<p>
+                        The powers of <InlineMath math='[\mathcal{S}]'/> have the blocks <InlineMath math='[\omega]^k'/> and{" "}
+                        <InlineMath math='[\omega]^{k-1}v'/>, so the upper right block of the series is{" "}
+                        <InlineMath math='G(\theta)v'/> with
+                    </p>}
+                    ko={<p>
+                        <InlineMath math='[\mathcal{S}]^k'/>의 블록은 <InlineMath math='[\omega]^k'/>와{" "}
+                        <InlineMath math='[\omega]^{k-1}v'/>다. 따라서 급수의 오른쪽 위 블록은{" "}
+                        <InlineMath math='G(\theta)v'/>이고
+                    </p>}
+                />
+                <div className="overflow-x-auto">
+                    <BlockMath math='G(\theta) = I\theta + [\omega]\frac{\theta^2}{2!} + [\omega]^2\frac{\theta^3}{3!} + \cdots = \int_0^\theta e^{[\omega]\sigma}\,d\sigma'/>
+                </div>
+                <Terms>
+                    <Term math='\sigma'
+                          en={<>integration variable between 0 and <InlineMath math='\theta'/></>}
+                          ko={<>0과 <InlineMath math='\theta'/> 사이의 적분 변수</>}/>
+                </Terms>
+                <T
+                    en={<p>
+                        Inserting Rodrigues' formula and integrating each coefficient,{" "}
+                        <InlineMath math='\int_0^\theta\sin\sigma\,d\sigma = 1 - \cos\theta'/> and{" "}
+                        <InlineMath math='\int_0^\theta(1 - \cos\sigma)\,d\sigma = \theta - \sin\theta'/>, gives the closed
+                        form.
+                    </p>}
+                    ko={<p>
+                        Rodrigues' formula를 대입하고 계수를 적분하면{" "}
+                        <InlineMath math='\int_0^\theta\sin\sigma\,d\sigma = 1 - \cos\theta'/>,{" "}
+                        <InlineMath math='\int_0^\theta(1 - \cos\sigma)\,d\sigma = \theta - \sin\theta'/>이므로 위의 식이
+                        나온다.
+                    </p>}
+                />
+            </Proof>
             <T
                 en={<p>
                     (For <InlineMath math='\omega = 0'/> this reduces to a pure translation,{" "}
@@ -674,6 +1048,66 @@ T_{sb}T\;(\text{body frame})'/>
                 <BlockMath math='G^{-1}(\theta) = \frac{1}{\theta}I - \frac{1}{2}[\omega]
 + \left(\frac{1}{\theta} - \frac{1}{2}\cot\frac{\theta}{2}\right)[\omega]^2'/>
             </div>
+            <Terms>
+                <Term math='G^{-1}(\theta)'
+                      en={<>inverse of <InlineMath math='G(\theta)'/>, defined for <InlineMath math='0 < \theta < 2\pi'/></>}
+                      ko={<><InlineMath math='G(\theta)'/>의 역행렬. <InlineMath math='0 < \theta < 2\pi'/>에서 정의된다</>}/>
+                <Term math='\omega'
+                      en={<>unit rotation axis</>}
+                      ko={<>단위 회전축</>}/>
+            </Terms>
+            <Proof title={<T en={<>the Chasles–Mozzi theorem</>} ko={<>Chasles–Mozzi theorem</>}/>}>
+                <T
+                    en={<p>
+                        It has to be shown that every <InlineMath math='T = (R, p)'/> equals{" "}
+                        <InlineMath math='e^{[\mathcal{S}]\theta}'/> for some screw axis. If <InlineMath math='R = I'/>,
+                        take the pure translation along <InlineMath math='p'/>. Otherwise the <InlineMath math='SO(3)'/>{" "}
+                        logarithm gives a unit vector <InlineMath math='\omega'/> and{" "}
+                        <InlineMath math='\theta \in (0, \pi]'/> with <InlineMath math='e^{[\omega]\theta} = R'/>, and it
+                        remains to solve <InlineMath math='G(\theta)v = p'/>. On the axis{" "}
+                        <InlineMath math='G(\theta)\omega = \theta\omega'/>. In the plane normal to{" "}
+                        <InlineMath math='\omega'/>, <InlineMath math='[\omega]'/> acts as a rotation by{" "}
+                        <InlineMath math='90^\circ'/> and <InlineMath math='[\omega]^2 = -I'/>, so <InlineMath math='G'/>{" "}
+                        acts as <InlineMath math='\sin\theta\,I + (1 - \cos\theta)[\omega]'/>, a rotation combined with
+                        scaling by <InlineMath math='\sqrt{\sin^2\theta + (1 - \cos\theta)^2} = 2\sin(\theta/2)'/>. Both
+                        factors are nonzero for <InlineMath math='0 < \theta \le \pi'/>. Hence <InlineMath math='G'/> is
+                        invertible and <InlineMath math='v = G^{-1}(\theta)p'/> exists.
+                    </p>}
+                    ko={<p>
+                        모든 <InlineMath math='T = (R, p)'/>가 어떤 screw axis에 대해{" "}
+                        <InlineMath math='e^{[\mathcal{S}]\theta}'/>와 같음을 보이면 된다. <InlineMath math='R = I'/>이면{" "}
+                        <InlineMath math='p'/> 방향의 순수 병진을 쓴다. 아니면 <InlineMath math='SO(3)'/> logarithm이{" "}
+                        <InlineMath math='e^{[\omega]\theta} = R'/>인 단위 벡터 <InlineMath math='\omega'/>와{" "}
+                        <InlineMath math='\theta \in (0, \pi]'/>를 주므로, <InlineMath math='G(\theta)v = p'/>를 풀 수
+                        있는지만 보면 된다. 축 방향으로는 <InlineMath math='G(\theta)\omega = \theta\omega'/>다.{" "}
+                        <InlineMath math='\omega'/>에 수직인 평면에서 <InlineMath math='[\omega]'/>는{" "}
+                        <InlineMath math='90^\circ'/> 회전이고 <InlineMath math='[\omega]^2 = -I'/>이므로{" "}
+                        <InlineMath math='G'/>는 <InlineMath math='\sin\theta\,I + (1 - \cos\theta)[\omega]'/>로 작용한다.
+                        이것은 회전에 배율 <InlineMath math='\sqrt{\sin^2\theta + (1 - \cos\theta)^2} = 2\sin(\theta/2)'/>를
+                        곱한 것이다. <InlineMath math='0 < \theta \le \pi'/>에서 두 배율 <InlineMath math='\theta'/>와{" "}
+                        <InlineMath math='2\sin(\theta/2)'/>는 모두 0이 아니다. 따라서 <InlineMath math='G'/>는
+                        invertible이고 <InlineMath math='v = G^{-1}(\theta)p'/>가 존재한다.
+                    </p>}
+                />
+                <T
+                    en={<p>
+                        The inverse can be checked in the same two subspaces. Along <InlineMath math='\omega'/> the formula
+                        gives <InlineMath math='1/\theta'/>. In the plane it gives{" "}
+                        <InlineMath math='\tfrac12\cot\tfrac\theta2\,I - \tfrac12[\omega]'/>, and the product with{" "}
+                        <InlineMath math='\sin\theta\,I + (1 - \cos\theta)[\omega]'/> is the identity, because{" "}
+                        <InlineMath math='\sin\theta\cot\tfrac\theta2 = 1 + \cos\theta'/> and{" "}
+                        <InlineMath math='(1 - \cos\theta)\cot\tfrac\theta2 = \sin\theta'/>.
+                    </p>}
+                    ko={<p>
+                        역행렬도 같은 두 부분공간에서 확인할 수 있다. <InlineMath math='\omega'/> 방향으로는 식이{" "}
+                        <InlineMath math='1/\theta'/>를 준다. 평면에서는{" "}
+                        <InlineMath math='\tfrac12\cot\tfrac\theta2\,I - \tfrac12[\omega]'/>를 주고,{" "}
+                        <InlineMath math='\sin\theta\cot\tfrac\theta2 = 1 + \cos\theta'/>,{" "}
+                        <InlineMath math='(1 - \cos\theta)\cot\tfrac\theta2 = \sin\theta'/>이므로{" "}
+                        <InlineMath math='\sin\theta\,I + (1 - \cos\theta)[\omega]'/>와 곱하면 단위행렬이 된다.
+                    </p>}
+                />
+            </Proof>
             <T
                 en={<p>
                     A planar example: frames <InlineMath math='\{b\}'/> at{" "}
@@ -693,6 +1127,30 @@ T_{sb}T\;(\text{body frame})'/>
                     <InlineMath math='T_{sc} = e^{[\mathcal{S}]\theta}\,T_{sb}'/>로 이어진다. 점{" "}
                     <InlineMath math='q = (3.37, 3.37)'/>을 지나는 축 둘레의 순수 회전(pitch 0)이며, 이 회전 하나로
                     방향과 위치가 함께 바뀐다.
+                </p>}
+            />
+            <T
+                en={<p>
+                    The numbers can be found without the logarithm. The heading changes by{" "}
+                    <InlineMath math='30^\circ'/>, and the displacement from <InlineMath math='(1, 2)'/> to{" "}
+                    <InlineMath math='(2, 1)'/> is the chord <InlineMath math='u = (1, -1)'/>. The center of rotation
+                    lies on the perpendicular bisector of the chord, at distance{" "}
+                    <InlineMath math='\tfrac{\|u\|}{2}\cot 15^\circ = 0.7071 \cdot 3.732 = 2.639'/> from the midpoint{" "}
+                    <InlineMath math='(1.5, 1.5)'/>, on the left-hand side of the motion since the rotation is
+                    counterclockwise. The unit normal there is <InlineMath math='(1, 1)/\sqrt2'/>, so{" "}
+                    <InlineMath math='q = (1.5, 1.5) + 2.639\,(0.7071, 0.7071) = (3.37, 3.37)'/>, and{" "}
+                    <InlineMath math='v = -\hat{\mathrm{z}}\times q = (q_y, -q_x) = (3.37, -3.37)'/>.
+                </p>}
+                ko={<p>
+                    이 값은 logarithm 없이도 구할 수 있다. 방향은 <InlineMath math='30^\circ'/> 바뀌고,{" "}
+                    <InlineMath math='(1, 2)'/>에서 <InlineMath math='(2, 1)'/>로의 변위는 현{" "}
+                    <InlineMath math='u = (1, -1)'/>이다. 회전 중심은 현의 수직이등분선 위에서 중점{" "}
+                    <InlineMath math='(1.5, 1.5)'/>로부터{" "}
+                    <InlineMath math='\tfrac{\|u\|}{2}\cot 15^\circ = 0.7071 \cdot 3.732 = 2.639'/>만큼 떨어진 곳에
+                    있다. 반시계 방향 회전이므로 진행 방향의 왼쪽이다. 그쪽의 단위 법선은{" "}
+                    <InlineMath math='(1, 1)/\sqrt2'/>이므로{" "}
+                    <InlineMath math='q = (1.5, 1.5) + 2.639\,(0.7071, 0.7071) = (3.37, 3.37)'/>이고,{" "}
+                    <InlineMath math='v = -\hat{\mathrm{z}}\times q = (q_y, -q_x) = (3.37, -3.37)'/>이다.
                 </p>}
             />
 
@@ -757,6 +1215,61 @@ T_{sb}T\;(\text{body frame})'/>
 \quad\Longrightarrow\quad
 \mathcal{F}_b = [\mathrm{Ad}_{T_{ab}}]^T\mathcal{F}_a'/>
             </div>
+            <Terms>
+                <Term math='\mathcal{F}_a, \mathcal{F}_b'
+                      en={<>the same wrench expressed in <InlineMath math='\{a\}'/> and in <InlineMath math='\{b\}'/></>}
+                      ko={<>같은 wrench를 <InlineMath math='\{a\}'/>와 <InlineMath math='\{b\}'/>에서 표현한 것</>}/>
+                <Term math='\mathcal{V}_a, \mathcal{V}_b'
+                      en={<>twist of the body in the two frames, arbitrary</>}
+                      ko={<>두 frame에서 본 물체의 twist. 임의의 값이다</>}/>
+                <Term math='T_{ab}'
+                      en={<>pose of <InlineMath math='\{b\}'/> in <InlineMath math='\{a\}'/></>}
+                      ko={<><InlineMath math='\{a\}'/>에서 본 <InlineMath math='\{b\}'/>의 자세</>}/>
+            </Terms>
+            <Example title={<T en={<>a load held in front of a sensor</>} ko={<>sensor 앞쪽에 든 하중</>}/>}>
+                <T
+                    en={<p>
+                        A gripper holds an object that weighs 10 N. Its center of mass is at{" "}
+                        <InlineMath math='r = (0.4, 0, 0)'/> m in the sensor frame <InlineMath math='\{f\}'/>, whose{" "}
+                        <InlineMath math='\hat{\mathrm{z}}'/>-axis points up. Let <InlineMath math='\{c\}'/> be a frame at
+                        the center of mass with the same orientation, so{" "}
+                        <InlineMath math='\mathcal{F}_c = (0, 0, 0,\ 0, 0, -10)'/>. Here{" "}
+                        <InlineMath math='T_{cf} = (I, -r)'/>, and the rule gives
+                    </p>}
+                    ko={<p>
+                        gripper가 무게 10 N인 물체를 들고 있다. sensor frame <InlineMath math='\{f\}'/>의{" "}
+                        <InlineMath math='\hat{\mathrm{z}}'/>축은 위를 향하고, 물체의 질량 중심은{" "}
+                        <InlineMath math='r = (0.4, 0, 0)'/> m에 있다. 질량 중심에 방향이 같은 frame{" "}
+                        <InlineMath math='\{c\}'/>를 두면 <InlineMath math='\mathcal{F}_c = (0, 0, 0,\ 0, 0, -10)'/>이다.{" "}
+                        <InlineMath math='T_{cf} = (I, -r)'/>이므로
+                    </p>}
+                />
+                <div className="overflow-x-auto">
+                    <BlockMath math='\mathcal{F}_f = [\mathrm{Ad}_{T_{cf}}]^{\mathsf T}\mathcal{F}_c = \begin{bmatrix} I & [r] \\ 0 & I \end{bmatrix}\begin{bmatrix} 0 \\ f \end{bmatrix} = \begin{bmatrix} r\times f \\ f \end{bmatrix} = (0, 4, 0,\ 0, 0, -10)'/>
+                </div>
+                <Terms>
+                    <Term math='r'
+                          en={<>position of the center of mass in the sensor frame</>}
+                          ko={<>sensor frame에서 본 질량 중심의 위치</>}/>
+                    <Term math='f'
+                          en={<>weight of the object, <InlineMath math='(0, 0, -10)'/> N</>}
+                          ko={<>물체의 무게. <InlineMath math='(0, 0, -10)'/> N</>}/>
+                </Terms>
+                <T
+                    en={<p>
+                        The adjoint contains <InlineMath math='[-r]'/> as its lower left block, and the transpose turns it
+                        into <InlineMath math='[-r]^{\mathsf T} = [r]'/>. The result is the moment{" "}
+                        <InlineMath math='r \times f'/> known from statics: 4 N·m about the{" "}
+                        <InlineMath math='\hat{\mathrm{y}}'/>-axis and an unchanged force.
+                    </p>}
+                    ko={<p>
+                        adjoint의 왼쪽 아래 블록은 <InlineMath math='[-r]'/>이고, 전치하면{" "}
+                        <InlineMath math='[-r]^{\mathsf T} = [r]'/>이 된다. 결과는 statics에서 아는 모멘트{" "}
+                        <InlineMath math='r \times f'/>다. <InlineMath math='\hat{\mathrm{y}}'/>축 둘레의 모멘트는 4 N·m이고
+                        힘은 그대로다.
+                    </p>}
+                />
+            </Example>
             <T
                 en={<p>
                     Note the direction of the subscripts: the <em>transpose</em> of the adjoint that carries
