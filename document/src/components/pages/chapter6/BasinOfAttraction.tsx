@@ -94,6 +94,7 @@ const BasinScene = ({panel = 250}: {panel?: number}) => {
 
     // basin 지도 (목표가 바뀔 때만 재계산).
     const basinCanvas = useMemo(() => {
+        if (typeof document === "undefined") return undefined;     // 정적 HTML을 만드는 중
         const cv = document.createElement("canvas");
         cv.width = GRID;
         cv.height = GRID;

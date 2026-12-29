@@ -78,6 +78,7 @@ const PotentialScene = ({panel = 340}: SceneProps) => {
 
     // costmap 오버레이: 낮음 = 투명한 파랑, 높음 = 빨강 (ROS inflation 느낌).
     const mapCanvas = useMemo(() => {
+        if (typeof document === "undefined") return undefined;     // 정적 HTML을 만드는 중
         const pot = makePotential(kAtt, kRep, dRange);
         const cv = document.createElement("canvas");
         cv.width = GRID;

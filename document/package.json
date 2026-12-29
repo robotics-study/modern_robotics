@@ -9,7 +9,7 @@
   "homepage": "https://ladianchad.github.io/",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/gen-sitemap.mjs && vite build && node scripts/prerender.mjs",
+    "build": "vite build && vite build --ssr src/entry-server.tsx --outDir .ssr && NODE_ENV=production node scripts/prerender.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

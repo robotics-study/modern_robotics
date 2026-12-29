@@ -73,18 +73,18 @@ planar ones. Derivations are worked out step by step, and most figures have slid
 | 12 | Grasping and Manipulation      | Contact kinematics, form/force closure labs, friction cones, the meter-stick trick             | —           |
 | 13 | Wheeled Mobile Robots          | Mecanum kinematics, Lie-bracket parallel parking, Dubins paths, odometry drift, mobile manipulation | —      |
 
-> Chapters live at path URLs, e.g. `…/modern_robotics/chapter/2/`; Korean adds `?lang=ko`.
+> Chapters live at path URLs, e.g. `…/modern_robotics/chapter/2/`; Korean pages are under `/ko/`.
 > Section deep links use `#hash` anchors.
 
 ## Features
 
-- 🌏 **Bilingual**: every page in English and Korean (`?lang=ko`), with per-language metadata.
+- 🌏 **Bilingual**: every page in English and Korean (`/ko/…`), with per-language metadata.
 - 🕹️ **Interactive figures**: draggable, parameterized figures with live readouts. The 3D bundles
   load lazily per chapter.
 - 🧮 **Step-by-step math**: derivations typeset with KaTeX.
 - 🔍 **Search**: client-side index over all chapters and sections, in both languages.
 - 🌗 **Light / dark**: follows the system `prefers-color-scheme`.
-- 📈 **SEO**: per-chapter prerendered HTML shells with baked titles, descriptions,
+- 📈 **SEO**: every page is static HTML in both languages, with its text, title, description,
   canonical/hreflang links and JSON-LD, plus a generated `sitemap.xml` and `robots.txt`.
 - 📱 **Responsive**: mobile layout with a collapsible sidebar and full-screen figure modals.
 
@@ -118,7 +118,7 @@ yarn dev        # http://localhost:3000
 **Other scripts** (run inside `document/`)
 
 ```bash
-yarn build      # sitemap → vite build → per-chapter prerendered shells (document/dist)
+yarn build      # vite build → static pages in both languages and sitemap.xml (document/dist)
 yarn preview    # serve the production build locally
 npx tsc --noEmit  # typecheck (vite build alone does not typecheck)
 ```
@@ -131,8 +131,7 @@ modern_robotics/
 │   ├── index.html                # base metadata, JSON-LD, analytics
 │   ├── vite.config.ts            # base path: /modern_robotics in production
 │   ├── scripts/
-│   │   ├── gen-sitemap.mjs       # sitemap.xml from the chapter list (runs before build)
-│   │   └── prerender.mjs         # dist/chapter/N/index.html shells (runs after build)
+│   │   └── prerender.mjs         # static pages and sitemap.xml (runs after build)
 │   └── src/
 │       ├── App.tsx               # routes: /, /chapter/:n (+ legacy ?chapter=N redirect)
 │       ├── libs/                 # i18n, nav, seo, search, slug helpers
@@ -164,7 +163,7 @@ chapter cards in the app.
 
 Pushing to `main` triggers `.github/workflows/deploy.yml`, which builds `document/` and publishes
 `document/dist` with **GitHub Actions Pages**. The production base path is `/modern_robotics`,
-and the build emits `sitemap.xml`, `robots.txt`, per-chapter prerendered shells, and a `404.html`
+and the build emits `sitemap.xml`, `robots.txt`, the static pages, and a `404.html`
 SPA fallback.
 
 ## Contributing
@@ -172,7 +171,7 @@ SPA fallback.
 1. Fork the repo and create a feature branch (`feature/…`).
 2. Make changes under `document/` (and `sample_code/` if adding examples).
 3. Verify with `yarn build` **and** `npx tsc --noEmit`, then check the affected chapter in the
-   browser (both `?lang=ko` and English) for console errors.
+   browser (both `/ko/` and English) for console errors.
 4. Open a PR against `robotics-study/modern_robotics` `main`.
 
 ### Authoring chapters
