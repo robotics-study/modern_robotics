@@ -65,6 +65,7 @@ const CSpaceScene = ({panel = 260}: SceneProps) => {
 
     // C-obstacle 지도: 픽셀 하나가 configuration 하나, 색 = 충돌한 장애물.
     const mapCanvas = useMemo(() => {
+        if (typeof document === "undefined") return undefined;     // 정적 HTML을 만드는 중
         const cv = document.createElement("canvas");
         cv.width = GRID;
         cv.height = GRID;

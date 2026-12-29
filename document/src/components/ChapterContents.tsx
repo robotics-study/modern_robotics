@@ -11,7 +11,7 @@ const codeLinkFor = (chapter: number, language: string) =>
     `${REPO}/tree/main/sample_code/chapter${chapter}/${language}`
 
 const ChapterContents = ({title, chapter, contents: Contents, supportedExample}: IChapterData) => {
-    const {go} = useChapterNav()
+    const {toChapter} = useChapterNav()
     const {lang} = useLang()
     const t = useTr()
 
@@ -46,13 +46,13 @@ const ChapterContents = ({title, chapter, contents: Contents, supportedExample}:
 
                 <nav className="pager">
                     {prevTarget
-                        ? <a onClick={() => go(prevTarget.chapter || null)}>
+                        ? <a {...toChapter(prevTarget.chapter || null)}>
                             <div className="dir">{t("← Prev", "← 이전")}</div>
                             <div className="ttl">{pick(lang, prevTarget.title)}</div>
                         </a>
                         : <span/>}
                     {next
-                        ? <a className="next" onClick={() => go(next.chapter)}>
+                        ? <a className="next" {...toChapter(next.chapter)}>
                             <div className="dir">{t("Next →", "다음 →")}</div>
                             <div className="ttl">{pick(lang, next.title)}</div>
                         </a>

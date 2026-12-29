@@ -12,7 +12,7 @@ const ROADMAP = CHAPTER_BLURBS.filter((c) => c.n >= 2);
 
 
 const Chapter1 = () => {
-    const {go} = useChapterNav();
+    const {toChapter} = useChapterNav();
     const t = useTr();
     return (
         <>
@@ -579,12 +579,11 @@ const Chapter1 = () => {
             />
             <div className="card-grid">
                 {ROADMAP.map(({n, title, blurb}) => (
-                    <div key={n} className="doc-card clickable" role="button" tabIndex={0}
-                         onClick={() => go(n)}
-                         onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && go(n)}>
+                    <div key={n} className="doc-card clickable" onClick={toChapter(n).onClick}>
                         <div className="dc-head">
                             <span className="dc-num">{n}</span>
-                            <span className="dc-title">{t(title.en, title.ko)}</span>
+                            {/* 클릭은 카드가 받는다. */}
+                            <a className="dc-title" href={toChapter(n).href}>{t(title.en, title.ko)}</a>
                         </div>
                         <p className="text-sm text-muted m-0">{t(blurb.en, blurb.ko)}</p>
                     </div>
